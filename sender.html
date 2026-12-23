@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hi" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#6E1E2B" />
+  <title>Invite Sender — Disha &amp; Harsh</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #FFF9F5 0%, #F7D6D0 60%, #E8B8B2 100%);
+      color: #4E121C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFDF8;
+      border: 2px solid #D4AF37;
+      border-radius: 20px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 20px 50px rgba(110, 30, 43, 0.2);
+    }
+    .head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .head img {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 8px;
+      display: block;
+    }
+    .head h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      color: #6E1E2B;
+      font-weight: 700;
+    }
+    .head p {
+      font-size: 0.78rem;
+      color: #124E66;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6E1E2B;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .opt { font-weight: 500; color: #745855; }
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(110, 30, 43, 0.25);
+      background: #FFF9F2;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #4E121C;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: #6E1E2B;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+    }
+    .lang-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .lang-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(110, 30, 43, 0.25);
+      background: #FFF9F2;
+      color: #4E121C;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #6E1E2B 0%, #4E121C 100%);
+      color: #FFF9F5;
+      border-color: #D4AF37;
+      box-shadow: 0 6px 16px rgba(110, 30, 43, 0.25);
+    }
+    .preview-box {
+      background: #FFF8EE;
+      border: 1px dashed #C89B63;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 18px 0 16px;
+    }
+    .preview-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #124E66;
+      margin-bottom: 6px;
+    }
+    .preview-text {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #4E121C;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: #1B7A43; color: #FFFFFF; box-shadow: 0 8px 18px rgba(27, 122, 67, 0.25); }
+    .btn-wa svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn-copy { background: #FFF9F2; color: #6E1E2B; border: 1.5px solid #D4AF37; }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      background: #4E121C;
+      color: #FFF9F5;
+      border: 1px solid #D4AF37;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="head">
+      <img src="assets/favicon.svg" alt="Ganesha Emblem" />
+      <h1>Disha &amp; Harsh — Invite Sender</h1>
+      <p>Personalized WhatsApp Invitation Generator</p>
+    </div>
+
+    <div class="field">
+      <label for="guest-name">Guest / Family Name</label>
+      <input type="text" id="guest-name" placeholder="e.g. Hemant ji Dubey Sahparivar" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label>Language</label>
+      <div class="lang-row">
+        <button type="button" class="lang-btn active" id="btn-hi" onclick="setLang('hi')">हिन्दी (Hindi)</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="guest-phone">Phone Number <span class="opt">(Optional)</span></label>
+      <input type="tel" id="guest-phone" inputmode="numeric" placeholder="e.g. 9876543210" autocomplete="off" />
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-label">WhatsApp Message Preview</div>
+      <div class="preview-text" id="msg-preview"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+        </svg>
+        <span>Send on WhatsApp</span>
+      </button>
+      <button type="button" class="btn btn-copy" onclick="copyInviteLink()">Copy Personalized Link Only</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const BASE_HI = 'https://dishakishadi.vercel.app/';
+    const BASE_EN = 'https://dishakishadi.vercel.app/en';
+    let lang = 'hi';
+
+    const nameEl = document.getElementById('guest-name');
+    const phoneEl = document.getElementById('guest-phone');
+    const previewEl = document.getElementById('msg-preview');
+    const toastEl = document.getElementById('toast');
+
+    function toSlug(raw) {
+      return (raw || '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    function buildLink() {
+      const base = lang === 'en' ? BASE_EN : BASE_HI;
+      const slug = toSlug(nameEl.value);
+      return slug ? `${base}?to=${encodeURIComponent(slug)}` : base;
+    }
+
+    function buildMessage() {
+      const guest = nameEl.value.trim();
+      const link = buildLink();
+      if (lang === 'en') {
+        const greet = guest ? `Dear ${guest},` : 'Dear Family & Friends,';
+        return `${greet}\n\nWe warmly invite you to celebrate the wedding of *Disha & Harsh* on *Saturday, 30 January 2027*.\n\nPlease tap below to view your personalized invitation:\n${link}`;
+      }
+      const greet = guest ? `सप्रेम नमस्कार ${guest},` : 'सप्रेम नमस्कार,';
+      return `${greet}\n\n*दिशा संग हर्ष* के शुभ विवाह (*शनिवार, 30 जनवरी 2027*) में आप सपरिवार सादर आमंत्रित हैं।\n\nकृपया नीचे लिंक पर क्लिक कर अपना निमंत्रण पत्र देखें:\n${link}`;
+    }
+
+    function updatePreview() {
+      previewEl.textContent = buildMessage();
+    }
+
+    function setLang(next) {
+      lang = next === 'en' ? 'en' : 'hi';
+      document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      updatePreview();
+    }
+
+    function cleanPhone(raw) {
+      const digits = (raw || '').replace(/\D+/g, '');
+      if (!digits) return '';
+      if (digits.length === 10) return '91' + digits;
+      return digits;
+    }
+
+    function showToast(txt) {
+      toastEl.textContent = txt;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function sendWhatsApp() {
+      const phone = cleanPhone(phoneEl.value);
+      const msg = encodeURIComponent(buildMessage());
+      const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, '_blank');
+    }
+
+    function copyInviteLink() {
+      const link = buildLink();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast('Link copied!')).catch(() => showToast(link));
+      } else {
+        showToast(link);
+      }
+    }
+
+    nameEl.addEventListener('input', updatePreview);
+    updatePreview();
+  </script>
+</body>
+</html>

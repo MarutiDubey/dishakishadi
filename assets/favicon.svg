@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bgWine" cx="42%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#8b263b" />
+      <stop offset="55%" stop-color="#6e1f2f" />
+      <stop offset="100%" stop-color="#3a0813" />
+    </radialGradient>
+    <linearGradient id="goldFoilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fceda7" />
+      <stop offset="40%" stop-color="#d4af37" />
+      <stop offset="75%" stop-color="#fff4c4" />
+      <stop offset="100%" stop-color="#a57810" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#bgWine)" stroke="url(#goldFoilGrad)" stroke-width="3.2" />
+  <g transform="translate(10,10) scale(0.8333)">
+    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldFoilGrad)" stroke-width="2" stroke-dasharray="3.5 2.5" />
+    <circle cx="60" cy="60" r="49" fill="none" stroke="url(#goldFoilGrad)" stroke-width="1" opacity="0.72" />
+    <path fill="url(#goldFoilGrad)" d="M60 12 L64 21 L70 22 L66 28 L54 28 L50 22 L56 21 Z" />
+    <path fill="url(#goldFoilGrad)" d="M47 30 Q60 24 73 30 L75 36 Q60 32 45 36 Z" />
+    <path fill="url(#goldFoilGrad)" d="M45 38 Q60 34 75 38 C79 46 77 58 68 62 C65 66 67 74 75 78 C81 81 84 74 79 71 C83 68 88 74 84 82 C79 90 67 88 62 79 C59 73 58 66 55 62 C43 59 41 46 45 38 Z" />
+    <path fill="url(#goldFoilGrad)" opacity="0.92" d="M42 40 C29 37 23 48 27 59 C30 66 39 66 43 58 C41 52 41 44 42 40 Z" />
+    <path fill="url(#goldFoilGrad)" opacity="0.92" d="M78 40 C91 37 97 48 93 59 C90 66 81 66 77 58 C79 52 79 44 78 40 Z" />
+    <path fill="#6e1f2f" d="M60 39 C62.2 42.5 62.2 46.5 60 49 C57.8 46.5 57.8 42.5 60 39 Z" />
+    <circle cx="52.5" cy="50" r="1.9" fill="#6e1f2f" />
+    <circle cx="67.5" cy="50" r="1.9" fill="#6e1f2f" />
+    <path fill="url(#goldFoilGrad)" d="M36 92 Q47 83 60 92 Q73 83 84 92 Q71 99 60 96 Q49 99 36 92 Z" />
+    <path fill="url(#goldFoilGrad)" opacity="0.85" d="M46 98 Q60 105 74 98 Q60 101 46 98 Z" />
+  </g>
+</svg>
