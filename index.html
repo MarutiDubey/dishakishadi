@@ -85,9 +85,9 @@
     .gate-art { position: absolute; inset: 0; }
     .guest-nameplate {
       position: absolute; top: 22.8%; left: 50%; z-index: 15;
-      transform: translate(-50%, -50%); width: min(64%, 275px);
-      pointer-events: none; text-align: center; padding: 10px 18px 12px;
-      filter: drop-shadow(0 3px 5px rgba(92,23,30,.16));
+      transform: translate(-50%, -50%); width: min(68%, 290px);
+      pointer-events: none; text-align: center; padding: 13px 22px 14px;
+      filter: drop-shadow(0 4px 10px rgba(92,23,30,.22));
       transition: opacity .35s ease, transform .35s ease;
     }
     .guest-nameplate.is-fading { opacity: 0; transform: translate(-50%, -56%) scale(.96); }
@@ -95,9 +95,9 @@
     .guest-label { display: block; font: 600 clamp(7.5px, 2vw, 9.5px)/1.25 'Plus Jakarta Sans', sans-serif; letter-spacing: .2em; color: #5C171E; }
     .guest-name {
       display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-      margin-top: 2px; color: #4A1217; text-wrap: balance; overflow-wrap: anywhere;
-      font: italic 600 clamp(13px, 3.8vw, 18px)/1.2 'Cormorant Garamond', Georgia, serif;
-      font-size: calc(clamp(13px, 3.8vw, 18px) * var(--name-scale, 1));
+      margin-top: 8px; color: #4A1217; text-wrap: balance; overflow-wrap: anywhere;
+      font: italic 700 clamp(16px, 3.8vw, 22px)/1.2 'Cormorant Garamond', Georgia, serif;
+      font-size: calc(clamp(16px, 3.8vw, 22px) * var(--name-scale, 1));
     }
 
     /* Ganesha Wax Seal + Sunlight Burst */
@@ -1290,17 +1290,63 @@
 
     <!-- Personalized Guest Plaque (below marigold garland, above teal arch) -->
     <div id="gate-guest-plaque" class="guest-nameplate">
-      <svg class="plaque-frame" viewBox="0 0 275 64" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="plaque-frame" viewBox="0 0 275 76" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="plaque-ivory" x2="0%" y2="100%"><stop stop-color="#FFF9F0"/><stop offset="1" stop-color="#F7EBDA"/></linearGradient>
-          <g id="plaque-flower" stroke="#C89B63" stroke-width=".8" fill="#d5a39a">
-            <path d="M0 0Q-7 -5 -10 -1Q-6 2 0 0Q6 2 10 -1Q7 -5 0 0ZM0 0Q-4 -3 0 -5Q4 -3 0 0Z"/><circle r="1.3" fill="#bd915c"/>
+          <linearGradient id="plaque-ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF8" />
+            <stop offset="55%" stop-color="#FFF6E8" />
+            <stop offset="100%" stop-color="#F5E5CE" />
+          </linearGradient>
+          <linearGradient id="plaque-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#B8862B" />
+            <stop offset="50%" stop-color="#F2D07D" />
+            <stop offset="100%" stop-color="#9E6B1E" />
+          </linearGradient>
+          <g id="plaque-flower" stroke="#9E6B1E" stroke-width="0.7" fill="#D99B93">
+            <path d="M0 0 Q-9 -6 -13 -1.5 Q-7 2.5 0 0 Q7 2.5 13 -1.5 Q9 -6 0 0 Z" />
+            <path d="M0 0 Q-5 -5 0 -8 Q5 -5 0 0 Z" fill="#E8B4AE" />
+            <path d="M-12 0 Q-17 -2 -20 1 M12 0 Q17 -2 20 1" fill="none" stroke="#C89B63" stroke-width="0.8" stroke-linecap="round" />
+            <circle cx="0" cy="-0.5" r="1.6" fill="#D4AF37" stroke="#6E1E2B" stroke-width="0.4" />
+          </g>
+          <g id="plaque-corner" stroke="#C89B63" stroke-width="0.85" fill="none">
+            <path d="M0 0 Q5 2 6 7 M0 0 Q2 5 7 6" />
+            <circle cx="3.5" cy="3.5" r="1.1" fill="#D4AF37" stroke="none" />
           </g>
         </defs>
-        <path d="M12 1H263Q263 10 274 11V53Q263 54 263 63H12Q12 54 1 53V11Q12 10 12 1Z" fill="url(#plaque-ivory)" fill-opacity=".92" stroke="#C89B63"/>
-        <path d="M15 4H260Q262 13 271 14V50Q262 51 260 60H15Q13 51 4 50V14Q13 13 15 4Z" fill="none" stroke="#C89B63" stroke-opacity=".45"/>
-        <use href="#plaque-flower" transform="translate(137.5 6)"/><use href="#plaque-flower" transform="translate(137.5 58) rotate(180)"/>
-        <use href="#plaque-flower" transform="translate(6 32) rotate(90)"/><use href="#plaque-flower" transform="translate(269 32) rotate(-90)"/>
+        <!-- Outer Notched Ivory-Cream Plaque with Brushed Gold Rim -->
+        <path
+          d="M14 1.5 H261 Q261 12 273.5 13 V63 Q261 64 261 74.5 H14 Q14 64 1.5 63 V13 Q14 12 14 1.5 Z"
+          fill="url(#plaque-ivory)"
+          fill-opacity="0.94"
+          stroke="url(#plaque-gold)"
+          stroke-width="1.5"
+        />
+        <!-- Inner Double Gold & Maroon Hairline -->
+        <path
+          d="M17 4.8 H258 Q260 14.5 270 15.5 V60.5 Q260 61.5 258 71.2 H17 Q15 61.5 5 60.5 V15.5 Q15 14.5 17 4.8 Z"
+          fill="none"
+          stroke="#C89B63"
+          stroke-width="0.75"
+          stroke-opacity="0.65"
+        />
+        <path
+          d="M20 7.5 H255 Q257 16 266.5 17 V59 Q257 60 255 68.5 H20 Q18 60 8.5 59 V17 Q18 16 20 7.5 Z"
+          fill="none"
+          stroke="#6E1E2B"
+          stroke-width="0.5"
+          stroke-opacity="0.22"
+          stroke-dasharray="2 2.5"
+        />
+        <!-- Corner Filigree Flourishes -->
+        <use href="#plaque-corner" transform="translate(13 11)" />
+        <use href="#plaque-corner" transform="translate(262 11) scale(-1,1)" />
+        <use href="#plaque-corner" transform="translate(13 65) scale(1,-1)" />
+        <use href="#plaque-corner" transform="translate(262 65) scale(-1,-1)" />
+        <!-- Top, Bottom & Side Lotus/Gulabi Motifs -->
+        <use href="#plaque-flower" transform="translate(137.5 7.5)" />
+        <use href="#plaque-flower" transform="translate(137.5 68.5) rotate(180)" />
+        <use href="#plaque-flower" transform="translate(7.5 38) rotate(90) scale(0.8)" />
+        <use href="#plaque-flower" transform="translate(267.5 38) rotate(-90) scale(0.8)" />
       </svg>
       <span class="guest-label">SAADAR AAMANTRIT</span>
       <span id="gate-guest-name" class="guest-name">Aap Sabhi Saadar Aamantrit Hain</span>
