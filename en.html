@@ -1018,12 +1018,12 @@
 
     @keyframes silkBreeze {
       0%, 100% { transform: perspective(1000px) scaleX(1) skewX(0deg); }
-      38% { transform: perspective(1000px) scaleX(1.005) skewX(0.16deg); }
-      72% { transform: perspective(1000px) scaleX(0.996) skewX(-0.12deg); }
+      38% { transform: perspective(1000px) scaleX(1.008) skewX(0.45deg); }
+      72% { transform: perspective(1000px) scaleX(0.994) skewX(-0.38deg); }
     }
     .im-wording__wrap.is-settled {
       transform-origin: top center;
-      animation: silkBreeze 8.5s ease-in-out infinite;
+      animation: silkBreeze 4.5s ease-in-out infinite;
     }
     @media (prefers-reduced-motion: reduce) {
       .im-scroll-body { transition: none !important; }
@@ -3016,8 +3016,8 @@
         return;
       }
 
-      const HOLD_CLOSED_MS = 120;
-      const UNROLL_DURATION_MS = 850;
+      const HOLD_CLOSED_MS = 280;
+      const UNROLL_DURATION_MS = 1250;
 
       function animateHeightOpen(el) {
         const body = el.querySelector('.im-scroll-body');
