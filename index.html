@@ -35,7 +35,7 @@
   <!-- Google Fonts: Yatra One, Rozha One, Kalam, Bodoni Moda, Cormorant Garamond, Poppins, Playfair Display, Great Vibes, Plus Jakarta Sans, Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Kalam:wght@400;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Eczar:wght@400;500;600;700&family=Great+Vibes&family=Kalam:wght@400;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -112,19 +112,19 @@
     .gate-art { position: absolute; inset: 0; }
     .guest-nameplate {
       position: absolute; top: 22.8%; left: 50%; z-index: 15;
-      transform: translate(-50%, -50%); width: min(68%, 290px);
-      pointer-events: none; text-align: center; padding: 13px 22px 14px;
+      transform: translate(-50%, -50%); width: min(82%, 310px);
+      pointer-events: none; text-align: center; padding: 9px 18px 11px;
       filter: drop-shadow(0 4px 10px rgba(92,23,30,.22));
       transition: opacity .35s ease, transform .35s ease;
     }
     .guest-nameplate.is-fading { opacity: 0; transform: translate(-50%, -56%) scale(.96); }
     .plaque-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-    .guest-label { display: block; font: 600 clamp(7.5px, 2vw, 9.5px)/1.25 'Plus Jakarta Sans', sans-serif; letter-spacing: .2em; color: #5C171E; }
+    .guest-label { display: block; font: 600 clamp(9.5px, 2.6vw, 11.5px)/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: .18em; color: #5C171E; }
     .guest-name {
-      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-      margin-top: 8px; color: #4A1217; text-wrap: balance; overflow-wrap: anywhere;
-      font: italic 700 clamp(16px, 3.8vw, 22px)/1.2 'Cormorant Garamond', Georgia, serif;
-      font-size: calc(clamp(16px, 3.8vw, 22px) * var(--name-scale, 1));
+      display: block;
+      margin-top: 2px; padding: 1px 4px 2px; color: #4A1217; text-wrap: balance; overflow-wrap: anywhere;
+      font: italic 700 clamp(15px, 4.1vw, 20px)/1.28 'Cormorant Garamond', Georgia, serif;
+      font-size: calc(clamp(15px, 4.1vw, 20px) * var(--name-scale, 1));
     }
 
     /* Ganesha Wax Seal + Sunlight Burst */
@@ -334,10 +334,10 @@
       line-height: 1.3;
     }
     html[lang="hi"] .im-wording__name {
-      font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+      font-family: 'Yatra One', 'Eczar', serif;
       font-size: clamp(30px, 8.2vw, 42px);
       font-weight: 400;
-      line-height: 1.28;
+      line-height: 1.3;
     }
     html[lang="hi"] .im-wording__connector {
       font-family: 'Kalam', cursive;
@@ -347,22 +347,23 @@
     }
     html[lang="hi"] .im-wording__request,
     html[lang="hi"] .im-wording__prefix {
-      font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
-      font-size: clamp(14px, 3.8vw, 17px);
-      line-height: 1.65;
+      font-family: 'Eczar', 'Noto Serif Devanagari', serif;
+      font-size: clamp(13.5px, 3.6vw, 16.5px);
+      font-weight: 500;
+      line-height: 1.62;
     }
     html[lang="hi"] .im-wording__parents {
-      font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
-      font-size: clamp(14.5px, 4vw, 18px);
-      font-weight: 400;
+      font-family: 'Eczar', 'Noto Serif Devanagari', serif;
+      font-size: clamp(14.5px, 4vw, 17.5px);
+      font-weight: 600;
       letter-spacing: 0.01em;
-      line-height: 1.6;
+      line-height: 1.58;
     }
     html[lang="hi"] #groom-name,
     html[lang="hi"] #bride-name {
-      font-family: 'Rozha One', 'Tiro Devanagari Hindi', serif;
+      font-family: 'Yatra One', 'Eczar', serif;
       font-weight: 400;
-      font-size: clamp(1.55rem, 6.2vw, 2rem);
+      font-size: clamp(1.48rem, 6vw, 1.95rem);
       letter-spacing: 0.01em;
       line-height: 1.32;
     }
@@ -370,25 +371,27 @@
     html[lang="hi"] #groom-parents,
     html[lang="hi"] #bride-grandparents,
     html[lang="hi"] #bride-parents {
-      font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
-      font-size: clamp(0.95rem, 4vw, 1.05rem);
-      font-weight: 400;
-      line-height: 1.62;
+      font-family: 'Eczar', 'Noto Serif Devanagari', serif;
+      font-size: clamp(0.95rem, 3.9vw, 1.05rem);
+      font-weight: 600;
+      line-height: 1.58;
       color: #4E121C;
     }
     html[lang="hi"] #groom-address,
     html[lang="hi"] #bride-address {
-      font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+      font-family: 'Eczar', 'Noto Serif Devanagari', serif;
       font-style: normal;
-      font-size: clamp(0.88rem, 3.5vw, 0.96rem);
+      font-weight: 500;
+      font-size: clamp(0.88rem, 3.4vw, 0.95rem);
       line-height: 1.5;
     }
     html[lang="hi"] #groom-grand-label,
     html[lang="hi"] #bride-grand-label,
     html[lang="hi"] #families [data-i18n="sonOf"],
     html[lang="hi"] #families [data-i18n="daughterOf"] {
-      font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
-      font-size: 0.85rem;
+      font-family: 'Eczar', 'Noto Serif Devanagari', serif;
+      font-size: 0.86rem;
+      font-weight: 600;
       letter-spacing: 0.04em;
     }
     html[lang="hi"] #kids-line {
@@ -409,14 +412,16 @@
       line-height: 1.48;
     }
     html[lang="hi"] .guest-label {
-      font-family: 'Noto Serif Devanagari', sans-serif;
-      letter-spacing: 0.14em;
+      font-family: 'Eczar', 'Noto Serif Devanagari', serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
     }
     html[lang="hi"] .guest-name {
-      font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Yatra One', 'Eczar', serif;
       font-style: normal;
-      font-weight: 700;
-      line-height: 1.32;
+      font-weight: 400;
+      line-height: 1.3;
+      padding-bottom: 2px;
     }
     html[lang="hi"] #footer-couple {
       font-family: 'Yatra One', 'Noto Serif Devanagari', serif;
