@@ -897,7 +897,9 @@
 
     .im-wording__inner {
       text-align: center;
-      margin-block: calc(var(--im-w) * var(--im-scroll-hw) * -0.05);
+      margin-top: calc(var(--im-w) * var(--im-scroll-hw) * -0.045);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       opacity: 0;
       transform: translateY(-8px);
     }
@@ -980,18 +982,22 @@
     }
 
     .im-hashtag {
-      margin-top: 14px;
+      margin-top: 10px;
+      margin-bottom: 4px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
+      max-width: 100%;
     }
 
     .im-hashtag__tag {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: #c27d58;
+      font-size: clamp(16px, 4.6vw, 20px);
+      font-weight: 700;
+      color: #8b3a4b;
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     /* =========================================================
