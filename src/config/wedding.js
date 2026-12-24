@@ -23,9 +23,9 @@ window.WEDDING_CONFIG = {
     dateDisplayHi: "30 जनवरी 2027",
     dayDisplay: "Saturday",
     dayDisplayHi: "शनिवार",
-    timeDisplay: "7:00 PM",
-    timeDisplayHi: "सायं 7:00 बजे",
-    countdownISO: "2027-01-30T19:00:00+05:30",
+    timeDisplay: "6:00 PM",
+    timeDisplayHi: "सायं 6:00 बजे",
+    countdownISO: "2027-01-30T18:00:00+05:30",
   },
 
   families: {
