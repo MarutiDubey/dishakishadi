@@ -1953,7 +1953,7 @@
               </p>
 
               <p id="wording-parents-first" class="im-wording__parents im-wording__parents--first">
-                श्री हेमन्त – श्रीमती माया दुबे
+                श्रीमती माया दुबे – श्री हेमन्त
               </p>
 
               <p class="im-wording__request" data-i18n="wordingRequest">
@@ -1969,7 +1969,7 @@
               <p class="im-wording__prefix" data-i18n="sonOf">सुपुत्र</p>
 
               <p id="wording-parents-second" class="im-wording__parents im-wording__parents--second">
-                राजेन्द्र (राजू) – श्रीमती रूपा शुक्ला
+                श्रीमती रूपा शुक्ला – राजेन्द्र (राजू)
               </p>
 
               <div class="im-hashtag">
@@ -2041,45 +2041,10 @@
           दो परिवार,<br />एक पावन शुरुआत
         </h2>
 
-        <!-- Symmetrical Family Cards (Centered portrait on mobile so Hindi names have full width & never feel cramped) -->
+        <!-- Symmetrical Family Cards (Bride first, then Groom; centered portrait on mobile so Hindi names have full width) -->
         <div class="mt-10 space-y-10 md:grid md:grid-cols-2 md:items-start md:gap-10 md:space-y-0">
-          <!-- Groom Card -->
-          <article class="reveal flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left md:flex-col md:text-center">
-            <div class="relative w-36 shrink-0 sm:w-40 md:w-44">
-              <div class="jg-portrait-well aspect-[600/1006] w-full overflow-hidden bg-gulabi-light/30">
-                <img
-                  id="groom-photo"
-                  src="assets/gallery-1.webp"
-                  alt="Harsh Shukla"
-                  loading="lazy"
-                  class="h-full w-full object-cover object-top"
-                />
-              </div>
-              <img src="assets/frame.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 h-full w-full object-fill" />
-            </div>
-            <div class="min-w-0 w-full flex-1 px-1">
-              <h3 id="groom-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">चि. हर्ष (शानू)</h3>
-              <p id="groom-grand-label" data-i18n="grandSonOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्र</p>
-              <p id="groom-grandparents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
-                स्व. वासुदेव – श्रीमती देवकीबाई शुक्ला
-              </p>
-              <p data-i18n="sonOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपुत्र</p>
-              <p id="groom-parents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
-                राजेन्द्र (राजू) – श्रीमती रूपा शुक्ला
-              </p>
-              <p id="groom-address" class="mt-2.5 text-xs italic text-maroon/80 sm:text-sm">
-                रावदिया कला, जिला उज्जैन
-              </p>
-            </div>
-          </article>
-
-          <!-- Mobile Floral Divider -->
-          <div class="reveal flex justify-center md:hidden">
-            <img src="assets/divider.webp" alt="" aria-hidden="true" loading="lazy" class="max-w-[200px]" />
-          </div>
-
           <!-- Bride Card -->
-          <article class="reveal flex flex-col items-center gap-4 text-center sm:flex-row-reverse sm:items-center sm:gap-6 sm:text-right md:flex-col md:text-center">
+          <article class="reveal flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left md:flex-col md:text-center">
             <div class="relative w-36 shrink-0 sm:w-40 md:w-44">
               <div class="jg-portrait-well aspect-[600/1006] w-full overflow-hidden bg-gulabi-light/30">
                 <img
@@ -2096,14 +2061,49 @@
               <h3 id="bride-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">सौ. कां. चर्चिका (दिशा)</h3>
               <p id="bride-grand-label" data-i18n="grandDaughterOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्री</p>
               <p id="bride-grandparents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
-                स्व. श्री कमलकिशोर – स्व. शारदा दुबे
+                स्व. शारदा दुबे – स्व. श्री कमलकिशोर
               </p>
               <p data-i18n="daughterOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपुत्री</p>
               <p id="bride-parents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
-                श्री हेमन्त – श्रीमती माया दुबे
+                श्रीमती माया दुबे – श्री हेमन्त
               </p>
               <p id="bride-address" class="mt-2.5 text-xs italic text-maroon/80 sm:text-sm">
                 एल.आई.जी., इन्दौर
+              </p>
+            </div>
+          </article>
+
+          <!-- Mobile Floral Divider -->
+          <div class="reveal flex justify-center md:hidden">
+            <img src="assets/divider.webp" alt="" aria-hidden="true" loading="lazy" class="max-w-[200px]" />
+          </div>
+
+          <!-- Groom Card -->
+          <article class="reveal flex flex-col items-center gap-4 text-center sm:flex-row-reverse sm:items-center sm:gap-6 sm:text-right md:flex-col md:text-center">
+            <div class="relative w-36 shrink-0 sm:w-40 md:w-44">
+              <div class="jg-portrait-well aspect-[600/1006] w-full overflow-hidden bg-gulabi-light/30">
+                <img
+                  id="groom-photo"
+                  src="assets/gallery-1.webp"
+                  alt="Harsh Shukla"
+                  loading="lazy"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+              <img src="assets/frame.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 h-full w-full object-fill" />
+            </div>
+            <div class="min-w-0 w-full flex-1 px-1">
+              <h3 id="groom-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">चि. हर्ष (शानू)</h3>
+              <p id="groom-grand-label" data-i18n="grandSonOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्र</p>
+              <p id="groom-grandparents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
+                श्रीमती देवकीबाई शुक्ला – स्व. वासुदेव
+              </p>
+              <p data-i18n="sonOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपुत्र</p>
+              <p id="groom-parents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
+                श्रीमती रूपा शुक्ला – राजेन्द्र (राजू)
+              </p>
+              <p id="groom-address" class="mt-2.5 text-xs italic text-maroon/80 sm:text-sm">
+                रावदिया कला, जिला उज्जैन
               </p>
             </div>
           </article>
