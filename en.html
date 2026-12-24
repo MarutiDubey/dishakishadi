@@ -894,134 +894,147 @@
       z-index: 3;
     }
 
+    /* =========================================================
+       TRUE 3-PIECE PHYSICAL HAND-UNROLLED ROYAL SCROLL
+       (scroll-top.webp + expanding scroll-mid.webp + real scroll-bottom.webp)
+       ========================================================= */
     .im-wording__wrap {
       position: relative;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 18px 34px rgba(110, 30, 43, 0.18));
     }
 
-    .im-wording__paper {
+    .im-scroll-rod {
+      display: block;
+      width: 100%;
+      height: auto;
+      position: relative;
+      z-index: 4;
+      pointer-events: none;
+      user-select: none;
+    }
+    .im-scroll-rod--top {
+      margin-bottom: -2px;
+    }
+    .im-scroll-rod--bottom {
+      margin-top: -2px;
+    }
+
+    /* Physically expands exact pixel height from 0 -> full silk height, keeping bottom rod glued at every single frame */
+    .im-scroll-body {
+      width: 100%;
+      height: 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      will-change: height;
+    }
+    .im-wording__wrap.is-settled .im-scroll-body {
+      height: auto;
+    }
+
+    .im-scroll-clip {
+      width: 100%;
+    }
+
+    .im-scroll-sheet {
       position: relative;
       width: 100%;
       box-sizing: border-box;
-      border-style: solid;
-      border-color: transparent;
-      border-width: calc(var(--im-w) * var(--im-scroll-hw) * 0.20) calc(var(--im-w) * 0.17) calc(var(--im-w) * var(--im-scroll-hw) * 0.26);
-      border-image-source: var(--im-scroll-frame);
-      border-image-slice: var(--im-scroll-slices);
-      border-image-repeat: stretch;
-      transform-origin: top center;
-      filter: drop-shadow(0 18px 34px rgba(110, 30, 43, 0.14));
-      will-change: clip-path, transform;
+      background-image: url('save the date/scroll-mid.webp?v=2');
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: 100% 100%;
+      padding: 9% 16% 25%;
     }
 
-    .im-wording__wrap.is-armed .im-wording__paper {
-      clip-path: inset(0 0 88% 0);
-      transform: scaleY(0.97);
-    }
-
-    .im-wording__wrap.is-open .im-wording__paper {
-      clip-path: inset(0 0 0% 0);
-      transform: scaleY(1);
-      transition:
-        clip-path 2.1s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 2.1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .im-wording__wrap.is-settled .im-wording__paper {
-      clip-path: none;
-      transform: none;
-    }
-
-    /* Shiny Silk Sheen Sweep across unrolling cloth */
-    @keyframes silkSheenSweep {
-      0% {
-        transform: translateY(-65%);
-        opacity: 0;
-      }
-      22% {
-        opacity: 0.95;
-      }
-      85% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(115%);
-        opacity: 0;
-      }
-    }
-
-    .im-silk-sheen {
+    /* Subtle curved cylinder contact shadows so silk looks curled around top & bottom golden rods */
+    .im-scroll-sheet::before,
+    .im-scroll-sheet::after {
+      content: "";
       position: absolute;
-      inset: 8% 15%;
+      left: 10%;
+      right: 10%;
+      height: 22px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .im-scroll-sheet::before {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(78, 22, 24, 0.24) 0%, rgba(78, 22, 24, 0) 100%);
+    }
+    .im-scroll-sheet::after {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(78, 22, 24, 0.26) 0%, rgba(78, 22, 24, 0) 100%);
+    }
+
+    /* Moving soft fold shadow glued to the live bottom edge of .im-scroll-body during unroll */
+    .im-scroll-body::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 30px;
       pointer-events: none;
       z-index: 4;
-      opacity: 0;
       background: linear-gradient(
-        125deg,
-        transparent 22%,
-        rgba(255, 253, 242, 0.65) 45%,
-        rgba(245, 212, 138, 0.32) 52%,
-        transparent 74%
+        to top,
+        rgba(78, 22, 24, 0.28) 0%,
+        rgba(255, 244, 214, 0.24) 48%,
+        rgba(255, 244, 214, 0) 100%
+      );
+      opacity: var(--fold-opacity, 0);
+      will-change: opacity;
+    }
+
+    /* Synced soft diagonal silk light sheen sweeping across cloth as it opens */
+    .im-scroll-body::after {
+      content: "";
+      position: absolute;
+      inset: 0 11%;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(
+        118deg,
+        transparent 28%,
+        rgba(255, 252, 238, 0.5) 48%,
+        rgba(245, 214, 146, 0.26) 53%,
+        transparent 72%
       );
       mix-blend-mode: soft-light;
+      opacity: var(--sheen-opacity, 0);
+      transform: translateY(var(--sheen-y, -60%));
       will-change: transform, opacity;
     }
 
-    .im-wording__wrap.is-open .im-silk-sheen {
-      animation: silkSheenSweep 2.15s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-    }
-
-    .im-wording__wrap.is-settled .im-silk-sheen {
+    .im-wording__wrap.is-settled .im-scroll-body::before,
+    .im-wording__wrap.is-settled .im-scroll-body::after {
       display: none;
     }
 
-    .im-wording__roller {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: calc(var(--im-w) * var(--im-scroll-hw) * 0.074);
-      background-image: var(--im-scroll-frame);
-      background-size: 100% auto;
-      background-position: 0 92%;
-      background-repeat: no-repeat;
-      pointer-events: none;
-      z-index: 5;
-      top: calc(var(--im-w) * var(--im-scroll-hw) * 0.11);
-      opacity: 1;
-      filter: drop-shadow(0 12px 16px rgba(92, 23, 30, 0.3));
-      will-change: top, opacity;
+    @keyframes silkBreeze {
+      0%, 100% { transform: perspective(1000px) scaleX(1) skewX(0deg); }
+      38% { transform: perspective(1000px) scaleX(1.005) skewX(0.16deg); }
+      72% { transform: perspective(1000px) scaleX(0.996) skewX(-0.12deg); }
     }
-
-    .im-wording__wrap.is-open .im-wording__roller {
-      top: calc(100% - var(--im-w) * var(--im-scroll-hw) * 0.155);
-      opacity: 0;
-      transition:
-        top 2.1s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.45s ease 1.7s;
+    .im-wording__wrap.is-settled {
+      transform-origin: top center;
+      animation: silkBreeze 8.5s ease-in-out infinite;
     }
-
-    .im-wording__wrap.is-settled .im-wording__roller {
-      display: none;
+    @media (prefers-reduced-motion: reduce) {
+      .im-scroll-body { transition: none !important; }
+      .im-wording__wrap.is-settled { animation: none !important; }
     }
 
     .im-wording__inner {
       text-align: center;
-      margin-top: calc(var(--im-w) * var(--im-scroll-hw) * -0.045);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-
-    .im-wording__wrap.is-open .im-wording__inner {
-      opacity: 1;
-      transform: translateY(0);
-      transition:
-        opacity 1.1s ease-out 0.45s,
-        transform 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
-    }
-
-    .im-wording__wrap.is-settled .im-wording__inner {
+      position: relative;
+      z-index: 2;
+      padding: 4px 0 8px;
       opacity: 1;
       transform: none;
     }
@@ -1948,52 +1961,61 @@
       <img src="save the date/lantern.webp" alt="" aria-hidden="true" loading="lazy" class="im-lantern right-1 sm:right-5" style="animation-delay: -2.1s;" />
 
       <div class="im-wording__scroll">
-        <div class="im-wording__wrap is-armed" data-animate="unroll">
-          <div class="im-wording__paper">
-            <span class="im-silk-sheen" aria-hidden="true"></span>
-            <div class="im-wording__inner">
-              <img
-                class="im-wording__icon"
-                src="save the date/Ganesha-Emblem.webp"
-                alt="Ganesha"
-                width="90"
-                loading="lazy"
-                decoding="async"
-              />
+        <div class="im-wording__wrap" data-animate="unroll">
+          <!-- Real Top Golden Rod -->
+          <img class="im-scroll-rod im-scroll-rod--top" src="save the date/scroll-top.webp?v=2" alt="" aria-hidden="true" loading="eager" />
 
-              <p class="im-wording__shloka">
-                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br />
-                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
-              </p>
+          <!-- Physically Expanding Silk Cloth Sheet (0px closed -> full height open) -->
+          <div class="im-scroll-body">
+            <div class="im-scroll-clip">
+              <div class="im-scroll-sheet">
+                <div class="im-wording__inner">
+                  <img
+                    class="im-wording__icon"
+                    src="save the date/Ganesha-Emblem.webp"
+                    alt="Ganesha"
+                    width="90"
+                    loading="lazy"
+                    decoding="async"
+                  />
 
-              <p id="wording-parents-first" class="im-wording__parents im-wording__parents--first">
-                श्रीमती माया दुबे – श्री हेमन्त दुबे
-              </p>
+                  <p class="im-wording__shloka">
+                    वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br />
+                    निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+                  </p>
 
-              <p class="im-wording__request" data-i18n="wordingRequest">
-                हमारी प्रिय सुपुत्री के शुभ विवाह समारोह में आपकी स्नेहमयी उपस्थिति का सादर निमंत्रण देते हैं
-              </p>
+                  <p id="wording-parents-first" class="im-wording__parents im-wording__parents--first">
+                    श्रीमती माया दुबे – श्री हेमन्त दुबे
+                  </p>
 
-              <h2 class="im-wording__names">
-                <span class="im-wording__name" data-i18n="brideFirst">चर्चिका</span>
-                <span class="im-wording__connector" data-i18n="wordingAnd">संग</span>
-                <span class="im-wording__name" data-i18n="groomFirst">हर्ष</span>
-              </h2>
+                  <p class="im-wording__request" data-i18n="wordingRequest">
+                    हमारी प्रिय सुपुत्री के शुभ विवाह समारोह में आपकी स्नेहमयी उपस्थिति का सादर निमंत्रण देते हैं
+                  </p>
 
-              <p class="im-wording__prefix" data-i18n="sonOf">सुपुत्र</p>
+                  <h2 class="im-wording__names">
+                    <span class="im-wording__name" data-i18n="brideFirst">चर्चिका</span>
+                    <span class="im-wording__connector" data-i18n="wordingAnd">संग</span>
+                    <span class="im-wording__name" data-i18n="groomFirst">हर्ष</span>
+                  </h2>
 
-              <p id="wording-parents-second" class="im-wording__parents im-wording__parents--second">
-                श्रीमती रूपा शुक्ला – राजेन्द्र (राजू) शुक्ला
-              </p>
+                  <p class="im-wording__prefix" data-i18n="sonOf">सुपुत्र</p>
 
-              <div class="im-hashtag">
-                <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80" />
-                <p class="im-hashtag__tag">#DishaWedsHarsh</p>
-                <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80" />
+                  <p id="wording-parents-second" class="im-wording__parents im-wording__parents--second">
+                    श्रीमती रूपा शुक्ला – राजेन्द्र (राजू) शुक्ला
+                  </p>
+
+                  <div class="im-hashtag">
+                    <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80" />
+                    <p class="im-hashtag__tag">#DishaWedsHarsh</p>
+                    <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <span class="im-wording__roller" aria-hidden="true"></span>
+
+          <!-- Real Bottom Golden Rod (physically pushed downward as silk unfolds!) -->
+          <img class="im-scroll-rod im-scroll-rod--bottom" src="save the date/scroll-bottom.webp?v=2" alt="" aria-hidden="true" loading="eager" />
         </div>
       </div>
 
@@ -2982,22 +3004,65 @@
       globalPetals.appendChild(petal);
     }
 
-    // 2b. Royal Scroll Unroll Observer (armed only after gate unlocks so Hero always shows first)
+    // 2b. True 3-Piece Physical Scroll Unroll — stays CLOSED briefly (650ms), then animates exact pixel height
+    // so the real bottom golden rod stays 100% glued to the silk cloth with ZERO gap at every frame!
     function initUnrollObserver() {
+      const wraps = Array.from(document.querySelectorAll('[data-animate="unroll"]'));
+      if (!wraps.length) return;
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        wraps.forEach((el) => el.classList.add('is-open', 'is-settled'));
+        return;
+      }
+
+      const HOLD_CLOSED_MS = 120;
+      const UNROLL_DURATION_MS = 850;
+
+      function animateHeightOpen(el) {
+        const body = el.querySelector('.im-scroll-body');
+        const sheet = el.querySelector('.im-scroll-sheet');
+        if (!body || !sheet) {
+          el.classList.add('is-open', 'is-settled');
+          return;
+        }
+        el.classList.add('is-open');
+        const targetH = sheet.offsetHeight;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / UNROLL_DURATION_MS);
+          // Perlin smootherstep S-curve: buttery start, fast silky glide, softest settle
+          const eased = t * t * t * (t * (t * 6 - 15) + 10);
+          const wave = Math.sin(eased * Math.PI);
+          body.style.height = `${(eased * targetH).toFixed(1)}px`;
+          body.style.setProperty('--fold-opacity', (wave * 0.95).toFixed(3));
+          body.style.setProperty('--sheen-opacity', (wave * 0.65).toFixed(3));
+          body.style.setProperty('--sheen-y', `${(-60 + eased * 120).toFixed(1)}%`);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            body.style.height = 'auto';
+            body.style.setProperty('--fold-opacity', '0');
+            body.style.setProperty('--sheen-opacity', '0');
+            el.classList.add('is-settled');
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
       const unrollObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const wrap = entry.target;
-              wrap.classList.add('is-open');
-              setTimeout(() => wrap.classList.add('is-settled'), 2200);
-              unrollObserver.unobserve(wrap);
-            }
-      });
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            unrollObserver.unobserve(el);
+            setTimeout(() => animateHeightOpen(el), HOLD_CLOSED_MS);
+          });
         },
-        { threshold: 0.25 }
+        { threshold: 0.35 }
       );
-      document.querySelectorAll('[data-animate="unroll"]').forEach((el) => unrollObserver.observe(el));
+      wraps.forEach((el) => unrollObserver.observe(el));
     }
 
     // 3. Auto Scroll-Triggered & Tap-Toggle Scalloped Arch Doorway Reveal (Save the Date)
