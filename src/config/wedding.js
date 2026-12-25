@@ -279,8 +279,8 @@ window.WEDDING_CONFIG = {
     badgeEn: "Baal Aagrah",
     lineHi: "“नन्हे-नन्हे पाँव हैं, कैसे आएँ बुलाने को, इस प्यारी सी शादी में भूल न जाना आने को।”",
     lineEn: "“With little feet and big excitement, we can’t wait to welcome you — please don’t forget to join the wedding celebration!”",
-    fromHi: "— लिपाक्षी",
-    fromEn: "— लिपाक्षी",
+    fromHi: "— लिपाक्षी, नक्षत्र, आध्या, मानविका, अथर्व",
+    fromEn: "— लिपाक्षी, नक्षत्र, आध्या, मानविका, अथर्व",
   },
 
   mapLocations: [
