@@ -1603,6 +1603,7 @@
   <!-- Intro Shankh + Background Folk Audio (Muted until tap) -->
   <audio id="shankh-audio" preload="auto"></audio>
   <audio id="bg-music" loop preload="auto"></audio>
+  <audio id="flute-music" loop preload="auto"></audio>
 
   <!-- Top-Left Language Toggle (हिन्दी / English) -->
   <button
@@ -2934,26 +2935,84 @@
     document.getElementById('bride-photo').src = CFG.families.bride.photo;
     applyDynamicLang();
 
-    // 1. Audio + Royal Gate Intro (shankh.mp3 -> rajasthani-folk.mp3 + doors.mp4)
+    // 1. Audio + Royal Gate Intro (shankh.mp3 -> rajasthani-folk 1.mp3 -> flute cover.mp3 from #families onward)
     const shankhAudio = document.getElementById('shankh-audio');
     shankhAudio.src = CFG.assets.shankhAudio;
     const bgMusic = document.getElementById('bg-music');
     bgMusic.src = CFG.assets.audio;
+    const fluteMusic = document.getElementById('flute-music');
+    fluteMusic.src = CFG.assets.fluteAudio || 'flute%20cover.mp3';
     const musicToggle = document.getElementById('music-toggle');
     const musicBars = document.getElementById('music-bars');
     const musicSlash = document.getElementById('music-muted-slash');
     let userMuted = false;
+    let switchedToFlute = false;
+    let fadeTimer = null;
 
     function syncAudioUI(on) {
       musicBars.classList.toggle('is-playing', on);
       musicSlash.style.opacity = on ? '0' : '1';
     }
 
-    function startFolkMusic() {
+    function startActiveMusic() {
       if (userMuted) return;
-      bgMusic.muted = false;
-      bgMusic.volume = 0.4;
-      bgMusic.play().then(() => syncAudioUI(true)).catch(() => {});
+      const target = switchedToFlute ? fluteMusic : bgMusic;
+      const other = switchedToFlute ? bgMusic : fluteMusic;
+      other.pause();
+      target.muted = false;
+      target.volume = switchedToFlute ? 0.42 : 0.4;
+      target.play().then(() => syncAudioUI(true)).catch(() => {});
+    }
+
+    function startFolkMusic() {
+      startActiveMusic();
+    }
+
+    function crossfadeToFlute() {
+      if (switchedToFlute) return;
+      switchedToFlute = true;
+      if (userMuted) return;
+
+      shankhAudio.pause();
+      fluteMusic.muted = false;
+      fluteMusic.volume = 0;
+      fluteMusic.play().then(() => syncAudioUI(true)).catch(() => {});
+
+      const STEPS = 24;
+      const STEP_MS = 50; // ~1.2s silky crossfade
+      const fromVol = bgMusic.paused ? 0 : bgMusic.volume;
+      const toVol = 0.42;
+      let step = 0;
+      if (fadeTimer) clearInterval(fadeTimer);
+      fadeTimer = setInterval(() => {
+        step++;
+        const t = Math.min(1, step / STEPS);
+        bgMusic.volume = Math.max(0, fromVol * (1 - t));
+        fluteMusic.volume = Math.min(toVol, toVol * t);
+        if (t >= 1) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          bgMusic.pause();
+          bgMusic.currentTime = 0;
+        }
+      }, STEP_MS);
+    }
+
+    function initFamiliesAudioObserver() {
+      const fam = document.getElementById('families');
+      if (!fam) return;
+      const famObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              crossfadeToFlute();
+              famObserver.unobserve(fam);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      famObserver.observe(fam);
     }
 
     // Show ON by default
@@ -2962,13 +3021,15 @@
     musicToggle.addEventListener('click', () => {
       if (!userMuted) {
         userMuted = true;
+        if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
         shankhAudio.pause();
         bgMusic.pause();
+        fluteMusic.pause();
         syncAudioUI(false);
       } else {
         userMuted = false;
         syncAudioUI(true);
-        startFolkMusic();
+        startActiveMusic();
       }
     });
 
@@ -2997,6 +3058,7 @@
       startHeroHandwriting();
       initUnrollObserver();
       initDoorwayObserver();
+      initFamiliesAudioObserver();
     }
 
     function openRoyalGate() {
@@ -3019,17 +3081,28 @@
           startFolkMusic();
         }
 
-        // Prime bgMusic inside user gesture for iOS Safari, guarded against race condition
+        // Prime bgMusic & fluteMusic inside user gesture for iOS Safari, guarded against race condition
         bgMusic.muted = true;
         bgMusic.play().then(() => {
-          if (!folkStarted) {
+          if (!folkStarted && !switchedToFlute) {
             bgMusic.pause();
             bgMusic.currentTime = 0;
           }
           bgMusic.muted = false;
         }).catch(() => {
           bgMusic.muted = false;
-      });
+        });
+
+        fluteMusic.muted = true;
+        fluteMusic.play().then(() => {
+          if (!switchedToFlute) {
+            fluteMusic.pause();
+            fluteMusic.currentTime = 0;
+          }
+          fluteMusic.muted = false;
+        }).catch(() => {
+          fluteMusic.muted = false;
+        });
 
         shankhAudio.volume = 0.75;
         shankhAudio.currentTime = 0;
