@@ -930,51 +930,51 @@
       animation: petalDrift linear infinite;
     }
 
-    /* Personal Footer Rose Petal ("Crafted with love by Manthan for my didi") */
+    /* Personal Footer Rose Petal ("Crafted with love by Manthan for my didi") — full-screen fixed like rose petals */
     @keyframes manthanPetalDrift {
       0% {
-        transform: translate(-50%, -260px) rotate(-8deg) scale(0.92);
+        transform: translate(-50%, -45vh) rotate(-8deg) scale(0.92);
         opacity: 0;
       }
       10% {
         opacity: 1;
       }
       30% {
-        transform: translate(calc(-50% + 18px), 220px) rotate(4deg) scale(1);
+        transform: translate(calc(-50% + 16px), 24vh) rotate(4deg) scale(1);
         opacity: 1;
       }
       42% {
-        transform: translate(calc(-50% - 6px), 300px) rotate(-2.5deg) scale(1.03);
+        transform: translate(calc(-50% - 6px), 34vh) rotate(-2.5deg) scale(1.03);
         opacity: 1;
       }
       62% {
-        transform: translate(calc(-50% + 8px), 322px) rotate(2deg) scale(1.03);
+        transform: translate(calc(-50% + 8px), 37vh) rotate(2deg) scale(1.03);
         opacity: 1;
       }
       86% {
-        transform: translate(calc(-50% - 18px), 760px) rotate(-6deg) scale(0.98);
-        opacity: 0.9;
+        transform: translate(calc(-50% - 16px), 86vh) rotate(-6deg) scale(0.98);
+        opacity: 0.92;
       }
       100% {
-        transform: translate(calc(-50% + 10px), 980px) rotate(5deg) scale(0.92);
+        transform: translate(calc(-50% + 10px), 118vh) rotate(5deg) scale(0.92);
         opacity: 0;
       }
     }
     .manthan-petal {
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 50%;
       width: min(56vw, 225px);
       height: auto;
       pointer-events: none;
-      z-index: 25;
+      z-index: 45;
       opacity: 0;
-      transform: translate(-50%, -260px);
-      filter: drop-shadow(0 12px 24px rgba(110, 30, 43, 0.25));
+      transform: translate(-50%, -45vh);
+      filter: drop-shadow(0 12px 24px rgba(110, 30, 43, 0.28));
       will-change: transform, opacity;
     }
     .manthan-petal.is-drifting {
-      animation: manthanPetalDrift 16s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+      animation: manthanPetalDrift 15s cubic-bezier(0.37, 0, 0.63, 1) forwards;
     }
     @media (min-width: 640px) {
       .manthan-petal {
@@ -985,7 +985,7 @@
       .manthan-petal.is-drifting {
         animation: none;
         opacity: 1;
-        transform: translate(-50%, 40px);
+        transform: translate(-50%, 30vh);
       }
     }
 
@@ -2521,15 +2521,6 @@
          STEP 7: THANK YOU FOOTER (Night Palace Arch + Lotus Pond)
          ======================================================= -->
     <footer id="site-footer" class="relative flex min-h-[780px] flex-col items-center justify-center overflow-hidden text-center sm:min-h-[960px]">
-      <!-- Personal Floating Petal Message (triggers 3s after reaching footer, pauses softly mid-way to read) -->
-      <img
-        id="manthan-petal"
-        src="assets/manthan-petal.webp"
-        alt="Crafted with love by Manthan for my didi"
-        loading="lazy"
-        aria-hidden="true"
-        class="manthan-petal"
-      />
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
         <img src="assets/night-top.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
         <div
@@ -3724,6 +3715,7 @@
               waitTimer = setTimeout(() => {
                 waitTimer = null;
                 started = true;
+                footerObserver.unobserve(footerEl);
                 petalEl.classList.remove('is-drifting');
                 void petalEl.offsetWidth;
                 petalEl.classList.add('is-drifting');
@@ -3734,11 +3726,21 @@
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.2 }
       );
       footerObserver.observe(footerEl);
     })();
   </script>
+  <!-- Full-Screen Personal Floating Petal (triggers once after 450ms when guest reaches footer) -->
+  <img
+    id="manthan-petal"
+    src="assets/manthan-petal.webp"
+    alt="Crafted with love by Manthan for my didi"
+    loading="lazy"
+    aria-hidden="true"
+    class="manthan-petal"
+  />
+
   <!-- Vercel Web Analytics (activates automatically once enabled in Vercel Dashboard) -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
