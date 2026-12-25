@@ -181,12 +181,91 @@
       animation: sunlightCover 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* #1 Double Expanding Gold Ripple Rings */
+    .seal-ripple {
+      position: absolute;
+      width: 10rem;
+      height: 10rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(242, 211, 136, 0.78);
+      box-shadow: 0 0 14px rgba(242, 211, 136, 0.32), inset 0 0 10px rgba(242, 211, 136, 0.16);
+      pointer-events: none;
+      animation: sealRipple 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .seal-ripple--delay {
+      animation-delay: 1.2s;
+    }
+    @media (min-width: 640px) {
+      .seal-ripple { width: 11rem; height: 11rem; }
+    }
+    @keyframes sealRipple {
+      0% { transform: scale(0.94); opacity: 0.85; }
+      70% { opacity: 0.28; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+
+    /* #2 Gentle Breathing Pulse on Ganesha Seal */
+    .seal-breath {
+      animation: sealBreath 2.6s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.055); }
+    }
+
+    /* #2 Diagonal Warm Gold Shimmer Sweep clipped to seal circle */
+    .seal-shimmer-wrap {
+      position: absolute;
+      width: 8.6rem;
+      height: 8.6rem;
+      border-radius: 9999px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+    @media (min-width: 640px) {
+      .seal-shimmer-wrap { width: 9.6rem; height: 9.6rem; }
+    }
+    .seal-shimmer-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 246, 214, 0.52) 48%,
+        rgba(242, 206, 120, 0.25) 54%,
+        transparent 64%
+      );
+      transform: translateX(-115%);
+      animation: sealShimmer 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes sealShimmer {
+      0% { transform: translateX(-115%); }
+      38%, 100% { transform: translateX(115%); }
+    }
+
+    .ganesha-seal-btn.is-expanding .seal-ripple,
+    .ganesha-seal-btn.is-expanding .seal-shimmer-wrap {
+      opacity: 0;
+      animation: none;
+      transition: opacity 0.2s ease;
+    }
+
     .seal-halo {
       animation: sealPulse 2.8s ease-in-out infinite;
     }
     @keyframes sealPulse {
-      0%, 100% { transform: scale(1); opacity: 0.75; }
-      50% { transform: scale(1.07); opacity: 1; }
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seal-ripple, .seal-breath, .seal-shimmer-wrap::after, .seal-halo {
+        animation: none !important;
+      }
     }
 
     /* Floating Rose Petals */
@@ -1662,13 +1741,18 @@
         aria-label="Tap Ganesha wax seal to open invitation"
         class="ganesha-seal-btn group relative flex items-center justify-center focus:outline-none"
       >
-        <span class="seal-halo absolute h-40 w-40 rounded-full border border-gold-light/65 sm:h-44 sm:w-44"></span>
+        <!-- #1 Double Expanding Gold Ripple Rings -->
+        <span class="seal-ripple" aria-hidden="true"></span>
+        <span class="seal-ripple seal-ripple--delay" aria-hidden="true"></span>
+        <span class="seal-halo absolute h-40 w-40 rounded-full border border-gold-light/65 sm:h-44 sm:w-44" aria-hidden="true"></span>
+        <!-- #2 Gentle Breathing Seal + Diagonal Gold Shimmer -->
         <img
           id="ganesha-seal-img"
           src="assets/ganesha-wax-seal.png"
           alt="Ganesha Royal Wax Seal"
-          class="h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40"
+          class="seal-breath relative z-[2] h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40"
         />
+        <span class="seal-shimmer-wrap" aria-hidden="true"></span>
       </button>
 
       <!-- Bottom Maroon "Tap to open" Pill Button -->
