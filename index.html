@@ -2230,18 +2230,29 @@
   <!-- Top-Center Floating Patrika PDF Download Pill -->
   <a id="patrika-download-btn" href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
     aria-label="Download wedding patrika PDF"
-    class="fixed left-[43%] top-3 z-[45] flex min-h-[40px] -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-peacock px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-1/2 sm:top-4 sm:min-h-[44px] sm:px-4 sm:text-xs">
+    class="fixed left-[43%] top-3 z-[45] flex min-h-[38px] -translate-x-1/2 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-white/40 bg-peacock px-2.5 py-1.5 text-[10.5px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-1/2 sm:top-4 sm:min-h-[44px] sm:gap-1.5 sm:px-4 sm:text-xs">
     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
       <polyline points="7 10 12 15 17 10" />
       <line x1="12" y1="15" x2="12" y2="3" />
     </svg>
-    <span>पत्रिका PDF</span>
+    <span id="patrika-download-label">पत्रिका PDF</span>
   </a>
 
-  <!-- Top-Right (Left of Mute): Simple Text Mode Toggle (Spectacles SVG icon, zero emojis) -->
+  <!-- Top-Right: Add to Home Screen Install Button (Hindi) -->
+  <button id="pwa-install-btn" type="button"
+    style="position:fixed;right:12px;top:12px;z-index:45;display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 9px;border-radius:999px;background:linear-gradient(135deg,#6E1E2B 0%,#4E121C 100%);border:1.5px solid #E8C45E;color:#FFF3DC;font-size:10px;font-weight:600;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,0.3),0 0 10px rgba(212,175,55,0.28);cursor:pointer;">
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+    <span id="pwa-install-label">होम स्क्रीन पर जोड़ें</span>
+  </button>
+
+  <!-- Bottom-Left: Simple Text Mode Toggle (Spectacles SVG icon, zero emojis) -->
   <button id="simple-mode-toggle" type="button" aria-label="बड़े अक्षरों में सरल पाठ देखें" title="बड़े अक्षरों में सरल पाठ देखें"
-    class="fixed right-[60px] top-3 z-[55] flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:right-[68px] sm:top-4 sm:h-11 sm:w-11">
+    class="fixed left-3 bottom-3 z-[55] flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-4 sm:bottom-4 sm:h-11 sm:w-11">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="6.5" cy="14" r="3.5" />
       <circle cx="17.5" cy="14" r="3.5" />
@@ -2251,9 +2262,9 @@
     </svg>
   </button>
 
-  <!-- Floating Circular Teal Audio Toggle (Music ON by default) -->
+  <!-- Bottom-Right: Floating Circular Teal Audio Toggle (Music ON by default) -->
   <button id="music-toggle" type="button" aria-label="Toggle background music"
-    class="fixed right-3 top-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:right-4 sm:top-4 sm:h-11 sm:w-11">
+    class="fixed right-3 bottom-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:right-4 sm:bottom-4 sm:h-11 sm:w-11">
     <span id="music-bars" class="is-playing flex h-4 items-end gap-[3px]">
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
@@ -3367,6 +3378,14 @@
       }
       const fht = document.getElementById('footer-hashtag');
       if (fht) fht.textContent = CFG.couple.hashtag;
+
+      // Top bar dynamic labels (Patrika PDF + Add to Home Screen)
+      const patrikaLbl = document.getElementById('patrika-download-label');
+      if (patrikaLbl) patrikaLbl.textContent = isHi ? 'पत्रिका PDF' : 'Patrika PDF';
+      const pwaLbl = document.getElementById('pwa-install-label');
+      if (pwaLbl) pwaLbl.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
+      const iosTitle = document.getElementById('ios-install-title');
+      if (iosTitle) iosTitle.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
 
       // Re-render celebrations, gallery alt texts & map tooltips/popups if ready
       if (typeof window.__renderCelebrations === 'function') window.__renderCelebrations();
@@ -4691,17 +4710,6 @@
     })();
   </script>
 
-  <!-- Subtle Add to Home Screen Floating Button -->
-  <button id="pwa-install-btn" type="button" hidden
-    style="position:fixed;left:14px;bottom:14px;z-index:35;display:none;align-items:center;gap:6px;min-height:38px;padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,#6E1E2B 0%,#4E121C 100%);border:1.5px solid #E8C45E;color:#FFF3DC;font-size:12px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.32),0 0 12px rgba(212,175,55,0.28);cursor:pointer;">
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 3v12" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 21h14" />
-    </svg>
-    <span id="pwa-install-label">होम स्क्रीन पर जोड़ें</span>
-  </button>
-
   <!-- iOS Safari Add to Home Screen Guide -->
   <div id="ios-install-modal" hidden
     style="position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.68);padding:16px;backdrop-filter:blur(4px);"
@@ -4733,7 +4741,6 @@
       var isStandalone =
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
-      if (isStandalone) return;
 
       var ua = window.navigator.userAgent || '';
       var isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
@@ -4749,6 +4756,36 @@
         installBtn.style.display = 'none';
       }
 
+      if (isStandalone) {
+        hideInstallBtn();
+        return;
+      }
+
+      // Show button by default unless already installed in standalone mode
+      showInstallBtn();
+
+      function openInstallGuide() {
+        if (!iosModal) return;
+        var lang = (typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang) || 'hi';
+        var isHi = lang === 'hi';
+        var titleEl = document.getElementById('ios-install-title');
+        var descEl = document.getElementById('ios-install-desc');
+        if (titleEl) titleEl.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
+        if (descEl) {
+          if (isIOS) {
+            descEl.innerHTML = isHi
+              ? 'नीचे <strong>Share (⬆)</strong> बटन दबाएँ और फिर <strong>“Add to Home Screen”</strong> चुनें — बिना इंटरनेट भी निमंत्रण आसानी से खुल जाएगा।'
+              : 'Tap the <strong>Share (⬆)</strong> button below and choose <strong>“Add to Home Screen”</strong> so the invite opens anytime — even offline.';
+          } else {
+            descEl.innerHTML = isHi
+              ? 'ब्राउज़र के ऊपर दाईं ओर <strong>मेनू (⋮)</strong> खोलें और <strong>“Add to Home screen” / “Install app”</strong> चुनें — बिना इंटरनेट भी निमंत्रण खुल जाएगा।'
+              : 'Open the browser <strong>menu (⋮)</strong> and choose <strong>“Add to Home screen” / “Install app”</strong> so the invite opens anytime — even offline.';
+          }
+        }
+        iosModal.hidden = false;
+        iosModal.style.display = 'flex';
+      }
+
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
@@ -4760,10 +4797,6 @@
         hideInstallBtn();
       });
 
-      if (isIOS) {
-        showInstallBtn();
-      }
-
       installBtn.addEventListener('click', function () {
         if (deferredPrompt) {
           deferredPrompt.prompt();
@@ -4771,9 +4804,8 @@
             deferredPrompt = null;
             hideInstallBtn();
           });
-        } else if (isIOS && iosModal) {
-          iosModal.hidden = false;
-          iosModal.style.display = 'flex';
+        } else {
+          openInstallGuide();
         }
       });
 
@@ -4789,6 +4821,187 @@
           }
         });
       }
+    })();
+  </script>
+
+  <!-- Idle Swipe-Up Hand Gesture Hint (Icon only, no text) -->
+  <div id="scroll-swipe-hint" aria-hidden="true">
+    <span class="swipe-track"></span>
+    <span class="swipe-chevrons">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 15 6-6 6 6" />
+      </svg>
+    </span>
+    <span class="swipe-hand">
+      <svg viewBox="0 0 36 42" width="34" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="swipe-tap-ring" cx="17" cy="7" r="6" stroke="#FFE594" stroke-width="1.6" />
+        <path d="M17 6.5V22.5M17 6.5C17 4.84 15.66 3.5 14 3.5C12.34 3.5 11 4.84 11 6.5V23.5L8.2 20.6C7.05 19.45 5.15 19.45 4 20.6C2.85 21.75 2.85 23.65 4 24.8L11.6 33.4C13.3 35.3 15.7 36.4 18.2 36.4H22.2C27.1 36.4 31 32.5 31 27.6V18.5C31 16.84 29.66 15.5 28 15.5C26.34 15.5 25 16.84 25 18.5V16.5C25 14.84 23.66 13.5 22 13.5C20.34 13.5 19 14.84 19 16.5V15.5C19 13.84 17.66 12.5 16 12.5" stroke="#5C171E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#FFF8EE" />
+        <circle cx="14" cy="6.5" r="2.1" fill="#F4D57A" />
+      </svg>
+    </span>
+  </div>
+  <style>
+    #scroll-swipe-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 34;
+      width: 56px;
+      height: 88px;
+      border-radius: 999px;
+      background: rgba(78, 18, 28, 0.78);
+      border: 1.5px solid rgba(244, 213, 122, 0.78);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    }
+
+    #scroll-swipe-hint.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #scroll-swipe-hint .swipe-track {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      width: 4px;
+      height: 44px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: linear-gradient(to top, rgba(244, 213, 122, 0.05), rgba(255, 229, 148, 0.65));
+      opacity: 0.75;
+    }
+
+    #scroll-swipe-hint .swipe-chevrons {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #FFE594;
+      animation: swipeChevronPulse 1.9s ease-in-out infinite;
+    }
+
+    #scroll-swipe-hint .swipe-hand {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%) translateY(6px);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+      animation: swipeHandUp 1.9s cubic-bezier(0.37, 0, 0.25, 1) infinite;
+    }
+
+    #scroll-swipe-hint .swipe-tap-ring {
+      transform-origin: 17px 7px;
+      animation: swipeTapRing 1.9s ease-out infinite;
+    }
+
+    @keyframes swipeHandUp {
+      0% {
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0;
+      }
+      18% {
+        transform: translateX(-50%) translateY(8px);
+        opacity: 1;
+      }
+      72% {
+        transform: translateX(-50%) translateY(-22px);
+        opacity: 1;
+      }
+      92%, 100% {
+        transform: translateX(-50%) translateY(-26px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes swipeTapRing {
+      0%, 10% { opacity: 0; transform: scale(0.5); }
+      24% { opacity: 0.9; transform: scale(1); }
+      52%, 100% { opacity: 0; transform: scale(1.6); }
+    }
+
+    @keyframes swipeChevronPulse {
+      0%, 100% { opacity: 0.35; transform: translateX(-50%) translateY(3px); }
+      55% { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #scroll-swipe-hint .swipe-chevrons,
+      #scroll-swipe-hint .swipe-hand,
+      #scroll-swipe-hint .swipe-tap-ring {
+        animation: none;
+      }
+      #scroll-swipe-hint .swipe-hand {
+        transform: translateX(-50%) translateY(-6px);
+        opacity: 1;
+      }
+    }
+  </style>
+  <script>
+    (function initIdleSwipeHint() {
+      var hint = document.getElementById('scroll-swipe-hint');
+      if (!hint) return;
+
+      var IDLE_MS = 4000;
+      var idleTimer = null;
+
+      function isOverlayOpen() {
+        var gate = document.getElementById('royal-gate');
+        if (gate && !gate.classList.contains('gate-hidden')) return true;
+
+        var eventModal = document.getElementById('event-modal');
+        if (eventModal && !eventModal.classList.contains('hidden')) return true;
+
+        var iosModal = document.getElementById('ios-install-modal');
+        if (iosModal && !iosModal.hidden && iosModal.style.display !== 'none') return true;
+
+        var simpleView = document.getElementById('simple-text-view');
+        if (simpleView && !simpleView.hidden) return true;
+
+        return false;
+      }
+
+      function isNearBottom() {
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        var winH = window.innerHeight || document.documentElement.clientHeight;
+        return docH - (scrollY + winH) < 160;
+      }
+
+      function hideHint() {
+        hint.classList.remove('is-visible');
+      }
+
+      function scheduleHint() {
+        if (idleTimer) clearTimeout(idleTimer);
+        hideHint();
+        idleTimer = setTimeout(function () {
+          if (!isOverlayOpen() && !isNearBottom()) {
+            hint.classList.add('is-visible');
+          }
+        }, IDLE_MS);
+      }
+
+      window.addEventListener('scroll', scheduleHint, { passive: true });
+      window.addEventListener('touchstart', scheduleHint, { passive: true });
+      window.addEventListener('touchmove', scheduleHint, { passive: true });
+      window.addEventListener('pointerdown', scheduleHint, { passive: true });
+      window.addEventListener('wheel', scheduleHint, { passive: true });
+      window.addEventListener('keydown', scheduleHint, { passive: true });
+      window.addEventListener('resize', scheduleHint, { passive: true });
+
+      scheduleHint();
     })();
   </script>
 

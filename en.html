@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" translate="no" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation — Charchika &amp; Harsh</title>
-  <meta name="description" content="Shubh Vivaah • You are warmly invited to celebrate the wedding of Charchika &amp; Harsh." />
+  <meta name="description"
+    content="Shubh Vivaah • You are warmly invited to celebrate the wedding of Charchika &amp; Harsh." />
 
   <!-- WhatsApp / Open Graph Link Preview (English — top of <head> for instant crawler parsing) -->
   <meta property="og:type" content="website" />
@@ -40,7 +42,9 @@
   <!-- Google Fonts: Yatra One, Rozha One, Kalam, Bodoni Moda, Cormorant Garamond, Poppins, Playfair Display, Great Vibes, Plus Jakarta Sans, Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Eczar:wght@400;500;600;700&family=Great+Vibes&family=Kalam:wght@400;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Eczar:wght@400;500;600;700&family=Great+Vibes&family=Kalam:wght@400;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -91,7 +95,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <style>
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       background-color: #FFF9F5;
@@ -109,6 +114,7 @@
         transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 1.8s ease;
     }
+
     .gate-overlay.gate-hidden {
       opacity: 0;
       transform: scale(1.06);
@@ -117,20 +123,52 @@
     }
 
     /* Personalized Guest Plaque on Gate Pink Wall */
-    .gate-art { position: absolute; inset: 0; }
+    .gate-art {
+      position: absolute;
+      inset: 0;
+    }
+
     .guest-nameplate {
-      position: absolute; top: 22.8%; left: 50%; z-index: 15;
-      transform: translate(-50%, -50%); width: min(82%, 310px);
-      pointer-events: none; text-align: center; padding: 9px 18px 11px;
-      filter: drop-shadow(0 4px 10px rgba(92,23,30,.22));
+      position: absolute;
+      top: 22.8%;
+      left: 50%;
+      z-index: 15;
+      transform: translate(-50%, -50%);
+      width: min(82%, 310px);
+      pointer-events: none;
+      text-align: center;
+      padding: 9px 18px 11px;
+      filter: drop-shadow(0 4px 10px rgba(92, 23, 30, .22));
       transition: opacity .35s ease, transform .35s ease;
     }
-    .guest-nameplate.is-fading { opacity: 0; transform: translate(-50%, -56%) scale(.96); }
-    .plaque-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-    .guest-label { display: block; font: 600 clamp(9.5px, 2.6vw, 11.5px)/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: .18em; color: #5C171E; }
+
+    .guest-nameplate.is-fading {
+      opacity: 0;
+      transform: translate(-50%, -56%) scale(.96);
+    }
+
+    .plaque-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .guest-label {
+      display: block;
+      font: 600 clamp(9.5px, 2.6vw, 11.5px)/1.2 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: .18em;
+      color: #5C171E;
+    }
+
     .guest-name {
       display: block;
-      margin-top: 2px; padding: 1px 4px 2px; color: #4A1217; text-wrap: balance; overflow-wrap: anywhere;
+      margin-top: 2px;
+      padding: 1px 4px 2px;
+      color: #4A1217;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
       font: italic 700 clamp(15px, 4.1vw, 20px)/1.28 'Cormorant Garamond', Georgia, serif;
       font-size: calc(clamp(15px, 4.1vw, 20px) * var(--name-scale, 1));
     }
@@ -140,6 +178,7 @@
       transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease 1.2s, filter 1.35s ease;
       will-change: transform, opacity;
     }
+
     .ganesha-seal-btn.is-expanding {
       transform: scale(2.8);
       opacity: 0;
@@ -150,6 +189,7 @@
     .open-pill-btn {
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
+
     .open-pill-btn.is-fading {
       opacity: 0;
       transform: scale(0.92);
@@ -161,10 +201,12 @@
         opacity: 0;
         transform: scale(0.2) rotate(0deg);
       }
+
       42% {
         opacity: 1;
         transform: scale(1.15) rotate(12deg);
       }
+
       100% {
         opacity: 0;
         transform: scale(1.45) rotate(26deg);
@@ -200,16 +242,32 @@
       animation: sealRipple 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
       will-change: transform, opacity;
     }
+
     .seal-ripple--delay {
       animation-delay: 1.2s;
     }
+
     @media (min-width: 640px) {
-      .seal-ripple { width: 11rem; height: 11rem; }
+      .seal-ripple {
+        width: 11rem;
+        height: 11rem;
+      }
     }
+
     @keyframes sealRipple {
-      0% { transform: scale(0.94); opacity: 0.85; }
-      70% { opacity: 0.28; }
-      100% { transform: scale(1.52); opacity: 0; }
+      0% {
+        transform: scale(0.94);
+        opacity: 0.85;
+      }
+
+      70% {
+        opacity: 0.28;
+      }
+
+      100% {
+        transform: scale(1.52);
+        opacity: 0;
+      }
     }
 
     /* #2 Gentle Breathing Pulse on Ganesha Seal */
@@ -217,9 +275,17 @@
       animation: sealBreath 2.6s ease-in-out infinite;
       will-change: transform;
     }
+
     @keyframes sealBreath {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.055); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.055);
+      }
     }
 
     /* #2 Diagonal Warm Gold Shimmer Sweep clipped to seal circle */
@@ -232,27 +298,37 @@
       pointer-events: none;
       z-index: 3;
     }
+
     @media (min-width: 640px) {
-      .seal-shimmer-wrap { width: 9.6rem; height: 9.6rem; }
+      .seal-shimmer-wrap {
+        width: 9.6rem;
+        height: 9.6rem;
+      }
     }
+
     .seal-shimmer-wrap::after {
       content: "";
       position: absolute;
       inset: -30%;
-      background: linear-gradient(
-        118deg,
-        transparent 38%,
-        rgba(255, 246, 214, 0.52) 48%,
-        rgba(242, 206, 120, 0.25) 54%,
-        transparent 64%
-      );
+      background: linear-gradient(118deg,
+          transparent 38%,
+          rgba(255, 246, 214, 0.52) 48%,
+          rgba(242, 206, 120, 0.25) 54%,
+          transparent 64%);
       transform: translateX(-115%);
       animation: sealShimmer 3.6s ease-in-out infinite;
       will-change: transform;
     }
+
     @keyframes sealShimmer {
-      0% { transform: translateX(-115%); }
-      38%, 100% { transform: translateX(115%); }
+      0% {
+        transform: translateX(-115%);
+      }
+
+      38%,
+      100% {
+        transform: translateX(115%);
+      }
     }
 
     .ganesha-seal-btn.is-expanding .seal-ripple,
@@ -265,12 +341,27 @@
     .seal-halo {
       animation: sealPulse 2.8s ease-in-out infinite;
     }
+
     @keyframes sealPulse {
-      0%, 100% { transform: scale(1); opacity: 0.72; }
-      50% { transform: scale(1.06); opacity: 1; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.72;
+      }
+
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .seal-ripple, .seal-breath, .seal-shimmer-wrap::after, .seal-halo {
+
+      .seal-ripple,
+      .seal-breath,
+      .seal-shimmer-wrap::after,
+      .seal-halo {
         animation: none !important;
       }
     }
@@ -281,13 +372,21 @@
         transform: translate3d(0, -8vh, 0) rotate(0deg);
         opacity: 0;
       }
-      12% { opacity: 0.82; }
-      85% { opacity: 0.75; }
+
+      12% {
+        opacity: 0.82;
+      }
+
+      85% {
+        opacity: 0.75;
+      }
+
       100% {
         transform: translate3d(36px, 108vh, 0) rotate(320deg);
         opacity: 0;
       }
     }
+
     .rose-petal {
       position: absolute;
       top: -8vh;
@@ -298,21 +397,19 @@
 
     /* Portrait Arch Clip (pixel-exact from assets/frame-mask.webp — works on file:// and https://) */
     .jg-portrait-well {
-      clip-path: polygon(
-        1.80% 24.40%, 2.67% 20.90%, 4.00% 20.00%, 5.33% 19.40%, 6.67% 19.00%, 8.00% 18.40%,
-        9.33% 15.80%, 10.67% 14.50%, 12.00% 13.60%, 13.33% 13.00%, 14.67% 12.50%, 16.00% 12.10%,
-        17.33% 11.80%, 18.67% 11.60%, 20.00% 11.50%, 21.33% 11.50%, 22.67% 11.00%, 24.00% 9.30%,
-        25.33% 8.30%, 26.67% 7.60%, 28.00% 7.10%, 29.33% 6.70%, 30.67% 6.50%, 32.00% 6.30%,
-        33.33% 6.30%, 34.67% 6.30%, 36.00% 6.50%, 37.33% 6.60%, 38.67% 5.60%, 40.00% 4.70%,
-        41.33% 4.10%, 42.67% 3.60%, 44.00% 3.30%, 45.33% 2.90%, 46.67% 2.50%, 48.00% 1.90%,
-        49.33% 1.20%, 50.67% 1.20%, 52.00% 2.00%, 53.33% 2.60%, 54.67% 3.00%, 56.00% 3.40%,
-        57.33% 3.70%, 58.67% 4.20%, 60.00% 4.80%, 61.33% 5.70%, 62.67% 6.60%, 64.00% 6.40%,
-        65.33% 6.30%, 66.67% 6.30%, 68.00% 6.30%, 69.33% 6.50%, 70.67% 6.80%, 72.00% 7.20%,
-        73.33% 7.70%, 74.67% 8.50%, 76.00% 9.50%, 77.33% 11.30%, 78.67% 11.50%, 80.00% 11.50%,
-        81.33% 11.60%, 82.67% 11.90%, 84.00% 12.20%, 85.33% 12.50%, 86.67% 13.10%, 88.00% 13.80%,
-        89.33% 14.70%, 90.67% 16.00%, 92.00% 18.60%, 93.33% 19.10%, 94.67% 19.60%, 96.00% 20.20%,
-        97.33% 21.10%, 98.20% 24.40%, 98.20% 98.80%, 1.80% 98.80%
-      );
+      clip-path: polygon(1.80% 24.40%, 2.67% 20.90%, 4.00% 20.00%, 5.33% 19.40%, 6.67% 19.00%, 8.00% 18.40%,
+          9.33% 15.80%, 10.67% 14.50%, 12.00% 13.60%, 13.33% 13.00%, 14.67% 12.50%, 16.00% 12.10%,
+          17.33% 11.80%, 18.67% 11.60%, 20.00% 11.50%, 21.33% 11.50%, 22.67% 11.00%, 24.00% 9.30%,
+          25.33% 8.30%, 26.67% 7.60%, 28.00% 7.10%, 29.33% 6.70%, 30.67% 6.50%, 32.00% 6.30%,
+          33.33% 6.30%, 34.67% 6.30%, 36.00% 6.50%, 37.33% 6.60%, 38.67% 5.60%, 40.00% 4.70%,
+          41.33% 4.10%, 42.67% 3.60%, 44.00% 3.30%, 45.33% 2.90%, 46.67% 2.50%, 48.00% 1.90%,
+          49.33% 1.20%, 50.67% 1.20%, 52.00% 2.00%, 53.33% 2.60%, 54.67% 3.00%, 56.00% 3.40%,
+          57.33% 3.70%, 58.67% 4.20%, 60.00% 4.80%, 61.33% 5.70%, 62.67% 6.60%, 64.00% 6.40%,
+          65.33% 6.30%, 66.67% 6.30%, 68.00% 6.30%, 69.33% 6.50%, 70.67% 6.80%, 72.00% 7.20%,
+          73.33% 7.70%, 74.67% 8.50%, 76.00% 9.50%, 77.33% 11.30%, 78.67% 11.50%, 80.00% 11.50%,
+          81.33% 11.60%, 82.67% 11.90%, 84.00% 12.20%, 85.33% 12.50%, 86.67% 13.10%, 88.00% 13.80%,
+          89.33% 14.70%, 90.67% 16.00%, 92.00% 18.60%, 93.33% 19.10%, 94.67% 19.60%, 96.00% 20.20%,
+          97.33% 21.10%, 98.20% 24.40%, 98.20% 98.80%, 1.80% 98.80%);
     }
 
     /* Scroll Reveal */
@@ -321,6 +418,7 @@
       transform: translateY(22px);
       transition: opacity 0.75s ease-out, transform 0.75s ease-out;
     }
+
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
@@ -328,23 +426,49 @@
 
     /* Equalizer Bars for Audio Button */
     @keyframes eqBar {
-      0%, 100% { height: 5px; }
-      50% { height: 14px; }
+
+      0%,
+      100% {
+        height: 5px;
+      }
+
+      50% {
+        height: 14px;
+      }
     }
+
     .eq-bar {
       width: 2.5px;
       background: #ffffff;
       border-radius: 999px;
       height: 6px;
     }
-    .is-playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite 0s; }
-    .is-playing .eq-bar:nth-child(2) { animation: eqBar 0.7s ease-in-out infinite 0.2s; }
-    .is-playing .eq-bar:nth-child(3) { animation: eqBar 0.7s ease-in-out infinite 0.4s; }
-    .is-playing .eq-bar:nth-child(4) { animation: eqBar 0.7s ease-in-out infinite 0.15s; }
+
+    .is-playing .eq-bar:nth-child(1) {
+      animation: eqBar 0.7s ease-in-out infinite 0s;
+    }
+
+    .is-playing .eq-bar:nth-child(2) {
+      animation: eqBar 0.7s ease-in-out infinite 0.2s;
+    }
+
+    .is-playing .eq-bar:nth-child(3) {
+      animation: eqBar 0.7s ease-in-out infinite 0.4s;
+    }
+
+    .is-playing .eq-bar:nth-child(4) {
+      animation: eqBar 0.7s ease-in-out infinite 0.15s;
+    }
 
     /* Hide Horizontal Scrollbar */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
     /* Hero Cursive Handwriting Reveal (triggered once gate opens) */
     .hero-fade-target {
@@ -365,8 +489,15 @@
     }
 
     @keyframes heroSoftFade {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes heroCalligraphyWrite {
@@ -375,9 +506,11 @@
         clip-path: inset(-0.45em 100% -0.45em -0.45em);
         transform: scale(0.985);
       }
+
       12% {
         opacity: 1;
       }
+
       100% {
         opacity: 1;
         clip-path: inset(-0.45em -0.45em -0.45em -0.45em);
@@ -394,44 +527,52 @@
       line-height: 1.5;
       padding: 0.32em 0.34em 0.42em;
     }
+
     html[lang="hi"] #hero-amp {
       font-family: 'Kalam', cursive;
       font-weight: 700;
       font-size: clamp(1.9rem, 7vw, 2.6rem);
     }
+
     html[lang="hi"] .portal-tagline {
       font-family: 'Yatra One', 'Noto Serif Devanagari', serif;
       font-size: clamp(28px, 7.6vw, 42px);
       line-height: 1.3;
     }
+
     html[lang="hi"] .reveal-month {
       font-family: 'Kalam', cursive;
       font-weight: 700;
       font-size: clamp(24px, 6.2vw, 30px);
       line-height: 1.25;
     }
+
     html[lang="hi"] .reveal-day,
     html[lang="hi"] .reveal-time {
       font-family: 'Noto Serif Devanagari', serif;
       letter-spacing: 0.06em;
     }
+
     html[lang="hi"] .room-info h3 {
       font-family: 'Yatra One', 'Noto Serif Devanagari', serif;
       font-size: clamp(24px, 6.5vw, 30px);
       line-height: 1.3;
     }
+
     html[lang="hi"] .im-wording__name {
       font-family: 'Yatra One', 'Eczar', serif;
       font-size: clamp(30px, 8.2vw, 42px);
       font-weight: 400;
       line-height: 1.3;
     }
+
     html[lang="hi"] .im-wording__connector {
       font-family: 'Kalam', cursive;
       font-weight: 700;
       font-size: clamp(28px, 7vw, 34px);
       line-height: 1.15;
     }
+
     html[lang="hi"] .im-wording__request,
     html[lang="hi"] .im-wording__prefix {
       font-family: 'Eczar', 'Noto Serif Devanagari', serif;
@@ -439,6 +580,7 @@
       font-weight: 500;
       line-height: 1.62;
     }
+
     html[lang="hi"] .im-wording__parents {
       font-family: 'Eczar', 'Noto Serif Devanagari', serif;
       font-size: clamp(14.5px, 4vw, 17.5px);
@@ -446,6 +588,7 @@
       letter-spacing: 0.01em;
       line-height: 1.58;
     }
+
     html[lang="hi"] #groom-name,
     html[lang="hi"] #bride-name {
       font-family: 'Yatra One', 'Eczar', serif;
@@ -454,6 +597,7 @@
       letter-spacing: 0.01em;
       line-height: 1.32;
     }
+
     html[lang="hi"] #groom-grandparents,
     html[lang="hi"] #groom-parents,
     html[lang="hi"] #bride-grandparents,
@@ -464,6 +608,7 @@
       line-height: 1.58;
       color: #4E121C;
     }
+
     html[lang="hi"] #groom-address,
     html[lang="hi"] #bride-address {
       font-family: 'Eczar', 'Noto Serif Devanagari', serif;
@@ -472,6 +617,7 @@
       font-size: clamp(0.88rem, 3.4vw, 0.95rem);
       line-height: 1.5;
     }
+
     html[lang="hi"] #groom-grand-label,
     html[lang="hi"] #bride-grand-label,
     html[lang="hi"] #families [data-i18n="sonOf"],
@@ -481,16 +627,19 @@
       font-weight: 600;
       letter-spacing: 0.04em;
     }
+
     html[lang="hi"] #kids-line {
       font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
       font-style: normal;
       line-height: 1.7;
     }
+
     html[lang="hi"] .fnName {
       font-family: 'Yatra One', 'Tiro Devanagari Hindi', serif;
       font-weight: 400;
       line-height: 1.28;
     }
+
     html[lang="hi"] .fnWhen,
     html[lang="hi"] .fnWhere,
     html[lang="hi"] .fnAddress,
@@ -498,11 +647,13 @@
       font-family: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
       line-height: 1.48;
     }
+
     html[lang="hi"] .guest-label {
       font-family: 'Eczar', 'Noto Serif Devanagari', serif;
       font-weight: 600;
       letter-spacing: 0.08em;
     }
+
     html[lang="hi"] .guest-name {
       font-family: 'Yatra One', 'Eczar', serif;
       font-style: normal;
@@ -510,11 +661,13 @@
       line-height: 1.3;
       padding-bottom: 2px;
     }
+
     html[lang="hi"] #footer-couple {
       font-family: 'Yatra One', 'Noto Serif Devanagari', serif;
       font-size: clamp(2.1rem, 8.5vw, 3.4rem);
       line-height: 1.32;
     }
+
     html[lang="hi"] #families h2,
     html[lang="hi"] #events h2,
     html[lang="hi"] #moments h2,
@@ -526,18 +679,23 @@
     #hero.is-writing #hero-ganesha {
       animation: heroSoftFade 0.65s ease-out 0.1s forwards;
     }
+
     #hero.is-writing #hero-bride {
       animation: heroCalligraphyWrite 1.35s ease-out 0.65s forwards;
     }
+
     #hero.is-writing #hero-amp {
       animation: heroSoftFade 0.45s ease-out 2.15s forwards;
     }
+
     #hero.is-writing #hero-groom {
       animation: heroCalligraphyWrite 1.35s ease-out 2.35s forwards;
     }
+
     #hero.is-writing #hero-divider {
       animation: heroSoftFade 0.6s ease-out 3.75s forwards;
     }
+
     #hero.is-writing #hero-scroll-cue {
       animation: heroSoftFade 0.6s ease-out 3.95s forwards;
     }
@@ -555,8 +713,15 @@
     }
 
     @keyframes charmSway {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(3deg); }
+
+      0%,
+      100% {
+        transform: rotate(-3deg);
+      }
+
+      50% {
+        transform: rotate(3deg);
+      }
     }
 
     .hanging-charm {
@@ -625,9 +790,11 @@
         margin-left: auto !important;
         margin-right: auto !important;
       }
+
       .carriage.fromRight {
         transform: translateX(30vw);
       }
+
       .carriage.fromLeft {
         transform: translateX(-30vw);
       }
@@ -661,8 +828,14 @@
       transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
       will-change: transform;
     }
-    .wheelL { left: 10%; }
-    .wheelR { right: 10%; }
+
+    .wheelL {
+      left: 10%;
+    }
+
+    .wheelR {
+      right: 10%;
+    }
 
     @media (min-width: 640px) {
       .wheel {
@@ -674,6 +847,7 @@
     .carriage.fromRight.rolledIn .wheel {
       transform: rotate(-360deg);
     }
+
     .carriage.fromLeft.rolledIn .wheel {
       transform: rotate(360deg);
     }
@@ -762,6 +936,7 @@
       margin: 0 auto 4px;
       display: block;
     }
+
     @media (min-width: 640px) {
       .vignette {
         width: 78px;
@@ -827,18 +1002,20 @@
     .carriage.isUpNext .carriageBody,
     .carriage.isLive .carriageBody {
       filter:
-        drop-shadow(0 0 18px rgba(255, 218, 112, 0.78))
-        drop-shadow(0 0 38px rgba(212, 175, 55, 0.52));
+        drop-shadow(0 0 18px rgba(255, 218, 112, 0.78)) drop-shadow(0 0 38px rgba(212, 175, 55, 0.52));
     }
 
     @keyframes upNextGlow {
-      0%, 100% {
+
+      0%,
+      100% {
         box-shadow:
           0 0 0 1.5px rgba(255, 240, 190, 0.7),
           0 0 24px rgba(244, 213, 122, 0.65),
           0 0 44px rgba(212, 175, 55, 0.42),
           inset 0 0 20px rgba(244, 213, 122, 0.25);
       }
+
       50% {
         box-shadow:
           0 0 0 2.5px rgba(255, 248, 214, 0.95),
@@ -849,11 +1026,21 @@
     }
 
     @keyframes upNextDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.75); opacity: 0.55; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(0.75);
+        opacity: 0.55;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .upNext::before,
       .carriage.isUpNext .panel,
       .carriage.isLive .panel {
@@ -869,8 +1056,11 @@
       line-height: 1.2;
       text-wrap: balance;
     }
+
     @media (min-width: 640px) {
-      .fnName { font-size: 23px; }
+      .fnName {
+        font-size: 23px;
+      }
     }
 
     .fnWhen {
@@ -880,8 +1070,11 @@
       color: #124E66;
       line-height: 1.38;
     }
+
     @media (min-width: 640px) {
-      .fnWhen { font-size: 13px; }
+      .fnWhen {
+        font-size: 13px;
+      }
     }
 
     .fnRule {
@@ -903,8 +1096,11 @@
       line-height: 1.35;
       flex-wrap: wrap;
     }
+
     @media (min-width: 640px) {
-      .fnWhere { font-size: 13px; }
+      .fnWhere {
+        font-size: 13px;
+      }
     }
 
     .fnAddress {
@@ -914,8 +1110,11 @@
       line-height: 1.38;
       text-wrap: balance;
     }
+
     @media (min-width: 640px) {
-      .fnAddress { font-size: 11.5px; }
+      .fnAddress {
+        font-size: 11.5px;
+      }
     }
 
     .fnDress {
@@ -924,8 +1123,11 @@
       font-style: italic;
       color: #124E66;
     }
+
     @media (min-width: 640px) {
-      .fnDress { font-size: 12px; }
+      .fnDress {
+        font-size: 12px;
+      }
     }
 
     .fnLinks {
@@ -953,6 +1155,7 @@
       cursor: pointer;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+
     .fnLink:hover {
       background: #6E1E2B;
       color: #FFF8EE;
@@ -984,9 +1187,11 @@
         width: 54%;
         z-index: 1;
       }
+
       .carriage.fromRight .horse {
         left: -42%;
       }
+
       .carriage.fromLeft .horse {
         right: -42%;
       }
@@ -997,13 +1202,16 @@
       0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
       }
+
       50% {
         transform: translate3d(var(--sway, 24px), 50vh, 0) rotate(180deg) rotateY(180deg);
       }
+
       100% {
         transform: translate3d(calc(var(--sway, 24px) * -0.5), 110vh, 0) rotate(360deg) rotateY(360deg);
       }
     }
+
     .floating-petal-img {
       position: fixed;
       top: -10vh;
@@ -1019,31 +1227,38 @@
         transform: translate3d(-10px, -18vh, 0) rotate(-7deg) scale(0.92);
         opacity: 0;
       }
+
       7% {
         transform: translate3d(4px, 4vh, 0) rotate(-2deg) scale(0.98);
         opacity: 1;
       }
+
       28% {
         transform: translate3d(16px, 26vh, 0) rotate(4deg) scale(1);
         opacity: 1;
       }
+
       42% {
         transform: translate3d(-8px, 34vh, 0) rotate(-2.5deg) scale(1.03);
         opacity: 1;
       }
+
       62% {
         transform: translate3d(8px, 36vh, 0) rotate(2deg) scale(1.03);
         opacity: 1;
       }
+
       86% {
         transform: translate3d(-16px, 84vh, 0) rotate(-6deg) scale(0.98);
         opacity: 0.92;
       }
+
       100% {
         transform: translate3d(10px, 118vh, 0) rotate(5deg) scale(0.92);
         opacity: 0;
       }
     }
+
     .manthan-petal {
       position: fixed;
       top: 0;
@@ -1060,14 +1275,17 @@
       filter: drop-shadow(0 12px 24px rgba(110, 30, 43, 0.28));
       will-change: transform, opacity;
     }
+
     .manthan-petal.is-drifting {
       animation: manthanPetalDrift 12s cubic-bezier(0.37, 0, 0.63, 1) forwards;
     }
+
     @media (min-width: 640px) {
       .manthan-petal {
         width: 245px;
       }
     }
+
     @media (prefers-reduced-motion: reduce) {
       .manthan-petal.is-drifting {
         animation: none;
@@ -1088,6 +1306,7 @@
       background-size: 400px auto;
       padding: 76px 12px 116px;
     }
+
     @media (min-width: 640px) {
       .im-wording {
         padding: 90px 20px 132px;
@@ -1095,9 +1314,17 @@
     }
 
     @keyframes lanternSway {
-      0%, 100% { transform: rotate(-2deg); }
-      50% { transform: rotate(2deg); }
+
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
     }
+
     .im-lantern {
       position: absolute;
       top: -4px;
@@ -1108,8 +1335,11 @@
       animation: lanternSway 4.5s ease-in-out infinite;
       filter: drop-shadow(0 8px 14px rgba(92, 23, 30, 0.2));
     }
+
     @media (min-width: 640px) {
-      .im-lantern { width: 92px; }
+      .im-lantern {
+        width: 92px;
+      }
     }
 
     .im-wording__scroll {
@@ -1142,9 +1372,11 @@
       pointer-events: none;
       user-select: none;
     }
+
     .im-scroll-rod--top {
       margin-bottom: -2px;
     }
+
     .im-scroll-rod--bottom {
       margin-top: -2px;
     }
@@ -1158,6 +1390,7 @@
       z-index: 2;
       will-change: height;
     }
+
     .im-wording__wrap.is-settled .im-scroll-body {
       height: auto;
     }
@@ -1188,10 +1421,12 @@
       pointer-events: none;
       z-index: 3;
     }
+
     .im-scroll-sheet::before {
       top: 0;
       background: linear-gradient(to bottom, rgba(78, 22, 24, 0.24) 0%, rgba(78, 22, 24, 0) 100%);
     }
+
     .im-scroll-sheet::after {
       bottom: 0;
       background: linear-gradient(to top, rgba(78, 22, 24, 0.26) 0%, rgba(78, 22, 24, 0) 100%);
@@ -1207,12 +1442,10 @@
       height: 30px;
       pointer-events: none;
       z-index: 4;
-      background: linear-gradient(
-        to top,
-        rgba(78, 22, 24, 0.28) 0%,
-        rgba(255, 244, 214, 0.24) 48%,
-        rgba(255, 244, 214, 0) 100%
-      );
+      background: linear-gradient(to top,
+          rgba(78, 22, 24, 0.28) 0%,
+          rgba(255, 244, 214, 0.24) 48%,
+          rgba(255, 244, 214, 0) 100%);
       opacity: var(--fold-opacity, 0);
       will-change: opacity;
     }
@@ -1224,13 +1457,11 @@
       inset: 0 11%;
       pointer-events: none;
       z-index: 4;
-      background: linear-gradient(
-        118deg,
-        transparent 28%,
-        rgba(255, 252, 238, 0.5) 48%,
-        rgba(245, 214, 146, 0.26) 53%,
-        transparent 72%
-      );
+      background: linear-gradient(118deg,
+          transparent 28%,
+          rgba(255, 252, 238, 0.5) 48%,
+          rgba(245, 214, 146, 0.26) 53%,
+          transparent 72%);
       mix-blend-mode: soft-light;
       opacity: var(--sheen-opacity, 0);
       transform: translateY(var(--sheen-y, -60%));
@@ -1243,17 +1474,34 @@
     }
 
     @keyframes silkBreeze {
-      0%, 100% { transform: perspective(1000px) scaleX(1) skewX(0deg); }
-      38% { transform: perspective(1000px) scaleX(1.008) skewX(0.45deg); }
-      72% { transform: perspective(1000px) scaleX(0.994) skewX(-0.38deg); }
+
+      0%,
+      100% {
+        transform: perspective(1000px) scaleX(1) skewX(0deg);
+      }
+
+      38% {
+        transform: perspective(1000px) scaleX(1.008) skewX(0.45deg);
+      }
+
+      72% {
+        transform: perspective(1000px) scaleX(0.994) skewX(-0.38deg);
+      }
     }
+
     .im-wording__wrap.is-settled {
       transform-origin: top center;
       animation: silkBreeze 4.5s ease-in-out infinite;
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .im-scroll-body { transition: none !important; }
-      .im-wording__wrap.is-settled { animation: none !important; }
+      .im-scroll-body {
+        transition: none !important;
+      }
+
+      .im-wording__wrap.is-settled {
+        animation: none !important;
+      }
     }
 
     .im-wording__inner {
@@ -1271,8 +1519,11 @@
       margin: 0 auto 12px;
       display: block;
     }
+
     @media (min-width: 640px) {
-      .im-wording__icon { width: 90px; }
+      .im-wording__icon {
+        width: 90px;
+      }
     }
 
     .im-wording__shloka {
@@ -1325,8 +1576,11 @@
       line-height: 0.9;
       color: #c27d58;
     }
+
     @media (min-width: 640px) {
-      .im-wording__connector { font-size: 42px; }
+      .im-wording__connector {
+        font-size: 42px;
+      }
     }
 
     .im-hashtag {
@@ -1368,6 +1622,7 @@
       height: 320px;
       z-index: 1;
     }
+
     @media (min-width: 640px) {
       #rsvp-map {
         height: 380px;
@@ -1388,6 +1643,7 @@
         transform: translate(-50%, -50%) scale(0.75);
         opacity: 0.75;
       }
+
       100% {
         transform: translate(-50%, -50%) scale(2.15);
         opacity: 0;
@@ -1427,6 +1683,7 @@
       box-shadow: 0 4px 12px rgba(92, 23, 30, 0.14);
       white-space: nowrap;
     }
+
     .leaflet-tooltip-top.im-guest-rsvp-map-tip::before {
       border-top-color: #E7C9A9;
     }
@@ -1438,10 +1695,12 @@
       color: #5C171E;
       box-shadow: 0 10px 26px rgba(92, 23, 30, 0.18);
     }
+
     .im-map-popup .leaflet-popup-tip {
       background-color: #FFFDF8;
       border: 1px solid #E7C9A9;
     }
+
     .im-map-popup .leaflet-popup-content {
       margin: 12px 14px;
       min-width: 205px;
@@ -1468,6 +1727,7 @@
       padding: 112px 20px 92px;
       text-align: center;
     }
+
     @media (min-width: 640px) {
       .save-date-doorway-section {
         padding: 132px 24px 104px;
@@ -1521,21 +1781,19 @@
       inset: 0;
       overflow: hidden;
       perspective: 1200px;
-      clip-path: polygon(
-        1.80% 24.40%, 2.67% 20.90%, 4.00% 20.00%, 5.33% 19.40%, 6.67% 19.00%, 8.00% 18.40%,
-        9.33% 15.80%, 10.67% 14.50%, 12.00% 13.60%, 13.33% 13.00%, 14.67% 12.50%, 16.00% 12.10%,
-        17.33% 11.80%, 18.67% 11.60%, 20.00% 11.50%, 21.33% 11.50%, 22.67% 11.00%, 24.00% 9.30%,
-        25.33% 8.30%, 26.67% 7.60%, 28.00% 7.10%, 29.33% 6.70%, 30.67% 6.50%, 32.00% 6.30%,
-        33.33% 6.30%, 34.67% 6.30%, 36.00% 6.50%, 37.33% 6.60%, 38.67% 5.60%, 40.00% 4.70%,
-        41.33% 4.10%, 42.67% 3.60%, 44.00% 3.30%, 45.33% 2.90%, 46.67% 2.50%, 48.00% 1.90%,
-        49.33% 1.20%, 50.67% 1.20%, 52.00% 2.00%, 53.33% 2.60%, 54.67% 3.00%, 56.00% 3.40%,
-        57.33% 3.70%, 58.67% 4.20%, 60.00% 4.80%, 61.33% 5.70%, 62.67% 6.60%, 64.00% 6.40%,
-        65.33% 6.30%, 66.67% 6.30%, 68.00% 6.30%, 69.33% 6.50%, 70.67% 6.80%, 72.00% 7.20%,
-        73.33% 7.70%, 74.67% 8.50%, 76.00% 9.50%, 77.33% 11.30%, 78.67% 11.50%, 80.00% 11.50%,
-        81.33% 11.60%, 82.67% 11.90%, 84.00% 12.20%, 85.33% 12.50%, 86.67% 13.10%, 88.00% 13.80%,
-        89.33% 14.70%, 90.67% 16.00%, 92.00% 18.60%, 93.33% 19.10%, 94.67% 19.60%, 96.00% 20.20%,
-        97.33% 21.10%, 98.20% 24.40%, 98.20% 98.80%, 1.80% 98.80%
-      );
+      clip-path: polygon(1.80% 24.40%, 2.67% 20.90%, 4.00% 20.00%, 5.33% 19.40%, 6.67% 19.00%, 8.00% 18.40%,
+          9.33% 15.80%, 10.67% 14.50%, 12.00% 13.60%, 13.33% 13.00%, 14.67% 12.50%, 16.00% 12.10%,
+          17.33% 11.80%, 18.67% 11.60%, 20.00% 11.50%, 21.33% 11.50%, 22.67% 11.00%, 24.00% 9.30%,
+          25.33% 8.30%, 26.67% 7.60%, 28.00% 7.10%, 29.33% 6.70%, 30.67% 6.50%, 32.00% 6.30%,
+          33.33% 6.30%, 34.67% 6.30%, 36.00% 6.50%, 37.33% 6.60%, 38.67% 5.60%, 40.00% 4.70%,
+          41.33% 4.10%, 42.67% 3.60%, 44.00% 3.30%, 45.33% 2.90%, 46.67% 2.50%, 48.00% 1.90%,
+          49.33% 1.20%, 50.67% 1.20%, 52.00% 2.00%, 53.33% 2.60%, 54.67% 3.00%, 56.00% 3.40%,
+          57.33% 3.70%, 58.67% 4.20%, 60.00% 4.80%, 61.33% 5.70%, 62.67% 6.60%, 64.00% 6.40%,
+          65.33% 6.30%, 66.67% 6.30%, 68.00% 6.30%, 69.33% 6.50%, 70.67% 6.80%, 72.00% 7.20%,
+          73.33% 7.70%, 74.67% 8.50%, 76.00% 9.50%, 77.33% 11.30%, 78.67% 11.50%, 80.00% 11.50%,
+          81.33% 11.60%, 82.67% 11.90%, 84.00% 12.20%, 85.33% 12.50%, 86.67% 13.10%, 88.00% 13.80%,
+          89.33% 14.70%, 90.67% 16.00%, 92.00% 18.60%, 93.33% 19.10%, 94.67% 19.60%, 96.00% 20.20%,
+          97.33% 21.10%, 98.20% 24.40%, 98.20% 98.80%, 1.80% 98.80%);
       z-index: 2;
     }
 
@@ -1725,6 +1983,7 @@
       text-decoration: none;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+
     .room-route-link:hover {
       background: #6E1E2B;
       color: #FFF9F5;
@@ -1760,6 +2019,7 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+
     .dk-toast.show {
       opacity: 1;
       transform: translate(-50%, 0);
@@ -1903,8 +2163,8 @@
       white-space: nowrap;
     }
 
-    .hosts-grid-left > div,
-    .hosts-grid-right > div {
+    .hosts-grid-left>div,
+    .hosts-grid-right>div {
       white-space: nowrap;
     }
 
@@ -1959,14 +2219,17 @@
       .hosts-card {
         padding: 38px 26px 72px;
       }
+
       .hosts-grid-2col,
       .hosts-grid-row {
         grid-template-columns: 1fr 10px 1fr;
         gap: 2px 0;
       }
+
       .hosts-wing {
         width: 28px;
       }
+
       .hosts-names {
         font-size: clamp(9.5px, 2.75vw, 11.2px);
         line-height: 1.68;
@@ -1974,6 +2237,7 @@
     }
   </style>
 </head>
+
 <body class="notranslate antialiased selection:bg-gulabi-light selection:text-maroon-dark" translate="no">
 
   <!-- Global Falling Rose Petals Overlay (midnight-waltz-rosePetal.webp) -->
@@ -1986,122 +2250,113 @@
   <audio id="flute-music" loop preload="metadata"></audio>
 
   <!-- Top-Left Language Toggle (हिन्दी / English) -->
-  <button
-    id="lang-toggle-btn"
-    type="button"
-    onclick="toggleLanguage()"
-    aria-label="Switch language"
-    class="fixed left-3 top-3 z-[55] flex min-h-[40px] items-center justify-center rounded-full border border-white/40 bg-peacock px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-4 sm:top-4 sm:min-h-[44px] sm:px-4 sm:text-xs"
-  >
+  <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" aria-label="Switch language"
+    class="fixed left-3 top-3 z-[55] flex min-h-[40px] items-center justify-center rounded-full border border-white/40 bg-peacock px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-4 sm:top-4 sm:min-h-[44px] sm:px-4 sm:text-xs">
     <span id="lang-label">हिन्दी</span>
   </button>
 
-  <!-- Floating Circular Teal Audio Toggle (Music ON by default) -->
-  <button
-    id="music-toggle"
-    type="button"
-    aria-label="Toggle background music"
-    class="fixed right-3 top-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:right-4 sm:top-4 sm:h-11 sm:w-11"
-  >
+  <!-- Top-Center Floating Patrika PDF Download Pill -->
+  <a id="patrika-download-btn" href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
+    aria-label="Download wedding patrika PDF"
+    class="fixed left-[43%] top-3 z-[45] flex min-h-[38px] -translate-x-1/2 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-white/40 bg-peacock px-2.5 py-1.5 text-[10.5px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-1/2 sm:top-4 sm:min-h-[44px] sm:gap-1.5 sm:px-4 sm:text-xs">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+    <span id="patrika-download-label">Patrika PDF</span>
+  </a>
+
+  <!-- Top-Right: Add to Home Screen Install Button (English) -->
+  <button id="pwa-install-btn" type="button"
+    style="position:fixed;right:12px;top:12px;z-index:45;display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 9px;border-radius:999px;background:linear-gradient(135deg,#6E1E2B 0%,#4E121C 100%);border:1.5px solid #E8C45E;color:#FFF3DC;font-size:10px;font-weight:600;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,0.3),0 0 10px rgba(212,175,55,0.28);cursor:pointer;">
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+    <span id="pwa-install-label">Add to Home Screen</span>
+  </button>
+
+  <!-- Bottom-Right: Floating Circular Teal Audio Toggle (Music ON by default) -->
+  <button id="music-toggle" type="button" aria-label="Toggle background music"
+    class="fixed right-3 bottom-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:right-4 sm:bottom-4 sm:h-11 sm:w-11">
     <span id="music-bars" class="is-playing flex h-4 items-end gap-[3px]">
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
     </span>
-    <span id="music-muted-slash" class="absolute h-[2px] w-6 rotate-45 bg-white/95 transition-opacity" style="opacity: 0;"></span>
+    <span id="music-muted-slash" class="absolute h-[2px] w-6 rotate-45 bg-white/95 transition-opacity"
+      style="opacity: 0;"></span>
   </button>
 
   <!-- =========================================================
        STEP 1: ROYAL GATE INTRO (100dvh Locked Overlay)
        ========================================================= -->
-  <div
-    id="royal-gate"
-    class="gate-overlay fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#2f0d14]"
-  >
+  <div id="royal-gate"
+    class="gate-overlay fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#2f0d14]">
     <div class="gate-art">
-    <img
-      id="gate-bg-img"
-      src="assets/gate%20(1).webp"
-      alt="Jaipur Palace Gate"
-      class="absolute inset-0 h-full w-full object-cover"
-    />
+      <img id="gate-bg-img" src="assets/gate%20(1).webp" alt="Jaipur Palace Gate"
+        class="absolute inset-0 h-full w-full object-cover" />
 
-    <!-- Door Opening Video (assets/doors.mp4) -->
-    <video
-      id="doors-video" style="opacity: 0"
-      src="assets/doors.mp4"
-      playsinline
-      muted
-      preload="auto"
-      class="absolute inset-0 h-full w-full object-cover"
-    ></video>
+      <!-- Door Opening Video (assets/doors.mp4) -->
+      <video id="doors-video" style="opacity: 0" src="assets/doors.mp4" playsinline muted preload="auto"
+        class="absolute inset-0 h-full w-full object-cover"></video>
 
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/35"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/35">
+      </div>
 
-    <!-- Personalized Guest Plaque (below marigold garland, above teal arch) -->
-    <div id="gate-guest-plaque" class="guest-nameplate">
-      <svg class="plaque-frame" viewBox="0 0 275 76" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="plaque-ivory" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#FFFDF8" />
-            <stop offset="55%" stop-color="#FFF6E8" />
-            <stop offset="100%" stop-color="#F5E5CE" />
-          </linearGradient>
-          <linearGradient id="plaque-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#B8862B" />
-            <stop offset="50%" stop-color="#F2D07D" />
-            <stop offset="100%" stop-color="#9E6B1E" />
-          </linearGradient>
-          <g id="plaque-flower" stroke="#9E6B1E" stroke-width="0.7" fill="#D99B93">
-            <path d="M0 0 Q-9 -6 -13 -1.5 Q-7 2.5 0 0 Q7 2.5 13 -1.5 Q9 -6 0 0 Z" />
-            <path d="M0 0 Q-5 -5 0 -8 Q5 -5 0 0 Z" fill="#E8B4AE" />
-            <path d="M-12 0 Q-17 -2 -20 1 M12 0 Q17 -2 20 1" fill="none" stroke="#C89B63" stroke-width="0.8" stroke-linecap="round" />
-            <circle cx="0" cy="-0.5" r="1.6" fill="#D4AF37" stroke="#6E1E2B" stroke-width="0.4" />
-          </g>
-          <g id="plaque-corner" stroke="#C89B63" stroke-width="0.85" fill="none">
-            <path d="M0 0 Q5 2 6 7 M0 0 Q2 5 7 6" />
-            <circle cx="3.5" cy="3.5" r="1.1" fill="#D4AF37" stroke="none" />
-          </g>
-        </defs>
-        <!-- Outer Notched Ivory-Cream Plaque with Brushed Gold Rim -->
-        <path
-          d="M14 1.5 H261 Q261 12 273.5 13 V63 Q261 64 261 74.5 H14 Q14 64 1.5 63 V13 Q14 12 14 1.5 Z"
-          fill="url(#plaque-ivory)"
-          fill-opacity="0.94"
-          stroke="url(#plaque-gold)"
-          stroke-width="1.5"
-        />
-        <!-- Inner Double Gold & Maroon Hairline -->
-        <path
-          d="M17 4.8 H258 Q260 14.5 270 15.5 V60.5 Q260 61.5 258 71.2 H17 Q15 61.5 5 60.5 V15.5 Q15 14.5 17 4.8 Z"
-          fill="none"
-          stroke="#C89B63"
-          stroke-width="0.75"
-          stroke-opacity="0.65"
-        />
-        <path
-          d="M20 7.5 H255 Q257 16 266.5 17 V59 Q257 60 255 68.5 H20 Q18 60 8.5 59 V17 Q18 16 20 7.5 Z"
-          fill="none"
-          stroke="#6E1E2B"
-          stroke-width="0.5"
-          stroke-opacity="0.22"
-          stroke-dasharray="2 2.5"
-        />
-        <!-- Corner Filigree Flourishes -->
-        <use href="#plaque-corner" transform="translate(13 11)" />
-        <use href="#plaque-corner" transform="translate(262 11) scale(-1,1)" />
-        <use href="#plaque-corner" transform="translate(13 65) scale(1,-1)" />
-        <use href="#plaque-corner" transform="translate(262 65) scale(-1,-1)" />
-        <!-- Top, Bottom & Side Lotus/Gulabi Motifs -->
-        <use href="#plaque-flower" transform="translate(137.5 7.5)" />
-        <use href="#plaque-flower" transform="translate(137.5 68.5) rotate(180)" />
-        <use href="#plaque-flower" transform="translate(7.5 38) rotate(90) scale(0.8)" />
-        <use href="#plaque-flower" transform="translate(267.5 38) rotate(-90) scale(0.8)" />
-      </svg>
-      <span class="guest-label" data-i18n="gateSaadarLabel">सादर आमंत्रित</span>
-      <span id="gate-guest-name" class="guest-name" data-i18n="gateDefaultGuest">आप सभी सादर आमंत्रित हैं</span>
-    </div>
+      <!-- Personalized Guest Plaque (below marigold garland, above teal arch) -->
+      <div id="gate-guest-plaque" class="guest-nameplate">
+        <svg class="plaque-frame" viewBox="0 0 275 76" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="plaque-ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="55%" stop-color="#FFF6E8" />
+              <stop offset="100%" stop-color="#F5E5CE" />
+            </linearGradient>
+            <linearGradient id="plaque-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B8862B" />
+              <stop offset="50%" stop-color="#F2D07D" />
+              <stop offset="100%" stop-color="#9E6B1E" />
+            </linearGradient>
+            <g id="plaque-flower" stroke="#9E6B1E" stroke-width="0.7" fill="#D99B93">
+              <path d="M0 0 Q-9 -6 -13 -1.5 Q-7 2.5 0 0 Q7 2.5 13 -1.5 Q9 -6 0 0 Z" />
+              <path d="M0 0 Q-5 -5 0 -8 Q5 -5 0 0 Z" fill="#E8B4AE" />
+              <path d="M-12 0 Q-17 -2 -20 1 M12 0 Q17 -2 20 1" fill="none" stroke="#C89B63" stroke-width="0.8"
+                stroke-linecap="round" />
+              <circle cx="0" cy="-0.5" r="1.6" fill="#D4AF37" stroke="#6E1E2B" stroke-width="0.4" />
+            </g>
+            <g id="plaque-corner" stroke="#C89B63" stroke-width="0.85" fill="none">
+              <path d="M0 0 Q5 2 6 7 M0 0 Q2 5 7 6" />
+              <circle cx="3.5" cy="3.5" r="1.1" fill="#D4AF37" stroke="none" />
+            </g>
+          </defs>
+          <!-- Outer Notched Ivory-Cream Plaque with Brushed Gold Rim -->
+          <path d="M14 1.5 H261 Q261 12 273.5 13 V63 Q261 64 261 74.5 H14 Q14 64 1.5 63 V13 Q14 12 14 1.5 Z"
+            fill="url(#plaque-ivory)" fill-opacity="0.94" stroke="url(#plaque-gold)" stroke-width="1.5" />
+          <!-- Inner Double Gold & Maroon Hairline -->
+          <path d="M17 4.8 H258 Q260 14.5 270 15.5 V60.5 Q260 61.5 258 71.2 H17 Q15 61.5 5 60.5 V15.5 Q15 14.5 17 4.8 Z"
+            fill="none" stroke="#C89B63" stroke-width="0.75" stroke-opacity="0.65" />
+          <path d="M20 7.5 H255 Q257 16 266.5 17 V59 Q257 60 255 68.5 H20 Q18 60 8.5 59 V17 Q18 16 20 7.5 Z" fill="none"
+            stroke="#6E1E2B" stroke-width="0.5" stroke-opacity="0.22" stroke-dasharray="2 2.5" />
+          <!-- Corner Filigree Flourishes -->
+          <use href="#plaque-corner" transform="translate(13 11)" />
+          <use href="#plaque-corner" transform="translate(262 11) scale(-1,1)" />
+          <use href="#plaque-corner" transform="translate(13 65) scale(1,-1)" />
+          <use href="#plaque-corner" transform="translate(262 65) scale(-1,-1)" />
+          <!-- Top, Bottom & Side Lotus/Gulabi Motifs -->
+          <use href="#plaque-flower" transform="translate(137.5 7.5)" />
+          <use href="#plaque-flower" transform="translate(137.5 68.5) rotate(180)" />
+          <use href="#plaque-flower" transform="translate(7.5 38) rotate(90) scale(0.8)" />
+          <use href="#plaque-flower" transform="translate(267.5 38) rotate(-90) scale(0.8)" />
+        </svg>
+        <span class="guest-label" data-i18n="gateSaadarLabel">सादर आमंत्रित</span>
+        <span id="gate-guest-name" class="guest-name" data-i18n="gateDefaultGuest">आप सभी सादर आमंत्रित हैं</span>
+      </div>
 
     </div>
 
@@ -2109,39 +2364,26 @@
     <div id="sunlight-burst" class="sunlight-burst" aria-hidden="true"></div>
 
     <!-- Center Ganesha Wax Seal + Bottom "Tap to open" Pill -->
-    <div
-      id="gate-controls"
-      class="relative z-20 flex h-full w-full flex-col items-center justify-between px-6 py-12"
-    >
+    <div id="gate-controls" class="relative z-20 flex h-full w-full flex-col items-center justify-between px-6 py-12">
       <div></div>
 
       <!-- Ganesha Wax Seal -->
-      <button
-        id="gate-seal-btn"
-        type="button"
-        aria-label="Tap Ganesha wax seal to open invitation"
-        class="ganesha-seal-btn group relative flex items-center justify-center focus:outline-none"
-      >
+      <button id="gate-seal-btn" type="button" aria-label="Tap Ganesha wax seal to open invitation"
+        class="ganesha-seal-btn group relative flex items-center justify-center focus:outline-none">
         <!-- #1 Double Expanding Gold Ripple Rings -->
         <span class="seal-ripple" aria-hidden="true"></span>
         <span class="seal-ripple seal-ripple--delay" aria-hidden="true"></span>
-        <span class="seal-halo absolute h-40 w-40 rounded-full border border-gold-light/65 sm:h-44 sm:w-44" aria-hidden="true"></span>
+        <span class="seal-halo absolute h-40 w-40 rounded-full border border-gold-light/65 sm:h-44 sm:w-44"
+          aria-hidden="true"></span>
         <!-- #2 Gentle Breathing Seal + Diagonal Gold Shimmer -->
-        <img
-          id="ganesha-seal-img"
-          src="assets/ganesha-wax-seal.webp"
-          alt="Ganesha Royal Wax Seal"
-          class="seal-breath relative z-[2] h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40"
-        />
+        <img id="ganesha-seal-img" src="assets/ganesha-wax-seal.webp" alt="Ganesha Royal Wax Seal"
+          class="seal-breath relative z-[2] h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40" />
         <span class="seal-shimmer-wrap" aria-hidden="true"></span>
       </button>
 
       <!-- Bottom Maroon "Tap to open" Pill Button -->
-      <button
-        id="open-gate-btn"
-        type="button"
-        class="open-pill-btn relative -top-8 sm:-top-6 min-h-[44px] inline-flex items-center gap-2 rounded-full border border-gold/80 bg-maroon/95 px-8 py-2.5 text-sm font-medium tracking-wide text-ivory shadow-2xl transition hover:scale-105 hover:bg-maroon-dark focus:outline-none focus:ring-2 focus:ring-gold"
-      >
+      <button id="open-gate-btn" type="button"
+        class="open-pill-btn relative -top-8 sm:-top-6 min-h-[44px] inline-flex items-center gap-2 rounded-full border border-gold/80 bg-maroon/95 px-8 py-2.5 text-sm font-medium tracking-wide text-ivory shadow-2xl transition hover:scale-105 hover:bg-maroon-dark focus:outline-none focus:ring-2 focus:ring-gold">
         <svg viewBox="0 0 24 16" class="h-3.5 w-4 text-gold-light" fill="currentColor" aria-hidden="true">
           <path d="M12 1c2 3 2 7 0 11-2-4-2-8 0-11Zm-1 11C8 11 5 8 4 4c3 1 6 4 7 8Zm2 0c1-4 4-7 7-8-1 4-4 7-7 8Z" />
         </svg>
@@ -2158,24 +2400,14 @@
     <!-- =======================================================
          STEP 2A: HERO PART 1 (Palace Lake + Couple Names)
          ======================================================= -->
-    <section
-      id="hero"
+    <section id="hero"
       class="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
-      style="background-image: url('assets/blush-tile.webp'); background-size: 360px;"
-    >
+      style="background-image: url('assets/blush-tile.webp'); background-size: 360px;">
       <!-- Palace Lake Backdrop & Foreground Arch -->
-      <img
-        src="assets/dawn-back.webp"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      />
-      <img
-        src="assets/dawn-front.webp"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      />
+      <img src="assets/dawn-back.webp" alt="" aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+      <img src="assets/dawn-front.webp" alt="" aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover" />
 
       <!-- Floating Rose Petals -->
       <div id="petals-layer" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
@@ -2183,44 +2415,41 @@
       <!-- Center Content -->
       <div class="relative z-10 mx-auto max-w-lg px-4">
         <!-- Sacred Ganesha Emblem -->
-        <div
-          id="hero-ganesha"
+        <div id="hero-ganesha"
           class="hero-fade-target mx-auto -mt-3 mb-2 flex h-28 w-28 items-center justify-center rounded-full sm:-mt-5 sm:mb-3 sm:h-32 sm:w-32 md:h-36 md:w-36"
-          style="background: radial-gradient(circle, rgba(255, 249, 240, 0.72) 0%, rgba(255, 249, 240, 0.25) 48%, rgba(255, 249, 240, 0) 74%);"
-        >
-          <img
-            src="assets/hero-ganesha.webp"
-            alt="श्री गणेशाय नमः"
-            class="h-24 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,246,232,0.9)] sm:h-28 md:h-32"
-          />
+          style="background: radial-gradient(circle, rgba(255, 249, 240, 0.72) 0%, rgba(255, 249, 240, 0.25) 48%, rgba(255, 249, 240, 0) 74%);">
+          <img src="assets/hero-ganesha.webp" alt="श्री गणेशाय नमः"
+            class="h-24 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,246,232,0.9)] sm:h-28 md:h-32" />
         </div>
 
         <h1 class="mt-2 flex flex-col items-center font-script text-maroon drop-shadow-sm">
-          <span id="hero-bride" data-i18n="brideFirst" class="hero-write-target text-6xl sm:text-7xl md:text-8xl">चर्चिका</span>
+          <span id="hero-bride" data-i18n="brideFirst"
+            class="hero-write-target text-6xl sm:text-7xl md:text-8xl">चर्चिका</span>
           <span id="hero-amp" class="hero-fade-target my-1 block text-3xl text-gold-antique sm:text-4xl">&amp;</span>
-          <span id="hero-groom" data-i18n="groomFirst" class="hero-write-target text-6xl sm:text-7xl md:text-8xl">हर्ष</span>
+          <span id="hero-groom" data-i18n="groomFirst"
+            class="hero-write-target text-6xl sm:text-7xl md:text-8xl">हर्ष</span>
         </h1>
 
         <!-- Lotus & Gold Hairline Divider -->
-        <div id="hero-divider" class="hero-fade-target mx-auto mt-5 flex max-w-[160px] items-center justify-center gap-2">
+        <div id="hero-divider"
+          class="hero-fade-target mx-auto mt-5 flex max-w-[160px] items-center justify-center gap-2">
           <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
           <svg viewBox="0 0 24 16" class="h-3.5 w-5 text-gulabi-deep" aria-hidden="true">
             <path d="M12 2c2.2 2.4 3 5 2.4 8.2L12 14l-2.4-3.8C9 7 9.8 4.4 12 2Z" fill="currentColor" />
-            <path d="M12 14c-3.6-.6-6.4-2.6-8-6 3.4-.4 6 .9 8 3.6M12 14c3.6-.6 6.4-2.6 8-6-3.4-.4-6 .9-8 3.6" fill="none" stroke="#B98A3E" stroke-width="1.1" />
+            <path d="M12 14c-3.6-.6-6.4-2.6-8-6 3.4-.4 6 .9 8 3.6M12 14c3.6-.6 6.4-2.6 8-6-3.4-.4-6 .9-8 3.6"
+              fill="none" stroke="#B98A3E" stroke-width="1.1" />
           </svg>
           <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
         </div>
       </div>
 
       <!-- Bottom Scroll Down Button -->
-      <button
-        id="hero-scroll-cue"
-        type="button"
+      <button id="hero-scroll-cue" type="button"
         onclick="document.getElementById('save-the-date')?.scrollIntoView({ behavior: 'smooth' })"
-        class="hero-fade-target absolute inset-x-0 bottom-6 z-10 mx-auto inline-flex min-h-[46px] w-fit items-center justify-center gap-2 rounded-full border border-gold/80 bg-maroon/95 px-6 py-2.5 text-sm font-bold tracking-[0.12em] text-ivory shadow-[0_8px_22px_rgba(110,30,43,0.34)] ring-1 ring-ivory/35 backdrop-blur-[2px] transition duration-300 hover:scale-105 hover:bg-maroon-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold sm:bottom-8 sm:px-7 sm:text-base"
-      >
+        class="hero-fade-target absolute inset-x-0 bottom-6 z-10 mx-auto inline-flex min-h-[46px] w-fit items-center justify-center gap-2 rounded-full border border-gold/80 bg-maroon/95 px-6 py-2.5 text-sm font-bold tracking-[0.12em] text-ivory shadow-[0_8px_22px_rgba(110,30,43,0.34)] ring-1 ring-ivory/35 backdrop-blur-[2px] transition duration-300 hover:scale-105 hover:bg-maroon-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold sm:bottom-8 sm:px-7 sm:text-base">
         <span data-i18n="scrollDown">नीचे स्क्रॉल करें</span>
-        <svg viewBox="0 0 20 20" class="h-4 w-4 animate-bounce stroke-current" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 20 20" class="h-4 w-4 animate-bounce stroke-current" fill="none" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 7.5 10 12.5 15 7.5" />
         </svg>
       </button>
@@ -2229,57 +2458,38 @@
     <!-- =======================================================
          STEP 2B: SAVE THE DATE — SCALLOPED ARCH DOORWAY REVEAL
          ======================================================= -->
-    <section
-      id="save-the-date"
+    <section id="save-the-date"
       class="save-date-doorway-section relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden"
-      style="background-image: url('assets/blush-tile.webp'); background-size: 360px;"
-    >
-      <img
-        src="assets/dawn-front.webp"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
-      />
+      style="background-image: url('assets/blush-tile.webp'); background-size: 360px;">
+      <img src="assets/dawn-front.webp" alt="" aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85" />
 
       <div class="relative z-10 mx-auto w-full max-w-md">
         <p class="portal-tagline" data-i18n="saveDateTitle">स्वरुचिभोज</p>
 
         <ul class="doorway-list">
-          <li
-            class="doorway"
-            data-ws-item="save-the-date"
-            data-ws-block-class="room-venue"
-            style="--open: 0; --shine: 0; --art: 0.25; --info: 0;"
-          >
+          <li class="doorway" data-ws-item="save-the-date" data-ws-block-class="room-venue"
+            style="--open: 0; --shine: 0; --art: 0.25; --info: 0;">
             <!-- Scalloped Mughal Arch Clip Path (works over file:// and http://) -->
             <svg width="0" height="0" class="absolute" aria-hidden="true">
               <defs>
                 <clipPath id="portalScallopClip" clipPathUnits="objectBoundingBox">
-                  <path d="M0,1 V0.26 C0.06,0.22 0.11,0.18 0.16,0.16 C0.22,0.12 0.29,0.09 0.36,0.07 C0.42,0.04 0.47,0.015 0.5,0 C0.53,0.015 0.58,0.04 0.64,0.07 C0.71,0.09 0.78,0.12 0.84,0.16 C0.89,0.18 0.94,0.22 1,0.26 V1 Z" />
+                  <path
+                    d="M0,1 V0.26 C0.06,0.22 0.11,0.18 0.16,0.16 C0.22,0.12 0.29,0.09 0.36,0.07 C0.42,0.04 0.47,0.015 0.5,0 C0.53,0.015 0.58,0.04 0.64,0.07 C0.71,0.09 0.78,0.12 0.84,0.16 C0.89,0.18 0.94,0.22 1,0.26 V1 Z" />
                 </clipPath>
               </defs>
             </svg>
 
             <div class="portal cursor-pointer" title="Tap to open / preview doors">
               <!-- Ornate Mughal Arch Frame Overlay -->
-              <img
-                class="portal-frame-overlay"
-                src="assets/frame_2.webp"
-                onerror="this.onerror=null;this.src='assets/frame.webp';"
-                alt=""
-                aria-hidden="true"
-              />
+              <img class="portal-frame-overlay" src="assets/frame_2.webp"
+                onerror="this.onerror=null;this.src='assets/frame.webp';" alt="" aria-hidden="true" />
 
               <!-- Inner Clipped Scalloped Arch Area -->
               <div class="portal-inner-mask">
                 <!-- Inside Reveal: Royal Date Card -->
                 <div class="room-art">
-                  <img
-                    class="art-bg"
-                    src="save the date/Warm-Ivory.webp"
-                    alt=""
-                    aria-hidden="true"
-                  />
+                  <img class="art-bg" src="save the date/Warm-Ivory.webp" alt="" aria-hidden="true" />
                   <div class="room-date-reveal">
                     <img class="reveal-ganesha" src="save the date/Ganesha-Emblem.webp" alt="" width="48" />
                     <span class="reveal-day" data-i18n="doorDay">गुरुवार</span>
@@ -2289,7 +2499,8 @@
                     <span class="reveal-time" data-i18n="doorTime">दोपहर 12:00 से 2:00 बजे तक</span>
                     <span class="reveal-venue">
                       <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                        <path
+                          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                       </svg>
                       <span data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
                     </span>
@@ -2297,18 +2508,8 @@
                 </div>
 
                 <!-- Left & Right Carved Peacock Wooden Doors -->
-                <img
-                  class="door door--l"
-                  src="assets/left%20door.webp"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <img
-                  class="door door--r"
-                  src="assets/right%20door.webp"
-                  alt=""
-                  aria-hidden="true"
-                />
+                <img class="door door--l" src="assets/left%20door.webp" alt="" aria-hidden="true" />
+                <img class="door door--r" src="assets/right%20door.webp" alt="" aria-hidden="true" />
               </div>
             </div>
 
@@ -2317,22 +2518,19 @@
               <p class="room-no">28 · 01</p>
               <h3 data-ws-field="title" data-i18n="coupleDisplay">चर्चिका एवं हर्ष</h3>
               <p class="room-when" data-ws-field="date">
-                <span data-ws-part="" data-i18n="doorFullDate">गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे तक</span>
+                <span data-ws-part="" data-i18n="doorFullDate">गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे
+                  तक</span>
               </p>
               <p class="room-venue">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                 </svg>
                 <span data-ws-field="venue" data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
               </p>
-              <a
-                href="https://www.google.com/maps/place/Parshuram+Mandir+Parisar/@22.7409309,75.8839867,132m/data=!3m1!1e3!4m9!1m2!2m1!1smaa+sharda+kirana+store!3m5!1s0x3962fdb67c75e597:0x69e690adeb33746b!8m2!3d22.7409853!4d75.8842669!16s%2Fg%2F11fnbf8npf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ws-style="events.routeLabel"
-                data-i18n="seeRoute"
-                class="room-route-link"
-              >
+              <a href="https://www.google.com/maps/place/Parshuram+Mandir+Parisar/@22.7409309,75.8839867,132m/data=!3m1!1e3!4m9!1m2!2m1!1smaa+sharda+kirana+store!3m5!1s0x3962fdb67c75e597:0x69e690adeb33746b!8m2!3d22.7409853!4d75.8842669!16s%2Fg%2F11fnbf8npf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank" rel="noopener noreferrer" data-ws-style="events.routeLabel" data-i18n="seeRoute"
+                class="room-route-link">
                 मार्ग देखें ↗
               </a>
             </div>
@@ -2340,28 +2538,23 @@
         </ul>
 
         <p class="portal-hint" data-i18n="portalHint">↓ द्वार खोलने के लिए स्क्रॉल या टैप करें ↓</p>
-        <button
-          id="portal-preview-btn"
-          type="button"
-          data-i18n="portalPreviewBtn"
-          class="mt-3 inline-flex min-h-[38px] items-center justify-center rounded-full border border-maroon/40 bg-ivory/90 px-5 py-1.5 text-xs font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory"
-        >
+        <button id="portal-preview-btn" type="button" data-i18n="portalPreviewBtn"
+          class="mt-3 inline-flex min-h-[38px] items-center justify-center rounded-full border border-maroon/40 bg-ivory/90 px-5 py-1.5 text-xs font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">
           द्वार खोलें / देखें
         </button>
 
         <!-- Maroon Pill Countdown Timer with Gold Lotus Crown -->
         <div class="reveal relative mx-auto mt-6 max-w-xs sm:max-w-sm">
           <!-- Gold Lotus Accent on top border -->
-          <svg viewBox="0 0 24 16" class="mx-auto -mb-2 h-4 w-6 text-gold drop-shadow" fill="currentColor" aria-hidden="true">
-            <path d="M12 1c2 3 2 7 0 11-2-4-2-8 0-11Zm-1 11C8 11 5 8 4 4c3 1 6 4 7 8Zm2 0c1-4 4-7 7-8-1 4-4 7-7 8ZM2 9c3 0 6 1 8 4-3 0-6-1-8-4Zm20 0c-2 3-5 4-8 4 2-3 5-4 8-4Z" />
+          <svg viewBox="0 0 24 16" class="mx-auto -mb-2 h-4 w-6 text-gold drop-shadow" fill="currentColor"
+            aria-hidden="true">
+            <path
+              d="M12 1c2 3 2 7 0 11-2-4-2-8 0-11Zm-1 11C8 11 5 8 4 4c3 1 6 4 7 8Zm2 0c1-4 4-7 7-8-1 4-4 7-7 8ZM2 9c3 0 6 1 8 4-3 0-6-1-8-4Zm20 0c-2 3-5 4-8 4 2-3 5-4 8-4Z" />
           </svg>
 
-          <div
-            id="countdown"
+          <div id="countdown"
             class="grid grid-cols-4 divide-x divide-gold/30 rounded-2xl border border-gold/60 bg-maroon px-2 py-3 text-ivory shadow-xl"
-            role="timer"
-            aria-live="off"
-          >
+            role="timer" aria-live="off">
             <div class="px-1">
               <div id="cd-days" class="font-display text-xl font-semibold sm:text-2xl">--</div>
               <div data-i18n="cdDays" class="text-[10px] italic tracking-wide text-gold-light/90">दिन</div>
@@ -2383,18 +2576,13 @@
 
         <!-- CTAs (Meet our families + View events) -->
         <div class="reveal mt-7 flex flex-col items-center gap-2.5">
-          <a
-            href="#family-hosts"
-            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-peacock px-7 py-2.5 text-sm font-semibold text-ivory shadow-md transition hover:bg-peacock-dark"
-          >
+          <a href="#family-hosts"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-peacock px-7 py-2.5 text-sm font-semibold text-ivory shadow-md transition hover:bg-peacock-dark">
             <span data-i18n="meetFamiliesBtn">हमारे परिवार से मिलें</span>
             <span aria-hidden="true">&rsaquo;</span>
           </a>
-          <a
-            href="#events"
-            data-i18n="viewEventsBtn"
-            class="inline-flex min-h-[44px] items-center justify-center text-xs font-medium text-maroon underline underline-offset-4 transition hover:text-peacock"
-          >
+          <a href="#events" data-i18n="viewEventsBtn"
+            class="inline-flex min-h-[44px] items-center justify-center text-xs font-medium text-maroon underline underline-offset-4 transition hover:text-peacock">
             मांगलिक कार्यक्रम देखें
           </a>
         </div>
@@ -2404,10 +2592,7 @@
     <!-- =======================================================
          STEP 2C: ROYAL SCROLL UNROLL (Wedding Wording)
          ======================================================= -->
-    <section
-      id="wording"
-      class="im-wording im-wording--framed"
-      style="
+    <section id="wording" class="im-wording im-wording--framed" style="
         --im-scroll-width: 560px;
         --im-scroll-frame: url('save the date/Scroll-Frame.webp');
         --im-scroll-hw: 1.7768;
@@ -2419,39 +2604,30 @@
         --im-scroll-top-roller: 11;
         --im-scroll-roller-top: 84.9;
         --im-scroll-roller-bottom: 92.3;
-      "
-    >
+      ">
       <!-- Top Transition Divider -->
-      <img
-        src="save the date/section_divider-5eb986.svg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        class="pointer-events-none absolute left-0 top-0 z-10 w-full rotate-180 opacity-80"
-      />
+      <img src="save the date/section_divider-5eb986.svg" alt="" aria-hidden="true" loading="lazy"
+        class="pointer-events-none absolute left-0 top-0 z-10 w-full rotate-180 opacity-80" />
 
       <!-- Hanging Brass Lanterns -->
-      <img src="save the date/lantern.webp" alt="" aria-hidden="true" loading="lazy" class="im-lantern left-1 sm:left-5" style="animation-delay: 0s;" />
-      <img src="save the date/lantern.webp" alt="" aria-hidden="true" loading="lazy" class="im-lantern right-1 sm:right-5" style="animation-delay: -2.1s;" />
+      <img src="save the date/lantern.webp" alt="" aria-hidden="true" loading="lazy" class="im-lantern left-1 sm:left-5"
+        style="animation-delay: 0s;" />
+      <img src="save the date/lantern.webp" alt="" aria-hidden="true" loading="lazy"
+        class="im-lantern right-1 sm:right-5" style="animation-delay: -2.1s;" />
 
       <div class="im-wording__scroll">
         <div class="im-wording__wrap" data-animate="unroll">
           <!-- Real Top Golden Rod -->
-          <img class="im-scroll-rod im-scroll-rod--top" src="save%20the%20date/scroll-top.webp?v=2" alt="" aria-hidden="true" loading="eager" />
+          <img class="im-scroll-rod im-scroll-rod--top" src="save%20the%20date/scroll-top.webp?v=2" alt=""
+            aria-hidden="true" loading="eager" />
 
           <!-- Physically Expanding Silk Cloth Sheet (0px closed -> full height open) -->
           <div class="im-scroll-body">
             <div class="im-scroll-clip">
               <div class="im-scroll-sheet">
                 <div class="im-wording__inner">
-                  <img
-                    class="im-wording__icon"
-                    src="save the date/Ganesha-Emblem.webp"
-                    alt="Ganesha"
-                    width="90"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="im-wording__icon" src="save the date/Ganesha-Emblem.webp" alt="Ganesha" width="90"
+                    loading="lazy" decoding="async" />
 
                   <p class="im-wording__shloka">
                     वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br />
@@ -2489,99 +2665,75 @@
           </div>
 
           <!-- Real Bottom Golden Rod (physically pushed downward as silk unfolds!) -->
-          <img class="im-scroll-rod im-scroll-rod--bottom" src="save%20the%20date/scroll-bottom.webp?v=2" alt="" aria-hidden="true" loading="eager" />
+          <img class="im-scroll-rod im-scroll-rod--bottom" src="save%20the%20date/scroll-bottom.webp?v=2" alt=""
+            aria-hidden="true" loading="eager" />
         </div>
       </div>
 
       <!-- Bottom Left & Right Manglik Kalash -->
-      <img
-        src="save the date/kalash.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        class="reveal pointer-events-none absolute bottom-3 left-1 z-20 w-16 drop-shadow-xl sm:bottom-6 sm:left-6 sm:w-28 md:w-32"
-      />
-      <img
-        src="save the date/kalash.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        class="reveal pointer-events-none absolute bottom-3 right-1 z-20 w-16 -scale-x-100 drop-shadow-xl sm:bottom-6 sm:right-6 sm:w-28 md:w-32"
-      />
+      <img src="save the date/kalash.webp" alt="" aria-hidden="true" loading="lazy"
+        class="reveal pointer-events-none absolute bottom-3 left-1 z-20 w-16 drop-shadow-xl sm:bottom-6 sm:left-6 sm:w-28 md:w-32" />
+      <img src="save the date/kalash.webp" alt="" aria-hidden="true" loading="lazy"
+        class="reveal pointer-events-none absolute bottom-3 right-1 z-20 w-16 -scale-x-100 drop-shadow-xl sm:bottom-6 sm:right-6 sm:w-28 md:w-32" />
 
       <!-- Bottom Transition Divider -->
-      <img
-        src="save the date/section_divider-5eb986.svg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        class="pointer-events-none absolute bottom-0 left-0 z-10 w-full opacity-80"
-      />
+      <img src="save the date/section_divider-5eb986.svg" alt="" aria-hidden="true" loading="lazy"
+        class="pointer-events-none absolute bottom-0 left-0 z-10 w-full opacity-80" />
     </section>
 
     <!-- =======================================================
          STEP 3: MEET OUR FAMILIES (Paper Tile + Peacocks + Elephants)
          ======================================================= -->
-    <section
-      id="families"
-      class="relative overflow-hidden py-14 md:py-20"
-      style="background-image: url('assets/paper-tile.webp'); background-size: 320px;"
-    >
+    <section id="families" class="relative overflow-hidden py-14 md:py-20"
+      style="background-image: url('assets/paper-tile.webp'); background-size: 320px;">
       <!-- Left & Right Repeating Floral Borders -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 sm:w-9"
-        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto;"
-      ></div>
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 sm:w-9"
-        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto; transform: scaleX(-1);"
-      ></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto; transform: scaleX(-1);">
+      </div>
 
       <!-- Top Peacocks (Animated on scroll, continuous loop) + Palace Medallion Crown -->
-      <div id="peacock-stage" class="relative z-10 mx-auto flex h-[165px] w-full max-w-2xl items-center justify-center px-2 sm:h-[215px]">
-        <iframe
-          id="peacock-iframe"
-          data-src="royal-peacock%20zip/index.html"
-          title="Royal Rajasthani Peacocks Animation"
-          scrolling="no"
-          allowtransparency="true"
+      <div id="peacock-stage"
+        class="relative z-10 mx-auto flex h-[165px] w-full max-w-2xl items-center justify-center px-2 sm:h-[215px]">
+        <iframe id="peacock-iframe" data-src="royal-peacock%20zip/index.html"
+          title="Royal Rajasthani Peacocks Animation" scrolling="no" allowtransparency="true"
           class="pointer-events-none absolute inset-0 h-full w-full overflow-hidden border-0 bg-transparent"
-          style="border: 0; background: transparent;"
-        ></iframe>
+          style="border: 0; background: transparent;"></iframe>
         <img src="assets/medallion.webp" alt="" aria-hidden="true" loading="lazy"
           class="relative z-10 w-28 drop-shadow-sm sm:w-36 md:w-40" />
       </div>
 
       <div class="relative z-10 mx-auto max-w-3xl px-7 sm:px-14">
-        <h2 data-i18n="familiesHeading" class="reveal mt-4 text-center font-display text-2xl font-medium leading-snug text-maroon sm:text-4xl">
+        <h2 data-i18n="familiesHeading"
+          class="reveal mt-4 text-center font-display text-2xl font-medium leading-snug text-maroon sm:text-4xl">
           दो परिवार,<br />एक पावन शुरुआत
         </h2>
 
         <!-- Symmetrical Family Cards (Bride first, then Groom; centered portrait on mobile so Hindi names have full width) -->
         <div class="mt-10 space-y-10 md:grid md:grid-cols-2 md:items-start md:gap-10 md:space-y-0">
           <!-- Bride Card -->
-          <article class="reveal flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left md:flex-col md:text-center">
+          <article
+            class="reveal flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left md:flex-col md:text-center">
             <div class="relative w-40 shrink-0 sm:w-44 md:w-48">
               <div class="jg-portrait-well aspect-[600/1006] w-full overflow-hidden bg-gulabi-light/30">
-                <img
-                  id="bride-photo"
-                  src="assets/bride.webp"
-                  alt="Charchika Dubey"
-                  loading="lazy"
-                  class="h-full w-full object-cover object-top"
-                />
+                <img id="bride-photo" src="assets/bride.webp" alt="Charchika Dubey" loading="lazy"
+                  class="h-full w-full object-cover object-top" />
               </div>
-              <img src="assets/frame.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 h-full w-full object-fill" />
+              <img src="assets/frame.webp" alt="" aria-hidden="true" loading="lazy"
+                class="pointer-events-none absolute inset-0 h-full w-full object-fill" />
             </div>
             <div class="min-w-0 w-full flex-1 px-1">
-              <h3 id="bride-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">सौ. कां. चर्चिका (दिशा)</h3>
-              <p id="bride-grand-label" data-i18n="grandDaughterOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्री</p>
+              <h3 id="bride-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">सौ. कां. चर्चिका
+                (दिशा)</h3>
+              <p id="bride-grand-label" data-i18n="grandDaughterOf"
+                class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्री</p>
               <p id="bride-grandparents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
                 स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे
               </p>
-              <p data-i18n="daughterOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपुत्री</p>
+              <p data-i18n="daughterOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">
+                सुपुत्री</p>
               <p id="bride-parents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
                 श्रीमती माया दुबे – श्री हेमन्त दुबे
               </p>
@@ -2597,22 +2749,21 @@
           </div>
 
           <!-- Groom Card -->
-          <article class="reveal flex flex-col items-center gap-4 text-center sm:flex-row-reverse sm:items-center sm:gap-6 sm:text-right md:flex-col md:text-center">
+          <article
+            class="reveal flex flex-col items-center gap-4 text-center sm:flex-row-reverse sm:items-center sm:gap-6 sm:text-right md:flex-col md:text-center">
             <div class="relative w-40 shrink-0 sm:w-44 md:w-48">
               <div class="jg-portrait-well aspect-[600/1006] w-full overflow-hidden bg-gulabi-light/30">
-                <img
-                  id="groom-photo"
-                  src="assets/groom.webp"
-                  alt="Harsh Shukla"
-                  loading="lazy"
-                  class="h-full w-full object-cover object-[center_18%]"
-                />
+                <img id="groom-photo" src="assets/groom.webp" alt="Harsh Shukla" loading="lazy"
+                  class="h-full w-full object-cover object-[center_18%]" />
               </div>
-              <img src="assets/frame.webp" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 h-full w-full object-fill" />
+              <img src="assets/frame.webp" alt="" aria-hidden="true" loading="lazy"
+                class="pointer-events-none absolute inset-0 h-full w-full object-fill" />
             </div>
             <div class="min-w-0 w-full flex-1 px-1">
-              <h3 id="groom-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">चि. हर्ष (शानू)</h3>
-              <p id="groom-grand-label" data-i18n="grandSonOf" class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्र</p>
+              <h3 id="groom-name" class="font-display text-2xl font-semibold text-maroon sm:text-2xl">चि. हर्ष (शानू)
+              </h3>
+              <p id="groom-grand-label" data-i18n="grandSonOf"
+                class="mt-2.5 text-xs font-semibold uppercase tracking-wide text-peacock">सुपौत्र</p>
               <p id="groom-grandparents" class="mt-0.5 text-sm leading-relaxed text-maroon-dark sm:text-base">
                 श्रीमती देवकीबाई शुक्ला – स्व. वासुदेव शुक्ला
               </p>
@@ -2630,15 +2781,9 @@
 
       <!-- Bottom Elephants Ornament (Gilded Looping Animation) -->
       <div class="reveal relative z-10 mx-auto mt-10 flex w-full max-w-xl justify-center px-4">
-        <iframe
-          src="gilded-/index.html"
-          title="Royal Rajasthani Elephants Animation"
-          loading="lazy"
-          scrolling="no"
+        <iframe src="gilded-/index.html" title="Royal Rajasthani Elephants Animation" loading="lazy" scrolling="no"
           class="pointer-events-none block h-[210px] w-full overflow-hidden border-0 bg-transparent sm:h-[260px]"
-          style="border: 0; background: transparent;"
-          allowtransparency="true"
-        ></iframe>
+          style="border: 0; background: transparent;" allowtransparency="true"></iframe>
       </div>
     </section>
 
@@ -2647,27 +2792,28 @@
          ======================================================= -->
     <section id="events" class="celebrations-section py-16 md:py-24">
       <!-- Hanging Side Charms (subtle pendulum sway along edges) -->
-      <img src="celebration/charm-nazar.webp" alt="" aria-hidden="true" loading="lazy" class="hanging-charm left-2 top-0" style="animation-delay: 0s;" />
-      <img src="celebration/charm-kaleera.webp" alt="" aria-hidden="true" loading="lazy" class="hanging-charm right-2 top-0" style="animation-delay: -1.1s;" />
-      <img src="celebration/charm-ghungroo.webp" alt="" aria-hidden="true" loading="lazy" class="hanging-charm left-1 top-[34%]" style="animation-delay: -2.2s;" />
-      <img src="celebration/charm-bangles.webp" alt="" aria-hidden="true" loading="lazy" class="hanging-charm right-1 top-[56%]" style="animation-delay: -0.7s;" />
-      <img src="celebration/charm-paan.webp" alt="" aria-hidden="true" loading="lazy" class="hanging-charm left-2 top-[76%]" style="animation-delay: -1.8s;" />
+      <img src="celebration/charm-nazar.webp" alt="" aria-hidden="true" loading="lazy"
+        class="hanging-charm left-2 top-0" style="animation-delay: 0s;" />
+      <img src="celebration/charm-kaleera.webp" alt="" aria-hidden="true" loading="lazy"
+        class="hanging-charm right-2 top-0" style="animation-delay: -1.1s;" />
+      <img src="celebration/charm-ghungroo.webp" alt="" aria-hidden="true" loading="lazy"
+        class="hanging-charm left-1 top-[34%]" style="animation-delay: -2.2s;" />
+      <img src="celebration/charm-bangles.webp" alt="" aria-hidden="true" loading="lazy"
+        class="hanging-charm right-1 top-[56%]" style="animation-delay: -0.7s;" />
+      <img src="celebration/charm-paan.webp" alt="" aria-hidden="true" loading="lazy"
+        class="hanging-charm left-2 top-[76%]" style="animation-delay: -1.8s;" />
 
       <!-- Exact Section Header -->
       <div class="relative z-10 mx-auto max-w-2xl px-6 text-center">
-        <p data-i18n="eventsTagline" class="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E8C988] sm:text-xs">
+        <p data-i18n="eventsTagline"
+          class="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E8C988] sm:text-xs">
           थोड़े रंग, थोड़ा संगीत और जीवनभर का साथ।
         </p>
         <h2 data-i18n="eventsHeading" class="mt-2 font-display text-3xl font-medium text-[#FFF3DC] sm:text-5xl">
           मांगलिक कार्यक्रम
         </h2>
-        <img
-          src="celebration/divider.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          class="mx-auto mt-4 max-w-[260px]"
-        />
+        <img src="celebration/divider.webp" alt="" aria-hidden="true" loading="lazy"
+          class="mx-auto mt-4 max-w-[260px]" />
       </div>
 
       <!-- Royal Carriages List -->
@@ -2675,20 +2821,12 @@
     </section>
 
     <!-- Event Details Modal -->
-    <div
-      id="event-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-event-title"
-    >
-      <div class="relative w-full max-w-md rounded-2xl border-2 border-gold bg-[#FFF8EE] p-6 text-center text-[#5C171E] shadow-2xl">
-        <button
-          id="modal-close-btn"
-          type="button"
-          aria-label="Close event details"
-          class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold text-maroon hover:bg-gulabi-light/40"
-        >
+    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
+      <div
+        class="relative w-full max-w-md rounded-2xl border-2 border-gold bg-[#FFF8EE] p-6 text-center text-[#5C171E] shadow-2xl">
+        <button id="modal-close-btn" type="button" aria-label="Close event details"
+          class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold text-maroon hover:bg-gulabi-light/40">
           ✕
         </button>
         <img id="modal-event-img" src="celebration/fn-puja.webp" alt="" class="mx-auto h-20 w-auto" />
@@ -2696,24 +2834,15 @@
         <p id="modal-event-when" class="mt-1 text-xs font-semibold text-peacock"></p>
         <p id="modal-event-where" class="mt-3 text-sm font-semibold text-maroon-dark"></p>
         <p id="modal-event-address" class="text-xs text-maroon/75"></p>
-        <p id="modal-event-notes" class="mt-3 rounded-xl border border-gold/40 bg-white/80 p-3 text-xs leading-relaxed text-maroon/85"></p>
+        <p id="modal-event-notes"
+          class="mt-3 rounded-xl border border-gold/40 bg-white/80 p-3 text-xs leading-relaxed text-maroon/85"></p>
         <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
-          <a
-            id="modal-event-map"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="viewMapArrow"
-            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-maroon/70 px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory"
-          >
+          <a id="modal-event-map" href="#" target="_blank" rel="noopener noreferrer" data-i18n="viewMapArrow"
+            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-maroon/70 px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory">
             रास्ता देखें ↗
           </a>
-          <button
-            id="modal-event-ics"
-            type="button"
-            data-i18n="addToCalendar"
-            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-maroon px-4 text-xs font-semibold text-ivory transition hover:bg-maroon-dark"
-          >
+          <button id="modal-event-ics" type="button" data-i18n="addToCalendar"
+            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-maroon px-4 text-xs font-semibold text-ivory transition hover:bg-maroon-dark">
             कैलेंडर में जोड़ें (.ics)
           </button>
         </div>
@@ -2765,14 +2894,8 @@
 
           <!-- Animated Ceremonial Elephants + Kalash & Lotus Crest -->
           <div class="hosts-elephants-wrap">
-            <iframe
-              src="gilded-/index.html"
-              title="Animated Ceremonial Elephants Crest"
-              loading="lazy"
-              scrolling="no"
-              allowtransparency="true"
-              class="hosts-elephants-frame"
-            ></iframe>
+            <iframe src="gilded-/index.html" title="Animated Ceremonial Elephants Crest" loading="lazy" scrolling="no"
+              allowtransparency="true" class="hosts-elephants-frame"></iframe>
           </div>
 
           <!-- 1. दर्शनाभिलाषी -->
@@ -2811,14 +2934,18 @@
           <div class="hosts-block">
             <div class="hosts-heading-winged">
               <svg class="hosts-wing" viewBox="0 0 48 16" fill="none" aria-hidden="true">
-                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" />
+                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"
+                  opacity="0.7" />
                 <circle cx="44" cy="8" r="1.5" fill="currentColor" />
               </svg>
               <h3 class="hosts-heading">स्वागतातुर</h3>
               <svg class="hosts-wing" viewBox="0 0 48 16" fill="none" aria-hidden="true" style="transform: scaleX(-1);">
-                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" />
+                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"
+                  opacity="0.7" />
                 <circle cx="44" cy="8" r="1.5" fill="currentColor" />
               </svg>
             </div>
@@ -2884,17 +3011,17 @@
     <section id="rsvp" class="relative overflow-hidden">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
         <img src="assets/rsvp-top.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
-        <div
-          class="flex-1"
-          style="background-image: url('assets/rsvp-wall.webp'); background-repeat: repeat-y; background-size: 100% auto;"
-        ></div>
+        <div class="flex-1"
+          style="background-image: url('assets/rsvp-wall.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+        </div>
         <img src="assets/rsvp-bottom.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
       </div>
 
       <div class="relative z-10 mx-auto max-w-lg px-4 pb-28 pt-20 sm:pt-28">
         <div class="reveal text-center">
           <h2 data-i18n="rsvpHeading" class="font-display text-3xl font-medium text-maroon sm:text-4xl">आशीर्वाद</h2>
-          <p data-i18n="rsvpSub" class="mt-1.5 font-display text-sm italic text-maroon/80">आपका स्नेह एवं आशीर्वाद ही हमारे लिए अमूल्य उपहार है।</p>
+          <p data-i18n="rsvpSub" class="mt-1.5 font-display text-sm italic text-maroon/80">आपका स्नेह एवं आशीर्वाद ही
+            हमारे लिए अमूल्य उपहार है।</p>
           <div class="mx-auto mt-3 flex max-w-[140px] items-center justify-center gap-2">
             <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
             <svg viewBox="0 0 24 16" class="h-3.5 w-5 text-gulabi-deep" aria-hidden="true">
@@ -2905,63 +3032,51 @@
         </div>
 
         <!-- Ivory Blessings Card (assets/rsvp-paper.webp — same design & theme) -->
-        <div
-          class="reveal mt-6 rounded-2xl border border-gold/45 p-6 shadow-xl sm:p-8"
-          style="background-image: url('assets/rsvp-paper.webp'); background-size: cover; background-color: #FFF9F5;"
-        >
+        <div class="reveal mt-6 rounded-2xl border border-gold/45 p-6 shadow-xl sm:p-8"
+          style="background-image: url('assets/rsvp-paper.webp'); background-size: cover; background-color: #FFF9F5;">
           <form id="rsvp-form" class="space-y-4">
             <!-- Name (Optional) -->
             <div>
-              <label for="guest-name" data-i18n="rsvpNameLabel" class="block text-xs font-semibold text-maroon">आपका शुभ नाम (वैकल्पिक)</label>
+              <label for="guest-name" data-i18n="rsvpNameLabel" class="block text-xs font-semibold text-maroon">आपका शुभ
+                नाम (वैकल्पिक)</label>
               <div class="relative mt-1.5">
                 <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-maroon/50">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4 0-7.5 2-7.5 4.5V20h15v-1.5C19.5 16 16 14 12 14Z" /></svg>
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+                    <path
+                      d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4 0-7.5 2-7.5 4.5V20h15v-1.5C19.5 16 16 14 12 14Z" />
+                  </svg>
                 </span>
-                <input
-                  id="guest-name"
-                  type="text"
-                  data-i18n-placeholder="rsvpNamePh"
+                <input id="guest-name" type="text" data-i18n-placeholder="rsvpNamePh"
                   placeholder="उदा. श्री हेमन्त दुबे"
-                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 py-2.5 pl-10 pr-4 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none"
-                />
+                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 py-2.5 pl-10 pr-4 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none" />
               </div>
             </div>
 
             <!-- Phone Number (Optional) -->
             <div>
-              <label for="guest-phone" data-i18n="rsvpPhoneLabel" class="block text-xs font-semibold text-maroon">मोबाइल नंबर (वैकल्पिक)</label>
+              <label for="guest-phone" data-i18n="rsvpPhoneLabel" class="block text-xs font-semibold text-maroon">मोबाइल
+                नंबर (वैकल्पिक)</label>
               <div class="mt-1.5 flex gap-2">
-                <select
-                  id="country-code"
-                  aria-label="Country code"
-                  class="min-h-[44px] w-24 shrink-0 rounded-xl border border-gold/55 bg-white/95 px-2.5 py-2.5 text-base text-maroon-dark focus:border-peacock focus:outline-none"
-                >
+                <select id="country-code" aria-label="Country code"
+                  class="min-h-[44px] w-24 shrink-0 rounded-xl border border-gold/55 bg-white/95 px-2.5 py-2.5 text-base text-maroon-dark focus:border-peacock focus:outline-none">
                   <option value="+91">+91</option>
                   <option value="+1">+1</option>
                   <option value="+44">+44</option>
                   <option value="+971">+971</option>
                 </select>
-                <input
-                  id="guest-phone"
-                  type="tel"
-                  inputmode="numeric"
-                  maxlength="10"
-                  data-i18n-placeholder="rsvpPhonePh"
-                  placeholder="10 अंकों का नंबर"
-                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 px-4 py-2.5 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none"
-                />
+                <input id="guest-phone" type="tel" inputmode="numeric" maxlength="10"
+                  data-i18n-placeholder="rsvpPhonePh" placeholder="10 अंकों का नंबर"
+                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 px-4 py-2.5 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none" />
               </div>
               <p id="phone-counter" class="mt-1 text-right text-[11px] text-maroon/60">0/10</p>
             </div>
 
             <!-- WhatsApp Blessing Button -->
-            <button
-              id="rsvp-submit-btn"
-              type="submit"
-              class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-3.5 text-sm font-semibold text-ivory shadow-lg transition hover:bg-maroon-dark focus:outline-none focus:ring-2 focus:ring-gold"
-            >
+            <button id="rsvp-submit-btn" type="submit"
+              class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-3.5 text-sm font-semibold text-ivory shadow-lg transition hover:bg-maroon-dark focus:outline-none focus:ring-2 focus:ring-gold">
               <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
               </svg>
               <span id="rsvp-submit-label" data-i18n="rsvpSubmit">WhatsApp पर आशीर्वाद भेजें</span>
             </button>
@@ -2974,37 +3089,31 @@
 
         <!-- Family Contact Numbers -->
         <div class="mt-5 text-center text-xs text-maroon/85">
-          <p id="rsvp-contact-heading" data-i18n="contactHeading" class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-peacock">संपर्क</p>
+          <p id="rsvp-contact-heading" data-i18n="contactHeading"
+            class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-peacock">संपर्क</p>
           <div id="rsvp-contact-numbers" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-            <a href="tel:+919303229587" class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9303229587</a>
-            <a href="tel:+919244994354" class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9244994354</a>
-            <a href="tel:+919827277048" class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9827277048</a>
+            <a href="tel:+919303229587"
+              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9303229587</a>
+            <a href="tel:+919244994354"
+              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9244994354</a>
+            <a href="tel:+919827277048"
+              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9827277048</a>
           </div>
         </div>
 
         <!-- Baal Aagrah Card (Matching Jaipur Gulabi Theme) -->
         <div
-          class="reveal mt-6 rounded-2xl border-[1.5px] border-dashed border-gold bg-gradient-to-br from-[#FFFDF9] to-[#F9ECE8] px-5 py-6 text-center shadow-[0_8px_22px_rgba(110,30,43,0.09)] sm:px-7"
-        >
-          <p
-            id="kids-badge"
-            data-i18n="kidsBadge"
-            class="inline-flex items-center justify-center rounded-full border border-gold/60 bg-maroon/95 px-4 py-1 text-xs font-semibold tracking-[0.14em] text-ivory shadow-sm"
-          >
+          class="reveal mt-6 rounded-2xl border-[1.5px] border-dashed border-gold bg-gradient-to-br from-[#FFFDF9] to-[#F9ECE8] px-5 py-6 text-center shadow-[0_8px_22px_rgba(110,30,43,0.09)] sm:px-7">
+          <p id="kids-badge" data-i18n="kidsBadge"
+            class="inline-flex items-center justify-center rounded-full border border-gold/60 bg-maroon/95 px-4 py-1 text-xs font-semibold tracking-[0.14em] text-ivory shadow-sm">
             बाल आग्रह
           </p>
-          <p
-            id="kids-line"
-            data-i18n="kidsLine"
-            class="mt-3.5 font-display text-base italic leading-relaxed text-maroon sm:text-lg"
-          >
+          <p id="kids-line" data-i18n="kidsLine"
+            class="mt-3.5 font-display text-base italic leading-relaxed text-maroon sm:text-lg">
             “नन्हे-नन्हे पाँव हैं, कैसे आएँ बुलाने को, इस प्यारी सी शादी में भूल न जाना आने को।”
           </p>
-          <p
-            id="kids-from"
-            data-i18n="kidsFrom"
-            class="mt-2.5 text-xs font-semibold tracking-wide text-peacock sm:text-sm"
-          >
+          <p id="kids-from" data-i18n="kidsFrom"
+            class="mt-2.5 text-xs font-semibold tracking-wide text-peacock sm:text-sm">
             — लिपाक्षी, नक्षत्र, आध्या, मानविका, अथर्व
           </p>
         </div>
@@ -3012,8 +3121,10 @@
         <!-- Interactive Leaflet.js Map Card (Indore & Badnagar) -->
         <div class="im-guest-rsvp__map-card reveal" data-animate="fade-up">
           <div class="border-b border-[#E7C9A9] bg-[#FFFDF8] px-4 py-3 text-left">
-            <p data-i18n="mapHeaderLabel" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-peacock">समारोह स्थल</p>
-            <h3 data-i18n="mapHeaderTitle" class="font-display text-base font-semibold text-[#721022]">इंदौर एवं बड़नगर</h3>
+            <p data-i18n="mapHeaderLabel" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-peacock">
+              समारोह स्थल</p>
+            <h3 data-i18n="mapHeaderTitle" class="font-display text-base font-semibold text-[#721022]">इंदौर एवं बड़नगर
+            </h3>
           </div>
           <div id="rsvp-map" aria-label="Wedding venues map showing Indore and Badnagar"></div>
         </div>
@@ -3023,13 +3134,13 @@
     <!-- =======================================================
          STEP 7: THANK YOU FOOTER (Night Palace Arch + Lotus Pond)
          ======================================================= -->
-    <footer id="site-footer" class="relative flex min-h-[780px] flex-col items-center justify-center overflow-hidden text-center sm:min-h-[960px]">
+    <footer id="site-footer"
+      class="relative flex min-h-[780px] flex-col items-center justify-center overflow-hidden text-center sm:min-h-[960px]">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
         <img src="assets/night-top.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
-        <div
-          class="flex-1"
-          style="background-image: url('assets/night-wall.webp'); background-repeat: repeat-y; background-size: 100% auto;"
-        ></div>
+        <div class="flex-1"
+          style="background-image: url('assets/night-wall.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+        </div>
         <img src="assets/night-bottom.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
       </div>
 
@@ -3061,7 +3172,8 @@
         </p>
 
         <p data-i18n="footerShareLabel" class="mt-6 text-xs italic text-maroon/75">अपनी यादें साझा करें</p>
-        <p id="footer-hashtag" class="mt-1 font-display text-xl font-medium tracking-wide text-gold-antique sm:text-2xl">
+        <p id="footer-hashtag"
+          class="mt-1 font-display text-xl font-medium tracking-wide text-gold-antique sm:text-2xl">
           #DishaWedsHarsh
         </p>
       </div>
@@ -3069,14 +3181,8 @@
   </main>
 
   <!-- Full-Screen Personal Floating Petal (triggers once after 450ms when guest reaches footer) -->
-  <img
-    id="manthan-petal"
-    src="assets/manthan-petal.webp"
-    alt="Crafted with love by Manthan for my didi"
-    loading="eager"
-    aria-hidden="true"
-    class="manthan-petal"
-  />
+  <img id="manthan-petal" src="assets/manthan-petal.webp" alt="Crafted with love by Manthan for my didi" loading="eager"
+    aria-hidden="true" class="manthan-petal" />
 
   <!-- Toast Notification Pill -->
   <div id="toast-message" class="dk-toast" role="status" aria-live="polite"></div>
@@ -3264,6 +3370,14 @@
       const fht = document.getElementById('footer-hashtag');
       if (fht) fht.textContent = CFG.couple.hashtag;
 
+      // Top bar dynamic labels (Patrika PDF + Add to Home Screen)
+      const patrikaLbl = document.getElementById('patrika-download-label');
+      if (patrikaLbl) patrikaLbl.textContent = isHi ? 'पत्रिका PDF' : 'Patrika PDF';
+      const pwaLbl = document.getElementById('pwa-install-label');
+      if (pwaLbl) pwaLbl.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
+      const iosTitle = document.getElementById('ios-install-title');
+      if (iosTitle) iosTitle.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
+
       // Re-render celebrations, gallery alt texts & map tooltips/popups if ready
       if (typeof window.__renderCelebrations === 'function') window.__renderCelebrations();
       if (typeof window.__renderMapMarkers === 'function') window.__renderMapMarkers();
@@ -3322,7 +3436,7 @@
       let langParam = null;
       try {
         langParam = new URLSearchParams(window.location.search).get('lang');
-      } catch (e) {}
+      } catch (e) { }
       const fallbackLang = (window.DEFAULT_LANG === 'en') ? 'en' : 'hi';
       const startLang = langParam ? (langParam.toLowerCase() === 'en' ? 'en' : 'hi') : fallbackLang;
       applyLanguage(startLang, false);
@@ -3396,7 +3510,7 @@
           geoCache = JSON.parse(saved);
           return geoCache;
         }
-      } catch (e) {}
+      } catch (e) { }
       try {
         const res = await fetch('https://ipwho.is/', { cache: 'no-store' });
         if (res.ok) {
@@ -3411,11 +3525,11 @@
               ip: d.ip || '',
               isp: isp
             };
-            try { sessionStorage.setItem('disha_geo_v1', JSON.stringify(geoCache)); } catch (e) {}
+            try { sessionStorage.setItem('disha_geo_v1', JSON.stringify(geoCache)); } catch (e) { }
             return geoCache;
           }
         }
-      } catch (e) {}
+      } catch (e) { }
       geoCache = { city: 'Unknown', region: '', country: '', postal: '', ip: '', isp: '' };
       return geoCache;
     }
@@ -3431,8 +3545,8 @@
           keepalive: true,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
-        }).catch(() => {});
-      } catch (e) {}
+        }).catch(() => { });
+      } catch (e) { }
     }
 
     function trackGuestEvent(eventName, extraNote = '', durationSec = '') {
@@ -3460,7 +3574,7 @@
             url: window.location.href
           });
         });
-      } catch (e) {}
+      } catch (e) { }
     }
 
     window.addEventListener('scroll', () => {
@@ -3535,7 +3649,7 @@
       gateIntroMusic.play().then(() => {
         syncAudioUI(true);
         removeIntroGestureListeners();
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
     function onFirstIntroGesture(e) {
@@ -3598,7 +3712,7 @@
       other.pause();
       target.muted = false;
       target.volume = switchedToFlute ? 0.42 : 0.4;
-      target.play().then(() => syncAudioUI(true)).catch(() => {});
+      target.play().then(() => syncAudioUI(true)).catch(() => { });
     }
 
     function startFolkMusic() {
@@ -3613,7 +3727,7 @@
       shankhAudio.pause();
       fluteMusic.muted = false;
       fluteMusic.volume = 0;
-      fluteMusic.play().then(() => syncAudioUI(true)).catch(() => {});
+      fluteMusic.play().then(() => syncAudioUI(true)).catch(() => { });
 
       const STEPS = 24;
       const STEP_MS = 50; // ~1.2s silky crossfade
@@ -3702,34 +3816,34 @@
       initDoorwayObserver();
       initFamiliesAudioObserver();
 
-    // Start peacock animation ONLY when user scrolls into view, and replay continuously every 12s
-    (function initPeacockObserver() {
-      const stage = document.getElementById('peacock-stage');
-      const frame = document.getElementById('peacock-iframe');
-      if (!stage || !frame || !frame.dataset.src) return;
-      let started = false;
-      let inView = false;
-      let loopTimer = null;
-      const playOnce = () => {
-        frame.src = frame.dataset.src;
-      };
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            inView = entry.isIntersecting;
-            if (inView && !started) {
-              started = true;
-              playOnce();
-              loopTimer = setInterval(() => {
-                if (inView && !document.hidden) playOnce();
-              }, 12000);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      obs.observe(stage);
-    })();
+      // Start peacock animation ONLY when user scrolls into view, and replay continuously every 12s
+      (function initPeacockObserver() {
+        const stage = document.getElementById('peacock-stage');
+        const frame = document.getElementById('peacock-iframe');
+        if (!stage || !frame || !frame.dataset.src) return;
+        let started = false;
+        let inView = false;
+        let loopTimer = null;
+        const playOnce = () => {
+          frame.src = frame.dataset.src;
+        };
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              inView = entry.isIntersecting;
+              if (inView && !started) {
+                started = true;
+                playOnce();
+                loopTimer = setInterval(() => {
+                  if (inView && !document.hidden) playOnce();
+                }, 12000);
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        obs.observe(stage);
+      })();
     }
 
     function openRoyalGate() {
@@ -3951,7 +4065,7 @@
               animateDoorwayTo(1);
               doorwayObserver.unobserve(doorwayEl);
             }
-      });
+          });
         },
         { threshold: 0.35 }
       );
@@ -4417,27 +4531,20 @@
     })();
   </script>
 
-  <!-- Subtle Add to Home Screen Floating Button -->
-  <button id="pwa-install-btn" type="button" hidden
-    style="position:fixed;left:14px;bottom:14px;z-index:35;display:none;align-items:center;gap:6px;min-height:38px;padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,#6E1E2B 0%,#4E121C 100%);border:1.5px solid #E8C45E;color:#FFF3DC;font-size:12px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.32),0 0 12px rgba(212,175,55,0.28);cursor:pointer;">
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 3v12" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 21h14" />
-    </svg>
-    <span id="pwa-install-label">Save to Home Screen</span>
-  </button>
-
   <!-- iOS Safari Add to Home Screen Guide -->
   <div id="ios-install-modal" hidden
     style="position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.68);padding:16px;backdrop-filter:blur(4px);"
     role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
-    <div style="position:relative;width:100%;max-width:340px;border-radius:18px;border:2px solid #D4AF37;background:#FFF8EE;color:#5C171E;padding:22px 20px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.4);">
+    <div
+      style="position:relative;width:100%;max-width:340px;border-radius:18px;border:2px solid #D4AF37;background:#FFF8EE;color:#5C171E;padding:22px 20px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.4);">
       <button id="ios-install-close" type="button" aria-label="Close"
         style="position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:999px;border:none;background:transparent;color:#6E1E2B;font-size:18px;font-weight:700;cursor:pointer;">✕</button>
-      <h3 id="ios-install-title" style="font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#6E1E2B;margin:0 0 8px;">Save to Home Screen</h3>
+      <h3 id="ios-install-title"
+        style="font-family:'Playfair Display',Georgia,serif;font-size:21px;color:#6E1E2B;margin:0 0 8px;">Save to Home
+        Screen</h3>
       <p id="ios-install-desc" style="font-size:14px;line-height:1.6;margin:0;color:#5C171E;">
-        Tap the <strong>Share (⬆)</strong> button below and choose <strong>“Add to Home Screen”</strong> so the invite opens anytime — even offline.
+        Tap the <strong>Share (⬆)</strong> button below and choose <strong>“Add to Home Screen”</strong> so the invite
+        opens anytime — even offline.
       </p>
     </div>
   </div>
@@ -4447,7 +4554,7 @@
     (function initPWA() {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { });
         });
       }
 
@@ -4459,7 +4566,6 @@
       var isStandalone =
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
-      if (isStandalone) return;
 
       var ua = window.navigator.userAgent || '';
       var isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
@@ -4475,6 +4581,36 @@
         installBtn.style.display = 'none';
       }
 
+      if (isStandalone) {
+        hideInstallBtn();
+        return;
+      }
+
+      // Show button by default unless already installed in standalone mode
+      showInstallBtn();
+
+      function openInstallGuide() {
+        if (!iosModal) return;
+        var lang = (typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang) || 'en';
+        var isHi = lang === 'hi';
+        var titleEl = document.getElementById('ios-install-title');
+        var descEl = document.getElementById('ios-install-desc');
+        if (titleEl) titleEl.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
+        if (descEl) {
+          if (isIOS) {
+            descEl.innerHTML = isHi
+              ? 'नीचे <strong>Share (⬆)</strong> बटन दबाएँ और फिर <strong>“Add to Home Screen”</strong> चुनें — बिना इंटरनेट भी निमंत्रण आसानी से खुल जाएगा।'
+              : 'Tap the <strong>Share (⬆)</strong> button below and choose <strong>“Add to Home Screen”</strong> so the invite opens anytime — even offline.';
+          } else {
+            descEl.innerHTML = isHi
+              ? 'ब्राउज़र के ऊपर दाईं ओर <strong>मेनू (⋮)</strong> खोलें और <strong>“Add to Home screen” / “Install app”</strong> चुनें — बिना इंटरनेट भी निमंत्रण खुल जाएगा।'
+              : 'Open the browser <strong>menu (⋮)</strong> and choose <strong>“Add to Home screen” / “Install app”</strong> so the invite opens anytime — even offline.';
+          }
+        }
+        iosModal.hidden = false;
+        iosModal.style.display = 'flex';
+      }
+
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
@@ -4486,10 +4622,6 @@
         hideInstallBtn();
       });
 
-      if (isIOS) {
-        showInstallBtn();
-      }
-
       installBtn.addEventListener('click', function () {
         if (deferredPrompt) {
           deferredPrompt.prompt();
@@ -4497,9 +4629,8 @@
             deferredPrompt = null;
             hideInstallBtn();
           });
-        } else if (isIOS && iosModal) {
-          iosModal.hidden = false;
-          iosModal.style.display = 'flex';
+        } else {
+          openInstallGuide();
         }
       });
 
@@ -4518,10 +4649,233 @@
     })();
   </script>
 
+  <!-- Idle Swipe-Up Hand Gesture Hint (Icon only, no text) -->
+  <div id="scroll-swipe-hint" aria-hidden="true">
+    <span class="swipe-track"></span>
+    <span class="swipe-chevrons">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 15 6-6 6 6" />
+      </svg>
+    </span>
+    <span class="swipe-hand">
+      <svg viewBox="0 0 36 42" width="34" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="swipe-tap-ring" cx="17" cy="7" r="6" stroke="#FFE594" stroke-width="1.6" />
+        <path
+          d="M17 6.5V22.5M17 6.5C17 4.84 15.66 3.5 14 3.5C12.34 3.5 11 4.84 11 6.5V23.5L8.2 20.6C7.05 19.45 5.15 19.45 4 20.6C2.85 21.75 2.85 23.65 4 24.8L11.6 33.4C13.3 35.3 15.7 36.4 18.2 36.4H22.2C27.1 36.4 31 32.5 31 27.6V18.5C31 16.84 29.66 15.5 28 15.5C26.34 15.5 25 16.84 25 18.5V16.5C25 14.84 23.66 13.5 22 13.5C20.34 13.5 19 14.84 19 16.5V15.5C19 13.84 17.66 12.5 16 12.5"
+          stroke="#5C171E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#FFF8EE" />
+        <circle cx="14" cy="6.5" r="2.1" fill="#F4D57A" />
+      </svg>
+    </span>
+  </div>
+  <style>
+    #scroll-swipe-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 34;
+      width: 58px;
+      height: 92px;
+      border-radius: 999px;
+      background: rgba(78, 18, 28, 0.78);
+      border: 1.5px solid rgba(244, 213, 122, 0.78);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    }
+
+    #scroll-swipe-hint.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #scroll-swipe-hint .swipe-track {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      width: 4px;
+      height: 44px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: linear-gradient(to top, rgba(244, 213, 122, 0.05), rgba(255, 229, 148, 0.65));
+      opacity: 0.75;
+    }
+
+    #scroll-swipe-hint .swipe-chevrons {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #FFE594;
+      animation: swipeChevronPulse 1.9s ease-in-out infinite;
+    }
+
+    #scroll-swipe-hint .swipe-hand {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%) translateY(6px);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+      animation: swipeHandUp 1.9s cubic-bezier(0.37, 0, 0.25, 1) infinite;
+    }
+
+    #scroll-swipe-hint .swipe-tap-ring {
+      transform-origin: 17px 7px;
+      animation: swipeTapRing 1.9s ease-out infinite;
+    }
+
+    @keyframes swipeHandUp {
+      0% {
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0;
+      }
+
+      18% {
+        transform: translateX(-50%) translateY(8px);
+        opacity: 1;
+      }
+
+      72% {
+        transform: translateX(-50%) translateY(-22px);
+        opacity: 1;
+      }
+
+      92%,
+      100% {
+        transform: translateX(-50%) translateY(-26px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes swipeTapRing {
+
+      0%,
+      10% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      24% {
+        opacity: 0.9;
+        transform: scale(1);
+      }
+
+      52%,
+      100% {
+        opacity: 0;
+        transform: scale(1.6);
+      }
+    }
+
+    @keyframes swipeChevronPulse {
+
+      0%,
+      100% {
+        opacity: 0.35;
+        transform: translateX(-50%) translateY(3px);
+      }
+
+      55% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-2px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      #scroll-swipe-hint {
+        bottom: 22px;
+        width: 54px;
+        height: 86px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #scroll-swipe-hint .swipe-chevrons,
+      #scroll-swipe-hint .swipe-hand,
+      #scroll-swipe-hint .swipe-tap-ring {
+        animation: none;
+      }
+
+      #scroll-swipe-hint .swipe-hand {
+        transform: translateX(-50%) translateY(-6px);
+        opacity: 1;
+      }
+    }
+  </style>
+  <script>
+    (function initIdleSwipeHint() {
+      var hint = document.getElementById('scroll-swipe-hint');
+      if (!hint) return;
+
+      var IDLE_MS = 4000;
+      var idleTimer = null;
+
+      function isOverlayOpen() {
+        var gate = document.getElementById('royal-gate');
+        if (gate && !gate.classList.contains('gate-hidden')) return true;
+
+        var eventModal = document.getElementById('event-modal');
+        if (eventModal && !eventModal.classList.contains('hidden')) return true;
+
+        var iosModal = document.getElementById('ios-install-modal');
+        if (iosModal && !iosModal.hidden && iosModal.style.display !== 'none') return true;
+
+        var simpleView = document.getElementById('simple-text-view');
+        if (simpleView && !simpleView.hidden) return true;
+
+        return false;
+      }
+
+      function isNearBottom() {
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        var winH = window.innerHeight || document.documentElement.clientHeight;
+        return docH - (scrollY + winH) < 160;
+      }
+
+      function hideHint() {
+        hint.classList.remove('is-visible');
+      }
+
+      function scheduleHint() {
+        if (idleTimer) clearTimeout(idleTimer);
+        hideHint();
+        idleTimer = setTimeout(function () {
+          if (!isOverlayOpen() && !isNearBottom()) {
+            hint.classList.add('is-visible');
+          }
+        }, IDLE_MS);
+      }
+
+      window.addEventListener('scroll', scheduleHint, { passive: true });
+      window.addEventListener('touchstart', scheduleHint, { passive: true });
+      window.addEventListener('touchmove', scheduleHint, { passive: true });
+      window.addEventListener('pointerdown', scheduleHint, { passive: true });
+      window.addEventListener('wheel', scheduleHint, { passive: true });
+      window.addEventListener('keydown', scheduleHint, { passive: true });
+      window.addEventListener('resize', scheduleHint, { passive: true });
+
+      // Start timer cleanly once page loads (gate check keeps it hidden until gate opens)
+      scheduleHint();
+    })();
+  </script>
+
   <!-- Vercel Web Analytics (activates automatically once enabled in Vercel Dashboard) -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
+
 </html>
