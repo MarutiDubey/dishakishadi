@@ -1535,6 +1535,23 @@
       color: #124E66;
     }
 
+    .reveal-venue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: clamp(11px, 3vw, 12.5px);
+      font-weight: 700;
+      color: #6E1E2B;
+      line-height: 1.3;
+    }
+
+    .reveal-venue svg,
+    .room-venue svg {
+      flex-shrink: 0;
+    }
+
     /* Actual Carved Peacock Door Images */
     .door {
       position: absolute;
@@ -1599,9 +1616,14 @@
     }
 
     .room-venue {
-      margin-top: 4px;
-      font-size: 12px;
-      color: rgba(110, 30, 43, 0.8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #6E1E2B;
     }
 
     .room-route-link {
@@ -1928,7 +1950,7 @@
       />
 
       <div class="relative z-10 mx-auto w-full max-w-md">
-        <p class="portal-tagline" data-i18n="saveDateTitle">शुभ विवाह तिथि</p>
+        <p class="portal-tagline" data-i18n="saveDateTitle">स्वरुचिभोज</p>
 
         <ul class="doorway-list">
           <li
@@ -1973,6 +1995,12 @@
                     <span class="reveal-month" data-i18n="doorMonthYear">जनवरी 2027</span>
                     <span class="reveal-divider"></span>
                     <span class="reveal-time" data-i18n="doorTime">दोपहर 12:00 से 2:00 बजे तक</span>
+                    <span class="reveal-venue">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                      </svg>
+                      <span data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
+                    </span>
                   </div>
                 </div>
 
@@ -1999,7 +2027,12 @@
               <p class="room-when" data-ws-field="date">
                 <span data-ws-part="" data-i18n="doorFullDate">गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे तक</span>
               </p>
-              <p class="room-venue" data-ws-field="venue" data-i18n="doorVenue">Parshuram Mandir Parisar</p>
+              <p class="room-venue">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                </svg>
+                <span data-ws-field="venue" data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
+              </p>
               <a
                 href="https://www.google.com/maps/place/Parshuram+Mandir+Parisar/@22.7409309,75.8839867,132m/data=!3m1!1e3!4m9!1m2!2m1!1smaa+sharda+kirana+store!3m5!1s0x3962fdb67c75e597:0x69e690adeb33746b!8m2!3d22.7409853!4d75.8842669!16s%2Fg%2F11fnbf8npf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
@@ -2613,13 +2646,13 @@
         gateDefaultGuest: 'आप सभी सादर आमंत्रित हैं',
         openGateBtn: 'निमंत्रण खोलें',
         scrollDown: 'नीचे स्क्रॉल करें',
-        saveDateTitle: 'शुभ विवाह तिथि',
+        saveDateTitle: 'स्वरुचिभोज',
         doorDay: 'गुरुवार',
         doorMonthYear: 'जनवरी 2027',
         doorTime: 'दोपहर 12:00 से 2:00 बजे तक',
         coupleDisplay: 'चर्चिका एवं हर्ष',
         doorFullDate: 'गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे तक',
-        doorVenue: 'Parshuram Mandir Parisar',
+        doorVenue: 'परशुराम मंदिर परिसर',
         seeRoute: 'मार्ग देखें ↗',
         portalHint: '↓ द्वार खोलने के लिए स्क्रॉल या टैप करें ↓',
         portalPreviewBtn: 'द्वार खोलें / देखें',
@@ -2666,7 +2699,7 @@
         gateDefaultGuest: 'Aap Sabhi Saadar Aamantrit Hain',
         openGateBtn: 'Tap to open',
         scrollDown: 'Scroll down',
-        saveDateTitle: 'Save the Date',
+        saveDateTitle: 'Swaruchi Bhoj',
         doorDay: 'THURSDAY',
         doorMonthYear: 'January 2027',
         doorTime: '12:00 PM – 2:00 PM',
