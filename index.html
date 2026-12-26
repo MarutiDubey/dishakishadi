@@ -3291,7 +3291,22 @@
         border-radius: 14px;
         overflow: hidden;
         background: #FFF9EF;
-        box-shadow: 0 8px 26px rgba(110, 30, 43, 0.12);
+        border: 2.5px solid #C59B27;
+        box-shadow:
+          0 0 0 3px #FFF9EF,
+          0 0 0 4.5px rgba(110, 30, 43, 0.55),
+          0 8px 26px rgba(110, 30, 43, 0.14);
+      }
+
+      .dadaji-card::after {
+        content: '';
+        position: absolute;
+        inset: 7px;
+        border-radius: 9px;
+        border: 1.5px solid rgba(197, 155, 39, 0.78);
+        box-shadow: inset 0 0 0 2.5px rgba(255, 249, 239, 0.72), inset 0 0 0 3.5px rgba(110, 30, 43, 0.42);
+        pointer-events: none;
+        z-index: 3;
       }
 
       @media (min-width: 640px) {
@@ -3309,6 +3324,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: top center;
         pointer-events: none;
         user-select: none;
       }
