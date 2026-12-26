@@ -1698,7 +1698,7 @@
     .hosts-card {
       position: relative;
       max-width: 440px;
-      width: 92vw;
+      width: 94vw;
       margin: 0 auto;
       background-color: #FCF7EC;
       background-image: url('assets/hosts-frame.webp');
@@ -1708,7 +1708,7 @@
       box-sizing: border-box;
       border-radius: 2px;
       box-shadow: 0 18px 42px rgba(74, 18, 23, 0.16);
-      padding: 46px 42px 86px;
+      padding: 46px 34px 86px;
       text-align: center;
       overflow: hidden;
     }
@@ -1787,37 +1787,42 @@
     .hosts-names {
       font-family: 'Eczar', serif;
       font-weight: 500;
-      font-size: clamp(12.5px, 3.4vw, 14.5px);
+      font-size: clamp(11px, 3vw, 13.5px);
       color: #4A1217;
-      line-height: 1.65;
+      line-height: 1.72;
     }
 
     .hosts-grid-2col {
       display: grid;
-      grid-template-columns: 1fr 16px 1fr;
+      grid-template-columns: 1fr 14px 1fr;
       align-items: start;
-      gap: 2px 4px;
+      gap: 2px 2px;
       text-align: center;
     }
 
     .hosts-grid-row {
       display: grid;
-      grid-template-columns: 1fr 16px 1fr;
+      grid-template-columns: 1fr 14px 1fr;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       margin-bottom: 2px;
     }
 
     .hosts-grid-left {
       text-align: right;
-      padding-right: 2px;
-      overflow-wrap: break-word;
+      padding-right: 3px;
+      white-space: nowrap;
     }
 
     .hosts-grid-right {
       text-align: left;
-      padding-left: 2px;
-      overflow-wrap: break-word;
+      padding-left: 3px;
+      white-space: nowrap;
+    }
+
+    .hosts-grid-left > div,
+    .hosts-grid-right > div {
+      white-space: nowrap;
     }
 
     .hosts-floral-sep {
@@ -1869,19 +1874,19 @@
 
     @media (max-width: 390px) {
       .hosts-card {
-        padding: 38px 34px 72px;
+        padding: 38px 26px 72px;
       }
       .hosts-grid-2col,
       .hosts-grid-row {
-        grid-template-columns: 1fr 12px 1fr;
-        gap: 2px;
+        grid-template-columns: 1fr 10px 1fr;
+        gap: 2px 0;
       }
       .hosts-wing {
         width: 28px;
       }
       .hosts-names {
-        font-size: 11.5px;
-        line-height: 1.58;
+        font-size: clamp(9.5px, 2.75vw, 11.2px);
+        line-height: 1.68;
       }
     }
   </style>
@@ -2693,19 +2698,16 @@
               <div class="hosts-grid-left">
                 <div>सौ. निर्मला – उमेश दुबे</div>
                 <div>सौ. कविता – श्री सुनिल दुबे</div>
-                <div>सौ. माया - श्री हेमन्त दुबे</div>
                 <div>श्री संजय दुबे</div>
                 <div>सौ. स्वाती - श्री अमित दुबे</div>
                 <div>सौ. प्रज्ञा - श्री सचिन दुबे</div>
-                <div>चर्चिका दुबे, मंथन दुबे</div>
-                <div>हार्दिक शर्मा, उत्सव शर्मा</div>
+                <div>हार्दिका शर्मा, उत्सव शर्मा</div>
               </div>
               <div class="hosts-floral-sep" aria-hidden="true">
-                <span>❈</span><span>❈</span><span>❈</span><span>❈</span><span>❈</span><span>❈</span><span>❈</span><span>❈</span>
+                <span>❈</span><span>❈</span><span>❈</span><span>❈</span><span>❈</span><span>❈</span>
               </div>
               <div class="hosts-grid-right">
                 <div>सौ. निकिता - श्री सुमित दुबे</div>
-                <div>सौ. क्रतिका - श्री नमन दुबे</div>
                 <div>सौ. नेहा - श्री दर्शन शर्मा</div>
                 <div>नक्षत्र शर्मा, माधव पाठक</div>
                 <div>पंखुड़ी पाठक</div>
@@ -2746,11 +2748,6 @@
                 <div class="hosts-grid-left">सौ. दीपिका - श्री गौतम जोशी</div>
                 <span class="hosts-floral-sep" aria-hidden="true">❈</span>
                 <div class="hosts-grid-right">सौ. खुशबू - श्री संजय पाठक</div>
-              </div>
-              <div class="hosts-grid-row">
-                <div class="hosts-grid-left">सौ. क्रतीका - श्री सौरभ चौधरी</div>
-                <span class="hosts-floral-sep" aria-hidden="true">❈</span>
-                <div class="hosts-grid-right">सौ. रुपाली - श्री हिमांशु जोशी</div>
               </div>
             </div>
           </div>
