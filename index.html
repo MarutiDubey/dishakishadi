@@ -2308,16 +2308,17 @@
     <span id="pwa-install-label">होम स्क्रीन पर जोड़ें</span>
   </button>
 
-  <!-- Bottom-Left: Simple Text Mode Toggle (Spectacles SVG icon, zero emojis) -->
+  <!-- Bottom-Left: Simple Text Mode Toggle (Spectacles SVG icon + label) -->
   <button id="simple-mode-toggle" type="button" aria-label="बड़े अक्षरों में सरल पाठ देखें" title="बड़े अक्षरों में सरल पाठ देखें"
-    class="fixed left-3 bottom-3 z-[55] flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-4 sm:bottom-4 sm:h-11 sm:w-11">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    class="fixed left-3 bottom-3 z-[55] flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/40 bg-peacock px-3 text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-4 sm:bottom-4 sm:h-11 sm:px-3.5">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
       <circle cx="6.5" cy="14" r="3.5" />
       <circle cx="17.5" cy="14" r="3.5" />
       <path d="M10 14c1-1.2 3-1.2 4 0" />
       <path d="M3 13.5 4.8 7.5A1.8 1.8 0 0 1 6.5 6.3H7" />
       <path d="M21 13.5 19.2 7.5A1.8 1.8 0 0 0 17.5 6.3H17" />
     </svg>
+    <span data-i18n="easyReadBtn" class="whitespace-nowrap text-[11px] font-semibold tracking-wide sm:text-xs">साफ़ पढ़ें</span>
   </button>
 
   <!-- Bottom-Right: Floating Circular Teal Audio Toggle (Music ON by default) -->
@@ -4319,6 +4320,7 @@
         seeRoute: 'मार्ग देखें ↗',
         portalHint: '↓ द्वार खोलने के लिए स्क्रॉल या टैप करें ↓',
         portalPreviewBtn: 'द्वार खोलें / देखें',
+        easyReadBtn: 'साफ़ पढ़ें',
         cdDays: 'दिन',
         cdHours: 'घंटे',
         cdMins: 'मिनट',
@@ -4372,6 +4374,7 @@
         seeRoute: 'See the route ↗',
         portalHint: '↓ Scroll to open the doors ↓',
         portalPreviewBtn: 'Tap to open / preview',
+        easyReadBtn: 'Easy Read',
         cdDays: 'Days',
         cdHours: 'Hours',
         cdMins: 'Minutes',
