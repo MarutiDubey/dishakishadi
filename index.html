@@ -2872,7 +2872,146 @@
     </div>
 
     <!-- =======================================================
-         STEP 5.5: ROYAL FAMILY & HOSTS CARD (Above आशीर्वाद)
+         STEP 6: RSVP SECTION
+         ======================================================= -->
+    <section id="rsvp" class="relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
+        <img src="assets/rsvp-top.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
+        <div class="flex-1"
+          style="background-image: url('assets/rsvp-wall.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+        </div>
+        <img src="assets/rsvp-bottom.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-lg px-4 pb-28 pt-20 sm:pt-28">
+        <div class="reveal text-center">
+          <h2 data-i18n="rsvpHeading" class="font-display text-3xl font-medium text-maroon sm:text-4xl">आशीर्वाद</h2>
+          <p data-i18n="rsvpSub" class="mt-1.5 font-display text-sm italic text-maroon/80">आपका स्नेह एवं आशीर्वाद ही
+            हमारे लिए अमूल्य उपहार है।</p>
+          <div class="mx-auto mt-3 flex max-w-[140px] items-center justify-center gap-2">
+            <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
+            <svg viewBox="0 0 24 16" class="h-3.5 w-5 text-gulabi-deep" aria-hidden="true">
+              <path d="M12 2c2.2 2.4 3 5 2.4 8.2L12 14l-2.4-3.8C9 7 9.8 4.4 12 2Z" fill="currentColor" />
+            </svg>
+            <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
+          </div>
+        </div>
+
+        <!-- Ivory Blessings Card (assets/rsvp-paper.webp — same design & theme) -->
+        <div class="reveal mt-6 rounded-2xl border border-gold/45 p-6 shadow-xl sm:p-8"
+          style="background-image: url('assets/rsvp-paper.webp'); background-size: cover; background-color: #FFF9F5;">
+          <form id="rsvp-form" class="space-y-4">
+            <!-- Name (Optional) -->
+            <div>
+              <label for="guest-name" data-i18n="rsvpNameLabel" class="block text-xs font-semibold text-maroon">आपका शुभ
+                नाम (वैकल्पिक)</label>
+              <div class="relative mt-1.5">
+                <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-maroon/50">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+                    <path
+                      d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4 0-7.5 2-7.5 4.5V20h15v-1.5C19.5 16 16 14 12 14Z" />
+                  </svg>
+                </span>
+                <input id="guest-name" type="text" data-i18n-placeholder="rsvpNamePh"
+                  placeholder="उदा. श्री हेमन्त दुबे"
+                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 py-2.5 pl-10 pr-4 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Phone Number (Optional) -->
+            <div>
+              <label for="guest-phone" data-i18n="rsvpPhoneLabel" class="block text-xs font-semibold text-maroon">मोबाइल
+                नंबर (वैकल्पिक)</label>
+              <div class="mt-1.5 flex gap-2">
+                <select id="country-code" aria-label="Country code"
+                  class="min-h-[44px] w-24 shrink-0 rounded-xl border border-gold/55 bg-white/95 px-2.5 py-2.5 text-base text-maroon-dark focus:border-peacock focus:outline-none">
+                  <option value="+91">+91</option>
+                  <option value="+1">+1</option>
+                  <option value="+44">+44</option>
+                  <option value="+971">+971</option>
+                </select>
+                <input id="guest-phone" type="tel" inputmode="numeric" maxlength="10"
+                  data-i18n-placeholder="rsvpPhonePh" placeholder="10 अंकों का नंबर"
+                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 px-4 py-2.5 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none" />
+              </div>
+              <p id="phone-counter" class="mt-1 text-right text-[11px] text-maroon/60">0/10</p>
+            </div>
+
+            <!-- WhatsApp Blessing Button + Small Share-Link-Only Button -->
+            <div class="flex items-stretch gap-2">
+              <button id="rsvp-submit-btn" type="submit"
+                class="flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-maroon px-3.5 py-3 text-xs font-semibold text-ivory shadow-lg transition hover:bg-maroon-dark focus:outline-none focus:ring-2 focus:ring-gold sm:gap-2 sm:px-4 sm:text-sm">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+                </svg>
+                <span id="rsvp-submit-label" data-i18n="rsvpSubmit">WhatsApp पर आशीर्वाद भेजें</span>
+              </button>
+              <button id="share-invite-btn" type="button" aria-label="Share invitation link on WhatsApp"
+                class="flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-gold bg-[#FFF8EE] px-3 py-3 text-[11px] font-semibold text-maroon shadow-md transition hover:bg-gold/20 focus:outline-none focus:ring-2 focus:ring-gold sm:px-3.5 sm:text-xs">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+                <span id="share-invite-label">दूसरे को भेजें</span>
+              </button>
+            </div>
+
+            <p data-i18n="blessingNote" class="text-center text-xs italic text-maroon/75">
+              आपका स्नेह एवं आशीर्वाद ही हमारे लिए अमूल्य उपहार है।
+            </p>
+          </form>
+        </div>
+
+        <!-- Family Contact Numbers -->
+        <div class="mt-5 text-center text-xs text-maroon/85">
+          <p id="rsvp-contact-heading" data-i18n="contactHeading"
+            class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-peacock">संपर्क</p>
+          <div id="rsvp-contact-numbers" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+            <a href="tel:+919303229587"
+              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9303229587</a>
+            <a href="tel:+919244994354"
+              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9244994354</a>
+            <a href="tel:+919827277048"
+              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9827277048</a>
+          </div>
+        </div>
+
+        <!-- Baal Aagrah Card (Matching Jaipur Gulabi Theme) -->
+        <div
+          class="reveal mt-6 rounded-2xl border-[1.5px] border-dashed border-gold bg-gradient-to-br from-[#FFFDF9] to-[#F9ECE8] px-5 py-6 text-center shadow-[0_8px_22px_rgba(110,30,43,0.09)] sm:px-7">
+          <p id="kids-badge" data-i18n="kidsBadge"
+            class="inline-flex items-center justify-center rounded-full border border-gold/60 bg-maroon/95 px-4 py-1 text-xs font-semibold tracking-[0.14em] text-ivory shadow-sm">
+            बाल आग्रह
+          </p>
+          <p id="kids-line" data-i18n="kidsLine"
+            class="mt-3.5 font-display text-base italic leading-relaxed text-maroon sm:text-lg">
+            “नन्हे-नन्हे पाँव हैं, कैसे आएँ बुलाने को, इस प्यारी सी शादी में भूल न जाना आने को।”
+          </p>
+          <p id="kids-from" data-i18n="kidsFrom"
+            class="mt-2.5 text-xs font-semibold tracking-wide text-peacock sm:text-sm">
+            — लिपाक्षी, नक्षत्र, आध्या, मानविका, अथर्व
+          </p>
+        </div>
+
+        <!-- Interactive Leaflet.js Map Card (Indore & Badnagar) -->
+        <div class="im-guest-rsvp__map-card reveal" data-animate="fade-up">
+          <div class="border-b border-[#E7C9A9] bg-[#FFFDF8] px-4 py-3 text-left">
+            <p data-i18n="mapHeaderLabel" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-peacock">
+              समारोह स्थल</p>
+            <h3 data-i18n="mapHeaderTitle" class="font-display text-base font-semibold text-[#721022]">इंदौर एवं बड़नगर
+            </h3>
+          </div>
+          <div id="rsvp-map" aria-label="Wedding venues map showing Indore and Badnagar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         STEP 5.5: ROYAL FAMILY & HOSTS CARD (Below आशीर्वाद)
          ======================================================= -->
     <section id="family-hosts" class="hosts-section">
       <div class="hosts-card reveal">
@@ -3037,145 +3176,6 @@
           </svg>
           <span>पत्रिका डाउनलोड करें (PDF)</span>
         </a>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         STEP 6: RSVP SECTION
-         ======================================================= -->
-    <section id="rsvp" class="relative overflow-hidden">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
-        <img src="assets/rsvp-top.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
-        <div class="flex-1"
-          style="background-image: url('assets/rsvp-wall.webp'); background-repeat: repeat-y; background-size: 100% auto;">
-        </div>
-        <img src="assets/rsvp-bottom.webp" alt="" loading="lazy" class="w-full shrink-0 object-cover" />
-      </div>
-
-      <div class="relative z-10 mx-auto max-w-lg px-4 pb-28 pt-20 sm:pt-28">
-        <div class="reveal text-center">
-          <h2 data-i18n="rsvpHeading" class="font-display text-3xl font-medium text-maroon sm:text-4xl">आशीर्वाद</h2>
-          <p data-i18n="rsvpSub" class="mt-1.5 font-display text-sm italic text-maroon/80">आपका स्नेह एवं आशीर्वाद ही
-            हमारे लिए अमूल्य उपहार है।</p>
-          <div class="mx-auto mt-3 flex max-w-[140px] items-center justify-center gap-2">
-            <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
-            <svg viewBox="0 0 24 16" class="h-3.5 w-5 text-gulabi-deep" aria-hidden="true">
-              <path d="M12 2c2.2 2.4 3 5 2.4 8.2L12 14l-2.4-3.8C9 7 9.8 4.4 12 2Z" fill="currentColor" />
-            </svg>
-            <span class="h-[1px] flex-1 bg-gold-antique/70"></span>
-          </div>
-        </div>
-
-        <!-- Ivory Blessings Card (assets/rsvp-paper.webp — same design & theme) -->
-        <div class="reveal mt-6 rounded-2xl border border-gold/45 p-6 shadow-xl sm:p-8"
-          style="background-image: url('assets/rsvp-paper.webp'); background-size: cover; background-color: #FFF9F5;">
-          <form id="rsvp-form" class="space-y-4">
-            <!-- Name (Optional) -->
-            <div>
-              <label for="guest-name" data-i18n="rsvpNameLabel" class="block text-xs font-semibold text-maroon">आपका शुभ
-                नाम (वैकल्पिक)</label>
-              <div class="relative mt-1.5">
-                <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-maroon/50">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
-                    <path
-                      d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4 0-7.5 2-7.5 4.5V20h15v-1.5C19.5 16 16 14 12 14Z" />
-                  </svg>
-                </span>
-                <input id="guest-name" type="text" data-i18n-placeholder="rsvpNamePh"
-                  placeholder="उदा. श्री हेमन्त दुबे"
-                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 py-2.5 pl-10 pr-4 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none" />
-              </div>
-            </div>
-
-            <!-- Phone Number (Optional) -->
-            <div>
-              <label for="guest-phone" data-i18n="rsvpPhoneLabel" class="block text-xs font-semibold text-maroon">मोबाइल
-                नंबर (वैकल्पिक)</label>
-              <div class="mt-1.5 flex gap-2">
-                <select id="country-code" aria-label="Country code"
-                  class="min-h-[44px] w-24 shrink-0 rounded-xl border border-gold/55 bg-white/95 px-2.5 py-2.5 text-base text-maroon-dark focus:border-peacock focus:outline-none">
-                  <option value="+91">+91</option>
-                  <option value="+1">+1</option>
-                  <option value="+44">+44</option>
-                  <option value="+971">+971</option>
-                </select>
-                <input id="guest-phone" type="tel" inputmode="numeric" maxlength="10"
-                  data-i18n-placeholder="rsvpPhonePh" placeholder="10 अंकों का नंबर"
-                  class="min-h-[44px] w-full rounded-xl border border-gold/55 bg-white/95 px-4 py-2.5 text-base text-maroon-dark placeholder:text-maroon/40 focus:border-peacock focus:outline-none" />
-              </div>
-              <p id="phone-counter" class="mt-1 text-right text-[11px] text-maroon/60">0/10</p>
-            </div>
-
-            <!-- WhatsApp Blessing Button + Small Share-Link-Only Button -->
-            <div class="flex items-stretch gap-2">
-              <button id="rsvp-submit-btn" type="submit"
-                class="flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-maroon px-3.5 py-3 text-xs font-semibold text-ivory shadow-lg transition hover:bg-maroon-dark focus:outline-none focus:ring-2 focus:ring-gold sm:gap-2 sm:px-4 sm:text-sm">
-                <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 fill-current" aria-hidden="true">
-                  <path
-                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
-                </svg>
-                <span id="rsvp-submit-label" data-i18n="rsvpSubmit">WhatsApp पर आशीर्वाद भेजें</span>
-              </button>
-              <button id="share-invite-btn" type="button" aria-label="Share invitation link on WhatsApp"
-                class="flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-gold bg-[#FFF8EE] px-3 py-3 text-[11px] font-semibold text-maroon shadow-md transition hover:bg-gold/20 focus:outline-none focus:ring-2 focus:ring-gold sm:px-3.5 sm:text-xs">
-                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="18" cy="5" r="3" />
-                  <circle cx="6" cy="12" r="3" />
-                  <circle cx="18" cy="19" r="3" />
-                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-                </svg>
-                <span id="share-invite-label">दूसरे को भेजें</span>
-              </button>
-            </div>
-
-            <p data-i18n="blessingNote" class="text-center text-xs italic text-maroon/75">
-              आपका स्नेह एवं आशीर्वाद ही हमारे लिए अमूल्य उपहार है।
-            </p>
-          </form>
-        </div>
-
-        <!-- Family Contact Numbers -->
-        <div class="mt-5 text-center text-xs text-maroon/85">
-          <p id="rsvp-contact-heading" data-i18n="contactHeading"
-            class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-peacock">संपर्क</p>
-          <div id="rsvp-contact-numbers" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-            <a href="tel:+919303229587"
-              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9303229587</a>
-            <a href="tel:+919244994354"
-              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9244994354</a>
-            <a href="tel:+919827277048"
-              class="inline-flex min-h-[36px] items-center rounded-full border border-gold/55 bg-[#FFFDF8]/90 px-3.5 py-1 font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">9827277048</a>
-          </div>
-        </div>
-
-        <!-- Baal Aagrah Card (Matching Jaipur Gulabi Theme) -->
-        <div
-          class="reveal mt-6 rounded-2xl border-[1.5px] border-dashed border-gold bg-gradient-to-br from-[#FFFDF9] to-[#F9ECE8] px-5 py-6 text-center shadow-[0_8px_22px_rgba(110,30,43,0.09)] sm:px-7">
-          <p id="kids-badge" data-i18n="kidsBadge"
-            class="inline-flex items-center justify-center rounded-full border border-gold/60 bg-maroon/95 px-4 py-1 text-xs font-semibold tracking-[0.14em] text-ivory shadow-sm">
-            बाल आग्रह
-          </p>
-          <p id="kids-line" data-i18n="kidsLine"
-            class="mt-3.5 font-display text-base italic leading-relaxed text-maroon sm:text-lg">
-            “नन्हे-नन्हे पाँव हैं, कैसे आएँ बुलाने को, इस प्यारी सी शादी में भूल न जाना आने को।”
-          </p>
-          <p id="kids-from" data-i18n="kidsFrom"
-            class="mt-2.5 text-xs font-semibold tracking-wide text-peacock sm:text-sm">
-            — लिपाक्षी, नक्षत्र, आध्या, मानविका, अथर्व
-          </p>
-        </div>
-
-        <!-- Interactive Leaflet.js Map Card (Indore & Badnagar) -->
-        <div class="im-guest-rsvp__map-card reveal" data-animate="fade-up">
-          <div class="border-b border-[#E7C9A9] bg-[#FFFDF8] px-4 py-3 text-left">
-            <p data-i18n="mapHeaderLabel" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-peacock">
-              समारोह स्थल</p>
-            <h3 data-i18n="mapHeaderTitle" class="font-display text-base font-semibold text-[#721022]">इंदौर एवं बड़नगर
-            </h3>
-          </div>
-          <div id="rsvp-map" aria-label="Wedding venues map showing Indore and Badnagar"></div>
-        </div>
       </div>
     </section>
 
@@ -3543,6 +3543,642 @@
         .dadaji-glow {
           animation: none;
           opacity: 0.75;
+        }
+      }
+    </style>
+
+    <!-- =======================================================
+         STEP 6.75: RISHTEY TREE — वधू पक्ष (दुबे परिवार) (Always in Hindi)
+         Hybrid Width Shrink: L1 -> 4 Horizontal Cols -> L3/L4 Vertical Stack
+         ======================================================= -->
+    <section id="rishtey-tree" class="rishtey-section" aria-labelledby="rishtey-heading">
+      <!-- Left & Right Repeating Floral Borders (matches site theme) -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto; transform: scaleX(-1);">
+      </div>
+
+      <div class="rishtey-inner">
+        <header class="rishtey-header">
+          <h2 id="rishtey-heading" class="rishtey-heading">।। परिवार परिचय — वधू पक्ष ।।</h2>
+          <p class="rishtey-subheading">दुबे परिवार</p>
+          <div class="rishtey-divider" aria-hidden="true">
+            <span class="rishtey-divider-line"></span>
+            <svg width="24" height="14" viewBox="0 0 64 40" fill="none">
+              <path d="M32 6C30 14 25 22 32 32C39 22 34 14 32 6Z" fill="#C59B27" fill-opacity="0.95"/>
+              <path d="M32 32C24 28 18 20 14 14C20 15 26 20 32 32Z" fill="#C59B27" fill-opacity="0.72"/>
+              <path d="M32 32C40 28 46 20 50 14C44 15 38 20 32 32Z" fill="#C59B27" fill-opacity="0.72"/>
+              <path d="M32 32C20 32 10 28 4 22C12 22 22 25 32 32Z" fill="#C59B27" fill-opacity="0.45"/>
+              <path d="M32 32C44 32 54 28 60 22C52 22 42 25 32 32Z" fill="#C59B27" fill-opacity="0.45"/>
+            </svg>
+            <span class="rishtey-divider-line"></span>
+          </div>
+
+          <p class="rishtey-hint">← दाएँ-बाएँ स्क्रॉल करके पूरा परिवार देखें →</p>
+        </header>
+
+        <div class="rishtey-viewport-wrap">
+          <!-- Compact Royal Zoom Control Bar -->
+          <div class="rishtey-zoom-bar" role="group" aria-label="ट्री ज़ूम कंट्रोल">
+            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-out" data-haptic="15" aria-label="ज़ूम आउट">−</button>
+            <span class="rishtey-zoom-label" id="rishtey-zoom-label">100%</span>
+            <button type="button" class="rishtey-zoom-btn rishtey-zoom-fit" id="rishtey-zoom-fit" data-haptic="15" aria-label="पूरा परिवार स्क्रीन में फिट करें">Fit</button>
+            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-in" data-haptic="15" aria-label="ज़ूम इन">+</button>
+          </div>
+
+          <div class="rishtey-viewport" id="rishtey-viewport">
+            <div class="rishtey-stage" id="rishtey-stage">
+              <div class="rishtey-scaler" id="rishtey-scaler">
+                <div class="rishtey-zoom-layer" id="rishtey-zoom-layer">
+                  <div class="rishtey-tree" id="rishtey-tree-canvas">
+
+                    <!-- LEVEL 1: ROOT NODE -->
+                    <div class="rishtey-root">
+                      <span class="rishtey-crown">आशीर्वाद</span>
+                      <div class="rishtey-root-name">स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे</div>
+                      <div class="rishtey-root-sub">पूज्य दादीजी व दादाजी — आशीर्वाद</div>
+                    </div>
+
+                    <div class="rishtey-root-stem" aria-hidden="true"></div>
+
+                    <!-- LEVEL 2: 4 HORIZONTAL COLUMNS -->
+                    <div class="rishtey-branches">
+
+                      <!-- Branch 1: Bade Papa / Badi Mummy -->
+                      <div class="rishtey-branch">
+                        <div class="rishtey-l2-card">
+                          <span class="rishtey-l2-badge">बड़े पापा / बड़ी मम्मी</span>
+                          <div class="rishtey-l2-name">श्री उमेश दुबे –<br/>सौ. निर्मला दुबे</div>
+                        </div>
+                        <div class="rishtey-l3-stack">
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">सौ. दीपिका जोशी –<br/>श्री गौतम जोशी</div>
+                            <div class="rishtey-l4-stack">
+                              <div class="rishtey-l4-item">
+                                <span class="rishtey-l4-chip">लिपाक्षी जोशी</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">सौ. मुक्ति पाण्डेय –<br/>श्री पंशुल पाण्डेय</div>
+                          </div>
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">पुनीत दुबे</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Branch 2: Parents (Bride's Immediate Family — Highlighted & Auto-Centered on Mobile) -->
+                      <div class="rishtey-branch" id="rishtey-col-parents">
+                        <div class="rishtey-l2-card rishtey-parents-highlight">
+                          <span class="rishtey-l2-badge">माता-पिता</span>
+                          <div class="rishtey-l2-name">श्री हेमंत दुबे –<br/>श्रीमती माया दुबे</div>
+                        </div>
+                        <div class="rishtey-l3-stack">
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card rishtey-bride-card">
+                              <span>दिशा (चर्चिका)</span>
+                              <span class="rishtey-bride-tag">वधू</span>
+                            </div>
+                          </div>
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">मंथन दुबे — भाई</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Branch 3: Bua - Fufaji 1 -->
+                      <div class="rishtey-branch">
+                        <div class="rishtey-l2-card">
+                          <span class="rishtey-l2-badge">बुआ-फूफाजी</span>
+                          <div class="rishtey-l2-name">सौ. अनिता शर्मा –<br/>श्री सुशील शर्मा</div>
+                        </div>
+                        <div class="rishtey-l3-stack">
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">सौ. नेहा शर्मा –<br/>श्री दर्शन शर्मा</div>
+                            <div class="rishtey-l4-stack">
+                              <div class="rishtey-l4-item">
+                                <span class="rishtey-l4-chip">नक्षत्र शर्मा</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">सौ. खुशबू पाठक –<br/>श्री संजय पाठक</div>
+                            <div class="rishtey-l4-stack">
+                              <div class="rishtey-l4-item">
+                                <span class="rishtey-l4-chip">पंखुड़ी पाठक</span>
+                              </div>
+                              <div class="rishtey-l4-item">
+                                <span class="rishtey-l4-chip">माधव पाठक</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Branch 4: Bua - Fufaji 2 -->
+                      <div class="rishtey-branch">
+                        <div class="rishtey-l2-card">
+                          <span class="rishtey-l2-badge">बुआ-फूफाजी</span>
+                          <div class="rishtey-l2-name">सौ. छाया शर्मा –<br/>श्री दीपक शर्मा</div>
+                        </div>
+                        <div class="rishtey-l3-stack">
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">हार्दिका शर्मा</div>
+                          </div>
+                          <div class="rishtey-l3-item">
+                            <div class="rishtey-l3-card">उत्सव शर्मा</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .rishtey-section {
+        position: relative;
+        z-index: 10;
+        background: #FFF9EF;
+        padding: 36px 22px 48px;
+        color: #4A141D;
+        font-family: 'Eczar', 'Noto Serif Devanagari', Georgia, serif;
+        contain: layout style;
+      }
+
+      @media (min-width: 640px) {
+        .rishtey-section {
+          padding: 48px 44px 60px;
+        }
+      }
+
+      .rishtey-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .rishtey-header {
+        text-align: center;
+        margin-bottom: 14px;
+      }
+
+      .rishtey-heading {
+        font-family: 'Yatra One', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: clamp(22px, 5vw, 30px);
+        font-weight: 400;
+        color: #6E1E2B;
+        line-height: 1.25;
+        margin: 0;
+      }
+
+      .rishtey-subheading {
+        font-family: 'Yatra One', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: clamp(15px, 3.6vw, 18px);
+        color: #8C6D1F;
+        margin: 4px 0 0;
+      }
+
+      .rishtey-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        max-width: 260px;
+        margin: 8px auto 0;
+      }
+
+      .rishtey-divider-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #C59B27);
+      }
+
+      .rishtey-divider-line:last-child {
+        background: linear-gradient(to left, transparent, #C59B27);
+      }
+
+      .rishtey-hint {
+        display: inline-block;
+        margin: 12px auto 0;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        color: #6E1E2B;
+        background: #FDF4E3;
+        border: 1px solid rgba(197, 155, 39, 0.5);
+      }
+
+      @media (min-width: 960px) {
+        .rishtey-hint {
+          display: none;
+        }
+      }
+
+      .rishtey-viewport-wrap {
+        position: relative;
+        background: #FDF4E3;
+        border: 1.5px solid rgba(197, 155, 39, 0.65);
+        border-radius: 14px;
+        padding-top: 44px;
+        overflow: hidden;
+      }
+
+      @media (min-width: 960px) {
+        .rishtey-viewport-wrap {
+          padding-top: 16px;
+        }
+      }
+
+      .rishtey-zoom-bar {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background: #FFF9EF;
+        border: 1px solid #C59B27;
+      }
+
+      @media (min-width: 960px) {
+        .rishtey-zoom-bar {
+          display: none;
+        }
+      }
+
+      .rishtey-zoom-btn {
+        font-family: 'Eczar', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+        min-width: 28px;
+        height: 26px;
+        padding: 0 8px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: #6E1E2B;
+        cursor: pointer;
+      }
+
+      .rishtey-zoom-btn:active {
+        background: rgba(197, 155, 39, 0.28);
+      }
+
+      .rishtey-zoom-fit {
+        font-size: 11.5px;
+        background: rgba(197, 155, 39, 0.18);
+        border: 1px solid rgba(197, 155, 39, 0.55);
+      }
+
+      .rishtey-zoom-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #6B4F0E;
+        min-width: 36px;
+        text-align: center;
+      }
+
+      .rishtey-viewport {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 16px 12px 24px;
+      }
+
+      .rishtey-viewport::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      .rishtey-viewport::-webkit-scrollbar-track {
+        background: rgba(197, 155, 39, 0.12);
+        border-radius: 999px;
+      }
+
+      .rishtey-viewport::-webkit-scrollbar-thumb {
+        background: rgba(197, 155, 39, 0.6);
+        border-radius: 999px;
+      }
+
+      .rishtey-stage {
+        display: flex;
+        justify-content: center;
+        min-width: fit-content;
+        margin: 0 auto;
+      }
+
+      .rishtey-scaler {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .rishtey-zoom-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-origin: top left;
+        transition: transform 0.22s ease-out;
+      }
+
+      .rishtey-tree {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px 8px 6px;
+      }
+
+      /* Level 1 Root Node */
+      .rishtey-root {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-width: 268px;
+        max-width: 360px;
+        padding: 14px 22px 12px;
+        background: #FFF9EF;
+        border: 2px solid #C59B27;
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 3px #FFF9EF, inset 0 0 0 4px rgba(197, 155, 39, 0.45);
+      }
+
+      .rishtey-crown {
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #FFF9EF;
+        border: 1.5px solid #C59B27;
+        border-radius: 999px;
+        padding: 0 12px;
+        font-family: 'Yatra One', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 11px;
+        line-height: 1.6;
+        color: #6E1E2B;
+        white-space: nowrap;
+      }
+
+      .rishtey-root-name {
+        font-family: 'Yatra One', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 16px;
+        line-height: 1.35;
+        color: #6E1E2B;
+        margin-top: 2px;
+      }
+
+      .rishtey-root-sub {
+        margin-top: 4px;
+        font-size: 11.5px;
+        color: #6B4F0E;
+        background: rgba(197, 155, 39, 0.14);
+        border: 1px solid rgba(197, 155, 39, 0.38);
+        border-radius: 999px;
+        padding: 1px 10px;
+      }
+
+      .rishtey-root-stem {
+        width: 2px;
+        height: 22px;
+        background: #C59B27;
+      }
+
+      /* Level 2: 4 Equal Columns Side-by-Side */
+      .rishtey-branches {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .rishtey-branch {
+        position: relative;
+        width: 204px;
+        padding: 20px 8px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex-shrink: 0;
+      }
+
+      /* Exact center-to-center horizontal antique-gold rail (no overhang) */
+      .rishtey-branch::before,
+      .rishtey-branch::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        height: 20px;
+        width: 50%;
+        border-top: 2px solid #C59B27;
+      }
+
+      .rishtey-branch::before {
+        right: 50%;
+      }
+
+      .rishtey-branch::after {
+        left: 50%;
+        border-left: 2px solid #C59B27;
+      }
+
+      .rishtey-branch:first-child::before,
+      .rishtey-branch:last-child::after {
+        border-top: none;
+      }
+
+      .rishtey-branch:first-child::after {
+        border-top-left-radius: 8px;
+      }
+
+      .rishtey-branch:last-child::before {
+        border-right: 2px solid #C59B27;
+        border-top-right-radius: 8px;
+      }
+
+      .rishtey-branch:last-child::after {
+        border-left: none;
+      }
+
+      .rishtey-l2-card {
+        background: #FFF9EF;
+        border: 1.5px solid #C59B27;
+        border-radius: 10px;
+        padding: 10px 10px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .rishtey-parents-highlight {
+        border: 2px solid #6E1E2B;
+        background: #FFF3EB;
+        box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.35);
+      }
+
+      .rishtey-l2-badge {
+        display: inline-block;
+        margin-bottom: 5px;
+        padding: 1px 9px;
+        border-radius: 999px;
+        font-family: 'Yatra One', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 11px;
+        color: #6E1E2B;
+        background: rgba(197, 155, 39, 0.16);
+        border: 1px solid rgba(197, 155, 39, 0.45);
+      }
+
+      .rishtey-parents-highlight .rishtey-l2-badge {
+        background: #6E1E2B;
+        border-color: #C59B27;
+        color: #FFF9EF;
+      }
+
+      .rishtey-l2-name {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.38;
+        color: #4A141D;
+      }
+
+      /* Level 3 Vertical Stacked Children */
+      .rishtey-l3-stack {
+        position: relative;
+        margin-left: 15px;
+        padding-left: 14px;
+        padding-top: 12px;
+        border-left: 2px solid #C59B27;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .rishtey-l3-stack::after {
+        content: '';
+        position: absolute;
+        left: -2.5px;
+        bottom: 0;
+        width: 5px;
+        height: 14px;
+        background: #FDF4E3;
+      }
+
+      .rishtey-l3-item {
+        position: relative;
+      }
+
+      .rishtey-l3-item::before {
+        content: '';
+        position: absolute;
+        left: -14px;
+        top: 16px;
+        width: 14px;
+        height: 2px;
+        background: #C59B27;
+      }
+
+      .rishtey-l3-card {
+        background: #FFF9EF;
+        border: 1px solid rgba(197, 155, 39, 0.72);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #4A141D;
+      }
+
+      /* Bride Highlight Pill */
+      .rishtey-bride-card {
+        background: #6E1E2B;
+        color: #FFF9EF;
+        border: 1.5px solid #C59B27;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .rishtey-bride-tag {
+        flex-shrink: 0;
+        font-family: 'Yatra One', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 10.5px;
+        font-weight: 400;
+        color: #6E1E2B;
+        background: #FFF9EF;
+        border: 1px solid #C59B27;
+        border-radius: 999px;
+        padding: 1px 7px;
+      }
+
+      /* Level 4 Grandchildren Chips */
+      .rishtey-l4-stack {
+        position: relative;
+        margin-left: 16px;
+        padding-left: 13px;
+        padding-top: 7px;
+        border-left: 1.5px solid rgba(197, 155, 39, 0.7);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .rishtey-l4-item {
+        position: relative;
+      }
+
+      .rishtey-l4-item::before {
+        content: '';
+        position: absolute;
+        left: -13px;
+        top: 50%;
+        width: 9px;
+        height: 1.5px;
+        background: rgba(197, 155, 39, 0.7);
+      }
+
+      .rishtey-l4-item::after {
+        content: '';
+        position: absolute;
+        left: -5px;
+        top: 50%;
+        width: 4.5px;
+        height: 4.5px;
+        border-radius: 50%;
+        transform: translateY(-50%);
+        background: #C59B27;
+      }
+
+      .rishtey-l4-chip {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 500;
+        color: #4A141D;
+        background: #FFF9EF;
+        border: 1px dashed #C59B27;
+        border-radius: 6px;
+        padding: 2px 9px;
+        line-height: 1.35;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rishtey-zoom-layer {
+          transition: none;
         }
       }
     </style>
@@ -5155,6 +5791,40 @@
         <p>सौ. मनोरमा - ओमप्रकाश दुबे</p>
         <p>सौ. ऊषा - लक्ष्मण दुबे</p>
         <p>श्रीमती प्रेमलता - स्व. श्री नरेन्द्र दुबे</p>
+
+        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">परिवार परिचय — वधू पक्ष (दुबे परिवार)</h2>
+        <p style="font-weight:700;color:#6E1E2B;">स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे (पूज्य दादीजी व दादाजी — आशीर्वाद)</p>
+        <ul style="list-style:none;padding-left:14px;margin:8px 0 0;border-left:2px solid #C59B27;">
+          <li style="margin-bottom:8px;">
+            <strong>बड़े पापा / बड़ी मम्मी:</strong> श्री उमेश दुबे – सौ. निर्मला दुबे
+            <ul style="list-style:none;padding-left:16px;margin:4px 0 0;border-left:1.5px solid rgba(197,155,39,0.65);">
+              <li>सौ. दीपिका जोशी – श्री गौतम जोशी (लिपाक्षी जोशी)</li>
+              <li>सौ. मुक्ति पाण्डेय – श्री पंशुल पाण्डेय</li>
+              <li>पुनीत दुबे</li>
+            </ul>
+          </li>
+          <li style="margin-bottom:8px;">
+            <strong>माता-पिता:</strong> श्री हेमंत दुबे – श्रीमती माया दुबे
+            <ul style="list-style:none;padding-left:16px;margin:4px 0 0;border-left:1.5px solid rgba(197,155,39,0.65);">
+              <li><strong>दिशा (चर्चिका) — वधू</strong></li>
+              <li>मंथन दुबे — भाई</li>
+            </ul>
+          </li>
+          <li style="margin-bottom:8px;">
+            <strong>बुआ-फूफाजी:</strong> सौ. अनिता शर्मा – श्री सुशील शर्मा
+            <ul style="list-style:none;padding-left:16px;margin:4px 0 0;border-left:1.5px solid rgba(197,155,39,0.65);">
+              <li>सौ. नेहा शर्मा – श्री दर्शन शर्मा (नक्षत्र शर्मा)</li>
+              <li>सौ. खुशबू पाठक – श्री संजय पाठक (पंखुड़ी पाठक, माधव पाठक)</li>
+            </ul>
+          </li>
+          <li>
+            <strong>बुआ-फूफाजी:</strong> सौ. छाया शर्मा – श्री दीपक शर्मा
+            <ul style="list-style:none;padding-left:16px;margin:4px 0 0;border-left:1.5px solid rgba(197,155,39,0.65);">
+              <li>हार्दिका शर्मा</li>
+              <li>उत्सव शर्मा</li>
+            </ul>
+          </li>
+        </ul>
       </div>
 
       <h2 style="font-family:'Yatra One',serif;font-size:25px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">संपर्क (कॉल करने हेतु टैप करें)</h2>
@@ -5770,6 +6440,95 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       update();
+    })();
+  </script>
+
+  <!-- Rishtey Tree Auto-Center & Zoom Engine (Fixed Width+Height Scaler) -->
+  <script>
+    (function initRishteyTree() {
+      var viewport = document.getElementById('rishtey-viewport');
+      var scaler = document.getElementById('rishtey-scaler');
+      var zoomLayer = document.getElementById('rishtey-zoom-layer');
+      var canvas = document.getElementById('rishtey-tree-canvas');
+      var colParents = document.getElementById('rishtey-col-parents');
+      var zoomOutBtn = document.getElementById('rishtey-zoom-out');
+      var zoomInBtn = document.getElementById('rishtey-zoom-in');
+      var zoomFitBtn = document.getElementById('rishtey-zoom-fit');
+      var zoomLabel = document.getElementById('rishtey-zoom-label');
+      if (!viewport || !scaler || !zoomLayer || !canvas) return;
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var MIN_SCALE = 0.40;
+      var MAX_SCALE = 1.30;
+      var STEP = 0.12;
+      var currentScale = 1;
+
+      function getNaturalSize() {
+        return {
+          w: canvas.offsetWidth || 832,
+          h: canvas.offsetHeight || 420
+        };
+      }
+
+      function applyScale(scale) {
+        currentScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+        var nat = getNaturalSize();
+        zoomLayer.style.width = nat.w + 'px';
+        zoomLayer.style.transform = 'scale(' + currentScale.toFixed(3) + ')';
+        scaler.style.width = Math.ceil(nat.w * currentScale) + 'px';
+        scaler.style.height = Math.ceil(nat.h * currentScale) + 'px';
+        if (zoomLabel) zoomLabel.textContent = Math.round(currentScale * 100) + '%';
+      }
+
+      function centerOnParents(smooth) {
+        if (!colParents) return;
+        var behavior = (smooth && !prefersReduced) ? 'smooth' : 'auto';
+        var colCenterScaled = (colParents.offsetLeft + colParents.offsetWidth / 2) * currentScale;
+        var targetLeft = Math.max(0, colCenterScaled - viewport.clientWidth / 2);
+        viewport.scrollTo({ left: targetLeft, behavior: behavior });
+      }
+
+      function fitToViewport() {
+        var nat = getNaturalSize();
+        var availW = Math.max(120, viewport.clientWidth - 24);
+        var fitScale = Math.min(1, availW / nat.w);
+        applyScale(fitScale);
+        viewport.scrollTo({ left: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', function () {
+          applyScale(currentScale - STEP);
+        });
+      }
+      if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', function () {
+          applyScale(currentScale + STEP);
+        });
+      }
+      if (zoomFitBtn) {
+        zoomFitBtn.addEventListener('click', fitToViewport);
+      }
+
+      function initLayout() {
+        applyScale(1);
+        if (window.innerWidth < 960) {
+          centerOnParents(false);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        initLayout();
+      } else {
+        window.addEventListener('load', initLayout);
+      }
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 960 && currentScale < 1) {
+          applyScale(1);
+        } else {
+          applyScale(currentScale);
+        }
+      }, { passive: true });
     })();
   </script>
 
