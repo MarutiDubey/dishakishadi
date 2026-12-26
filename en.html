@@ -1780,15 +1780,39 @@
       --shine: 0;
       --art: 0.25;
       --info: 0;
+      --arch-clip: polygon(
+        9.63% 100.00%, 9.63% 41.32%, 9.82% 41.04%, 10.01% 39.96%, 10.65% 39.54%,
+        11.35% 38.75%, 11.80% 37.58%, 11.67% 35.81%, 10.01% 32.17%, 9.38% 30.11%,
+        9.31% 28.66%, 9.69% 27.22%, 10.46% 25.96%, 11.03% 25.35%, 12.18% 24.46%,
+        12.88% 24.09%, 14.16% 23.58%, 15.11% 23.34%, 16.45% 23.16%, 17.92% 23.16%,
+        18.05% 23.06%, 17.98% 21.71%, 18.49% 20.03%, 19.71% 18.49%, 21.17% 17.51%,
+        22.70% 16.85%, 24.62% 16.48%, 26.34% 16.43%, 28.89% 16.81%, 29.27% 15.55%,
+        29.85% 14.52%, 30.93% 13.40%, 32.53% 12.37%, 34.31% 11.76%, 35.91% 11.53%,
+        37.37% 11.53%, 38.58% 11.67%, 40.94% 12.37%, 41.65% 11.06%, 43.18% 9.76%,
+        45.09% 8.96%, 47.83% 8.26%, 49.94% 7.42%, 51.34% 8.03%, 54.97% 9.01%,
+        56.57% 9.66%, 57.53% 10.27%, 58.10% 10.83%, 58.99% 12.37%, 60.71% 11.81%,
+        62.50% 11.53%, 64.09% 11.53%, 65.18% 11.67%, 67.35% 12.37%, 68.94% 13.35%,
+        69.83% 14.24%, 70.34% 14.94%, 71.05% 16.81%, 73.60% 16.43%, 75.26% 16.48%,
+        77.30% 16.90%, 78.83% 17.55%, 80.36% 18.63%, 81.31% 19.84%, 81.89% 21.48%,
+        81.89% 23.11%, 82.97% 23.11%, 84.82% 23.34%, 85.78% 23.58%, 87.05% 24.09%,
+        87.88% 24.56%, 88.97% 25.44%, 89.60% 26.14%, 90.24% 27.31%, 90.56% 28.43%,
+        90.50% 30.30%, 90.05% 31.79%, 88.33% 35.48%, 88.07% 37.25%, 88.46% 38.52%,
+        89.03% 39.31%, 89.92% 40.06%, 89.99% 40.76%, 90.37% 41.60%, 90.31% 100.00%
+      );
     }
 
     .portal {
       position: relative;
-      width: min(78vw, 300px);
-      aspect-ratio: 600 / 1006;
+      width: min(80vw, 320px);
+      aspect-ratio: 1568 / 2142;
       margin: 0 auto;
       perspective: 1200px;
+      -webkit-perspective: 1200px;
+      isolation: isolate;
+      overflow: visible;
       filter: drop-shadow(0 18px 34px rgba(110, 30, 43, 0.24));
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .portal-frame-overlay {
@@ -1797,41 +1821,50 @@
       width: 100%;
       height: 100%;
       object-fit: fill;
+      display: block;
       pointer-events: none;
       z-index: 6;
+      transform: translateZ(2px);
     }
 
     .portal-inner-mask {
       position: absolute;
       inset: 0;
-      overflow: hidden;
+      -webkit-clip-path: var(--arch-clip);
+      clip-path: var(--arch-clip);
       perspective: 1200px;
-      clip-path: polygon(1.80% 24.40%, 2.67% 20.90%, 4.00% 20.00%, 5.33% 19.40%, 6.67% 19.00%, 8.00% 18.40%,
-          9.33% 15.80%, 10.67% 14.50%, 12.00% 13.60%, 13.33% 13.00%, 14.67% 12.50%, 16.00% 12.10%,
-          17.33% 11.80%, 18.67% 11.60%, 20.00% 11.50%, 21.33% 11.50%, 22.67% 11.00%, 24.00% 9.30%,
-          25.33% 8.30%, 26.67% 7.60%, 28.00% 7.10%, 29.33% 6.70%, 30.67% 6.50%, 32.00% 6.30%,
-          33.33% 6.30%, 34.67% 6.30%, 36.00% 6.50%, 37.33% 6.60%, 38.67% 5.60%, 40.00% 4.70%,
-          41.33% 4.10%, 42.67% 3.60%, 44.00% 3.30%, 45.33% 2.90%, 46.67% 2.50%, 48.00% 1.90%,
-          49.33% 1.20%, 50.67% 1.20%, 52.00% 2.00%, 53.33% 2.60%, 54.67% 3.00%, 56.00% 3.40%,
-          57.33% 3.70%, 58.67% 4.20%, 60.00% 4.80%, 61.33% 5.70%, 62.67% 6.60%, 64.00% 6.40%,
-          65.33% 6.30%, 66.67% 6.30%, 68.00% 6.30%, 69.33% 6.50%, 70.67% 6.80%, 72.00% 7.20%,
-          73.33% 7.70%, 74.67% 8.50%, 76.00% 9.50%, 77.33% 11.30%, 78.67% 11.50%, 80.00% 11.50%,
-          81.33% 11.60%, 82.67% 11.90%, 84.00% 12.20%, 85.33% 12.50%, 86.67% 13.10%, 88.00% 13.80%,
-          89.33% 14.70%, 90.67% 16.00%, 92.00% 18.60%, 93.33% 19.10%, 94.67% 19.60%, 96.00% 20.20%,
-          97.33% 21.10%, 98.20% 24.40%, 98.20% 98.80%, 1.80% 98.80%);
-      z-index: 2;
+      -webkit-perspective: 1200px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .portal-inner-mask::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(42, 16, 8, 0.34) 0%, rgba(42, 16, 8, 0) 24%, rgba(42, 16, 8, 0) 76%, rgba(42, 16, 8, 0.34) 100%);
+      opacity: calc(var(--shine, 0) * 0.9 + var(--open, 0) * 0.25);
+      will-change: opacity;
     }
 
     .room-art {
       position: absolute;
       inset: 0;
       z-index: 2;
+      -webkit-clip-path: var(--arch-clip);
+      clip-path: var(--arch-clip);
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: scale(calc(0.94 + var(--art) * 0.06));
+      box-shadow: inset 0 14px 22px -10px rgba(74, 34, 18, 0.14);
+      transform: scale(calc(0.94 + var(--art) * 0.06)) translateZ(0);
       opacity: var(--art);
       will-change: transform, opacity;
+      pointer-events: none;
     }
 
     .art-bg {
@@ -1849,7 +1882,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28% 18% 18%;
+      padding: 23% 14% 12%;
       text-align: center;
       color: #6E1E2B;
     }
@@ -1921,30 +1954,32 @@
     /* Actual Carved Peacock Door Images */
     .door {
       position: absolute;
-      top: 0;
-      width: 50%;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: fill;
       display: block;
-      z-index: 4;
+      z-index: 2;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       backface-visibility: hidden;
-      will-change: transform;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+      -webkit-backface-visibility: hidden;
+      will-change: transform, filter;
+      pointer-events: none;
     }
 
     .door--l {
-      left: 0;
-      object-position: right center;
-      transform-origin: left center;
-      transform: rotateY(calc(var(--open, 0) * -108deg));
+      transform-origin: 9.57% center;
+      -webkit-transform-origin: 9.57% center;
+      transform: translate3d(0, 0, 0.1px) rotateY(calc(var(--open, 0) * -108deg));
+      filter: drop-shadow(calc(var(--open, 0) * 14px) 0 calc(var(--open, 0) * 16px) rgba(32, 12, 6, 0.42));
     }
 
     .door--r {
-      right: 0;
-      object-position: left center;
-      transform-origin: right center;
-      transform: rotateY(calc(var(--open, 0) * 108deg));
+      transform-origin: 90.37% center;
+      -webkit-transform-origin: 90.37% center;
+      transform: translate3d(0, 0, 0.1px) rotateY(calc(var(--open, 0) * 108deg));
+      filter: drop-shadow(calc(var(--open, 0) * -14px) 0 calc(var(--open, 0) * 16px) rgba(32, 12, 6, 0.42));
     }
 
     /* Event Info Below Doorway */
@@ -2515,36 +2550,34 @@
             </svg>
 
             <div class="portal cursor-pointer" title="Tap to open / preview doors">
-              <!-- Ornate Mughal Arch Frame Overlay -->
-              <img class="portal-frame-overlay" src="assets/frame_2.webp"
-                onerror="this.onerror=null;this.src='assets/frame.webp';" alt="" aria-hidden="true" loading="lazy" />
-
-              <!-- Inner Clipped Scalloped Arch Area -->
-              <div class="portal-inner-mask">
-                <!-- Inside Reveal: Royal Date Card -->
-                <div class="room-art">
-                  <img class="art-bg" src="save the date/Warm-Ivory.webp" alt="" aria-hidden="true" loading="lazy" />
-                  <div class="room-date-reveal">
-                    <img class="reveal-ganesha" src="save the date/Ganesha-Emblem.webp" alt="" width="48" loading="lazy" />
-                    <span class="reveal-day" data-i18n="doorDay">गुरुवार</span>
-                    <span class="reveal-number">28</span>
-                    <span class="reveal-month" data-i18n="doorMonthYear">जनवरी 2027</span>
-                    <span class="reveal-divider"></span>
-                    <span class="reveal-time" data-i18n="doorTime">दोपहर 12:00 से 2:00 बजे तक</span>
-                    <span class="reveal-venue">
-                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-                        <path
-                          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-                      </svg>
-                      <span data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
-                    </span>
-                  </div>
+              <!-- Inside Reveal: Royal Date Card (original text preserved) -->
+              <div class="room-art">
+                <img class="art-bg" src="save the date/Warm-Ivory.webp" alt="" aria-hidden="true" loading="lazy" />
+                <div class="room-date-reveal">
+                  <img class="reveal-ganesha" src="save the date/Ganesha-Emblem.webp" alt="" width="48" loading="lazy" />
+                  <span class="reveal-day" data-i18n="doorDay">गुरुवार</span>
+                  <span class="reveal-number">28</span>
+                  <span class="reveal-month" data-i18n="doorMonthYear">जनवरी 2027</span>
+                  <span class="reveal-divider"></span>
+                  <span class="reveal-time" data-i18n="doorTime">दोपहर 12:00 से 2:00 बजे तक</span>
+                  <span class="reveal-venue">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                    </svg>
+                    <span data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
+                  </span>
                 </div>
-
-                <!-- Left & Right Carved Peacock Wooden Doors -->
-                <img class="door door--l" src="assets/left%20door.webp" alt="" aria-hidden="true" loading="lazy" />
-                <img class="door door--r" src="assets/right%20door.webp" alt="" aria-hidden="true" loading="lazy" />
               </div>
+
+              <!-- Inner Clipped Scalloped Arch Area with 3D Swinging Peacock Doors -->
+              <div class="portal-inner-mask">
+                <img class="door door--l" src="assets/door-panel-left.webp" alt="" width="880" height="1202" aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
+                <img class="door door--r" src="assets/door-panel-right.webp" alt="" width="880" height="1202" aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
+              </div>
+
+              <!-- Static Carved Wooden Scalloped Chaukhat Frame + Brass Hinges (bottom open) -->
+              <img class="portal-frame-overlay" src="assets/door-frame-wood.webp" alt="" width="880" height="1202" aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
             </div>
 
             <!-- Event Info Revealed Smoothly Underneath as Doors Open -->
@@ -3089,7 +3122,7 @@
               <div class="hosts-grid-right">
                 <div>सौ. निकिता - श्री सुमित दुबे</div>
                 <div>सौ. नेहा - श्री दर्शन शर्मा</div>
-                <div>नक्षत्र शर्मा, माधव पाठक</div>
+                <div>पुनीत दुबे, नक्षत्र शर्मा, माधव पाठक</div>
                 <div>पंखुड़ी पाठक</div>
                 <div>एवं समस्त दुबे परिवार</div>
               </div>
@@ -3153,7 +3186,7 @@
               <div>सौ. प्रियंका - अनुपम दुबे</div>
               <div>सौ. रीना - धर्मेन्द्र उपाध्याय</div>
               <div>सौ. निकिता - सुशील उपाध्याय</div>
-              <div class="hosts-kids">भूमी, मितेश, प्रकृति, सुरभी, आध्या, पिहू, नित्यान्शी, वेदान्शी, शिवांश</div>
+              <div class="hosts-kids">भूमी, मितेश, प्रकृति, आशी, आध्या, पिहू, निलांशी, वेदान्शी, शिवांश</div>
             </div>
           </div>
 
