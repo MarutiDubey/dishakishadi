@@ -978,6 +978,29 @@
       background: linear-gradient(135deg, #124E66 0%, #1B6B82 100%);
     }
 
+    .upNext.isDone {
+      background: linear-gradient(135deg, rgba(255, 248, 232, 0.96) 0%, rgba(244, 224, 168, 0.96) 100%);
+      border: 1.5px solid #C99A2E;
+      color: #5C171E;
+      box-shadow: 0 2px 8px rgba(184, 134, 11, 0.25);
+      letter-spacing: 0.06em;
+    }
+
+    .upNext.isDone::before {
+      display: none;
+    }
+
+    .carriage.isPast .carriageBody {
+      opacity: 0.72;
+      filter: saturate(0.72);
+      transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    .carriage.isPast .horse {
+      opacity: 0.72;
+      filter: saturate(0.72);
+    }
+
     .carriage.isUpNext .panel,
     .carriage.isLive .panel {
       border: 2.5px solid #F7DA82;
@@ -4174,30 +4197,45 @@
 
     function applyUpcomingHighlight() {
       const isHi = currentLang === 'hi';
-      const highlight = getHighlightEventInfo(CFG.events);
+      const nowMs = Date.now();
+      const highlight = getHighlightEventInfo(CFG.events, nowMs);
       const upcomingLabel = isHi ? 'अगला कार्यक्रम' : 'Up next';
       const liveLabel = isHi ? 'अभी चल रहा है' : 'Happening now';
+      const doneLabel = isHi ? 'संपन्न ✓' : 'Done ✓';
+
+      const pastIds = new Set();
+      CFG.events.forEach((ev) => {
+        const start = parseIcsIST(ev.icsStart);
+        const end = parseIcsIST(ev.icsEnd);
+        if (Number.isNaN(start)) return;
+        const effectiveEnd = Number.isNaN(end) ? start + 2 * 60 * 60 * 1000 : end;
+        if (nowMs > effectiveEnd) pastIds.add(ev.id);
+      });
 
       celebrationsList.querySelectorAll('.carriage').forEach((li) => {
-        const isMatch = highlight && li.dataset.evId === highlight.id;
+        const evId = li.dataset.evId;
+        const isMatch = highlight && evId === highlight.id;
         const isLive = isMatch && highlight.status === 'live';
         const isUpNext = isMatch && highlight.status === 'upcoming';
+        const isPast = !isMatch && pastIds.has(evId);
 
         li.classList.toggle('isLive', isLive);
         li.classList.toggle('isUpNext', isUpNext);
+        li.classList.toggle('isPast', isPast);
 
         const textBox = li.querySelector('.carriageText');
         if (!textBox) return;
         let badge = textBox.querySelector('.upNext');
 
-        if (isMatch) {
+        if (isMatch || isPast) {
           if (!badge) {
             badge = document.createElement('span');
             badge.className = 'upNext';
             const titleEl = textBox.querySelector('.fnName');
             textBox.insertBefore(badge, titleEl || textBox.firstChild);
           }
-          badge.textContent = isLive ? liveLabel : upcomingLabel;
+          badge.classList.toggle('isDone', isPast);
+          badge.textContent = isPast ? doneLabel : (isLive ? liveLabel : upcomingLabel);
         } else if (badge) {
           badge.remove();
         }
@@ -4868,6 +4906,20 @@
 
       // Start timer cleanly once page loads (gate check keeps it hidden until gate opens)
       scheduleHint();
+    })();
+  </script>
+
+  <!-- Subtle Haptic Feedback on Mobile Taps (Android) -->
+  <script>
+    (function initHaptics() {
+      if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('button, a[href], [role="button"]') : null;
+        if (!el || el.disabled) return;
+        try {
+          navigator.vibrate(30);
+        } catch (err) {}
+      }, { passive: true, capture: true });
     })();
   </script>
 
