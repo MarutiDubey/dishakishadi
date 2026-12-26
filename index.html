@@ -3183,6 +3183,14 @@
          STEP 6.5: DADAJI TRIBUTE & BLESSING (Always in Hindi)
          ======================================================= -->
     <section id="dadaji-tribute" class="dadaji-section" aria-labelledby="dadaji-title">
+      <!-- Left & Right Repeating Floral Borders (matches site theme) -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-20 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-20 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto; transform: scaleX(-1);">
+      </div>
+
       <div class="dadaji-card reveal">
         <img
           src="dadaji/tribute-bg.webp"
@@ -3277,7 +3285,7 @@
       .dadaji-section {
         position: relative;
         z-index: 10;
-        padding: 32px 8px 42px;
+        padding: 32px 22px 42px;
         background: #FFF9EF;
         display: flex;
         justify-content: center;
@@ -3291,27 +3299,12 @@
         border-radius: 14px;
         overflow: hidden;
         background: #FFF9EF;
-        border: 2.5px solid #C59B27;
-        box-shadow:
-          0 0 0 3px #FFF9EF,
-          0 0 0 4.5px rgba(110, 30, 43, 0.55),
-          0 8px 26px rgba(110, 30, 43, 0.14);
-      }
-
-      .dadaji-card::after {
-        content: '';
-        position: absolute;
-        inset: 7px;
-        border-radius: 9px;
-        border: 1.5px solid rgba(197, 155, 39, 0.78);
-        box-shadow: inset 0 0 0 2.5px rgba(255, 249, 239, 0.72), inset 0 0 0 3.5px rgba(110, 30, 43, 0.42);
-        pointer-events: none;
-        z-index: 3;
+        box-shadow: 0 8px 26px rgba(110, 30, 43, 0.12);
       }
 
       @media (min-width: 640px) {
         .dadaji-section {
-          padding: 52px 20px 60px;
+          padding: 52px 44px 60px;
         }
         .dadaji-card {
           max-width: 520px;
