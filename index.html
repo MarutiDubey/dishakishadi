@@ -2347,12 +2347,12 @@
         style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto; transform: scaleX(-1);">
       </div>
 
-      <!-- Top Peacocks (Animated) + Palace Medallion Crown -->
-      <div class="relative z-10 mx-auto flex h-[165px] w-full max-w-2xl items-center justify-center px-2 sm:h-[215px]">
+      <!-- Top Peacocks (Animated on scroll, continuous loop) + Palace Medallion Crown -->
+      <div id="peacock-stage" class="relative z-10 mx-auto flex h-[165px] w-full max-w-2xl items-center justify-center px-2 sm:h-[215px]">
         <iframe
-          src="royal-peacock%20zip/index.html"
+          id="peacock-iframe"
+          data-src="royal-peacock%20zip/index.html"
           title="Royal Rajasthani Peacocks Animation"
-          loading="lazy"
           scrolling="no"
           allowtransparency="true"
           class="pointer-events-none absolute inset-0 h-full w-full overflow-hidden border-0 bg-transparent"
@@ -3253,6 +3253,35 @@
       initUnrollObserver();
       initDoorwayObserver();
       initFamiliesAudioObserver();
+
+    // Start peacock animation ONLY when user scrolls into view, and replay continuously every 12s
+    (function initPeacockObserver() {
+      const stage = document.getElementById('peacock-stage');
+      const frame = document.getElementById('peacock-iframe');
+      if (!stage || !frame || !frame.dataset.src) return;
+      let started = false;
+      let inView = false;
+      let loopTimer = null;
+      const playOnce = () => {
+        frame.src = frame.dataset.src;
+      };
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView && !started) {
+              started = true;
+              playOnce();
+              loopTimer = setInterval(() => {
+                if (inView && !document.hidden) playOnce();
+              }, 12000);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(stage);
+    })();
     }
 
     function openRoyalGate() {
