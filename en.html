@@ -3400,6 +3400,12 @@
       if (pwaLbl) pwaLbl.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
       const iosTitle = document.getElementById('ios-install-title');
       if (iosTitle) iosTitle.textContent = isHi ? 'होम स्क्रीन पर जोड़ें' : 'Add to Home Screen';
+      const tyText = document.getElementById('post-wedding-ty-text');
+      if (tyText) {
+        tyText.textContent = isHi
+          ? 'आपकी उपस्थिति ने इस शुभ अवसर को अविस्मरणीय बना दिया। आपके स्नेह और आशीर्वाद के लिए कोटि-कोटि धन्यवाद! — दुबे एवं शुक्ला परिवार'
+          : 'Your presence made our celebration truly unforgettable. Endless gratitude for your love and blessings! — Dubey & Shukla Family';
+      }
 
       // Re-render celebrations, gallery alt texts & map tooltips/popups if ready
       if (typeof window.__renderCelebrations === 'function') window.__renderCelebrations();
@@ -4906,6 +4912,57 @@
 
       // Start timer cleanly once page loads (gate check keeps it hidden until gate opens)
       scheduleHint();
+    })();
+  </script>
+
+  <!-- Auto Post-Wedding "Thank You" Banner (appears automatically from 31 Jan 2027, 6:00 AM IST) -->
+  <div id="post-wedding-ty-banner" hidden
+    style="position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:44;display:none;align-items:center;justify-content:center;gap:10px;width:min(92vw,540px);padding:11px 16px;border-radius:18px;background:linear-gradient(135deg,#5C171E 0%,#7E2230 50%,#5C171E 100%);border:1.5px solid #F2D27A;color:#FFF5DF;box-shadow:0 8px 26px rgba(0,0,0,0.36),0 0 18px rgba(242,210,122,0.38);text-align:center;"
+    role="status" aria-live="polite">
+    <span id="post-wedding-ty-text" style="font-family:'Noto Serif Devanagari','Playfair Display',serif;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0.01em;">
+      Your presence made our celebration truly unforgettable. Endless gratitude for your love and blessings! — Dubey &amp; Shukla Family
+    </span>
+    <button id="post-wedding-ty-close" type="button" aria-label="Close thank you banner"
+      style="flex-shrink:0;width:24px;height:24px;border-radius:999px;border:1px solid rgba(255,245,223,0.45);background:rgba(0,0,0,0.18);color:#FFF5DF;font-size:12px;line-height:1;cursor:pointer;">✕</button>
+  </div>
+  <script>
+    (function initPostWeddingBanner() {
+      var banner = document.getElementById('post-wedding-ty-banner');
+      var textEl = document.getElementById('post-wedding-ty-text');
+      var closeBtn = document.getElementById('post-wedding-ty-close');
+      if (!banner) return;
+
+      // Activate automatically after Shubhlagna completes (31 Jan 2027, 6:00 AM IST)
+      var SHOW_AFTER_MS = new Date('2027-01-31T06:00:00+05:30').getTime();
+      var dismissed = false;
+
+      function updateBanner() {
+        if (dismissed || Date.now() < SHOW_AFTER_MS) {
+          banner.hidden = true;
+          banner.style.display = 'none';
+          return;
+        }
+        var lang = (typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang) || 'en';
+        if (textEl) {
+          textEl.textContent = lang === 'hi'
+            ? 'आपकी उपस्थिति ने इस शुभ अवसर को अविस्मरणीय बना दिया। आपके स्नेह और आशीर्वाद के लिए कोटि-कोटि धन्यवाद! — दुबे एवं शुक्ला परिवार'
+            : 'Your presence made our celebration truly unforgettable. Endless gratitude for your love and blessings! — Dubey & Shukla Family';
+        }
+        banner.hidden = false;
+        banner.style.display = 'flex';
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          dismissed = true;
+          banner.hidden = true;
+          banner.style.display = 'none';
+        });
+      }
+
+      window.__updatePostWeddingBanner = updateBanner;
+      updateBanner();
+      setInterval(updateBanner, 60000);
     })();
   </script>
 
