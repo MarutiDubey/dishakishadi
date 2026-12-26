@@ -1,0 +1,504 @@
+{
+  "width": 853,
+  "height": 251,
+  "vine": {
+    "stem": {
+      "file": "assets/layers/vine_stem.png",
+      "x": 9,
+      "y": 147,
+      "w": 834,
+      "h": 102
+    },
+    "growthMap": "assets/layers/vine_growth_map.png",
+    "flowers": [
+      {
+        "file": "assets/layers/vine_flower_04.png",
+        "x": 474,
+        "y": 186,
+        "w": 22,
+        "h": 17,
+        "pivotX": 480.3,
+        "pivotY": 199.0,
+        "triggerT": 0.1889
+      },
+      {
+        "file": "assets/layers/vine_flower_03.png",
+        "x": 356,
+        "y": 187,
+        "w": 21,
+        "h": 16,
+        "pivotX": 369.4,
+        "pivotY": 199.0,
+        "triggerT": 0.1905
+      },
+      {
+        "file": "assets/layers/vine_flower_10.png",
+        "x": 306,
+        "y": 202,
+        "w": 13,
+        "h": 12,
+        "pivotX": 311.7,
+        "pivotY": 210.0,
+        "triggerT": 0.2634
+      },
+      {
+        "file": "assets/layers/vine_flower_05.png",
+        "x": 529,
+        "y": 187,
+        "w": 23,
+        "h": 28,
+        "pivotX": 539.2,
+        "pivotY": 211.0,
+        "triggerT": 0.2655
+      },
+      {
+        "file": "assets/layers/vine_flower_02.png",
+        "x": 301,
+        "y": 187,
+        "w": 22,
+        "h": 19,
+        "pivotX": 307.3,
+        "pivotY": 202.0,
+        "triggerT": 0.2735
+      },
+      {
+        "file": "assets/layers/vine_flower_00.png",
+        "x": 494,
+        "y": 143,
+        "w": 37,
+        "h": 25,
+        "pivotX": 507.9,
+        "pivotY": 164.0,
+        "triggerT": 0.3078
+      },
+      {
+        "file": "assets/layers/vine_flower_01.png",
+        "x": 322,
+        "y": 143,
+        "w": 36,
+        "h": 24,
+        "pivotX": 341.1,
+        "pivotY": 163.0,
+        "triggerT": 0.3094
+      },
+      {
+        "file": "assets/layers/vine_flower_13.png",
+        "x": 629,
+        "y": 214,
+        "w": 19,
+        "h": 20,
+        "pivotX": 636.6,
+        "pivotY": 230.0,
+        "triggerT": 0.4673
+      },
+      {
+        "file": "assets/layers/vine_flower_14.png",
+        "x": 205,
+        "y": 214,
+        "w": 18,
+        "h": 20,
+        "pivotX": 213.3,
+        "pivotY": 230.0,
+        "triggerT": 0.4687
+      },
+      {
+        "file": "assets/layers/vine_flower_09.png",
+        "x": 684,
+        "y": 191,
+        "w": 19,
+        "h": 17,
+        "pivotX": 694.3,
+        "pivotY": 204.0,
+        "triggerT": 0.6403
+      },
+      {
+        "file": "assets/layers/vine_flower_08.png",
+        "x": 149,
+        "y": 191,
+        "w": 19,
+        "h": 15,
+        "pivotX": 156.9,
+        "pivotY": 202.0,
+        "triggerT": 0.6415
+      },
+      {
+        "file": "assets/layers/vine_flower_11.png",
+        "x": 762,
+        "y": 213,
+        "w": 14,
+        "h": 15,
+        "pivotX": 770.8,
+        "pivotY": 224.0,
+        "triggerT": 0.7798
+      },
+      {
+        "file": "assets/layers/vine_flower_12.png",
+        "x": 76,
+        "y": 213,
+        "w": 15,
+        "h": 15,
+        "pivotX": 81.7,
+        "pivotY": 224.0,
+        "triggerT": 0.7798
+      },
+      {
+        "file": "assets/layers/vine_flower_07.png",
+        "x": 818,
+        "y": 189,
+        "w": 32,
+        "h": 24,
+        "pivotX": 834.3,
+        "pivotY": 209.0,
+        "triggerT": 0.962
+      },
+      {
+        "file": "assets/layers/vine_flower_06.png",
+        "x": 3,
+        "y": 189,
+        "w": 31,
+        "h": 24,
+        "pivotX": 16.0,
+        "pivotY": 209.0,
+        "triggerT": 0.9645
+      }
+    ],
+    "centerX": 426.5,
+    "centerY": 230.0
+  },
+  "center": {
+    "kalash": {
+      "file": "assets/layers/kalash.png",
+      "x": 391,
+      "y": 116,
+      "w": 71,
+      "h": 105
+    },
+    "kalashGold": {
+      "file": "assets/layers/kalash_gold_mask.png",
+      "x": 391,
+      "y": 116,
+      "w": 71,
+      "h": 105
+    },
+    "leafLeft": {
+      "file": "assets/layers/kalash_leaf_left.png",
+      "x": 355,
+      "y": 100,
+      "w": 68,
+      "h": 44,
+      "pivotX": 417.0,
+      "pivotY": 132.0
+    },
+    "leafRight": {
+      "file": "assets/layers/kalash_leaf_right.png",
+      "x": 431,
+      "y": 100,
+      "w": 66,
+      "h": 44,
+      "pivotX": 436.0,
+      "pivotY": 132.0
+    },
+    "calyx": {
+      "file": "assets/layers/lotus_calyx.png",
+      "x": 416,
+      "y": 99,
+      "w": 22,
+      "h": 29
+    },
+    "petals": [
+      {
+        "file": "assets/layers/lotus_petal_outer_l.png",
+        "x": 380,
+        "y": 78,
+        "w": 47,
+        "h": 34,
+        "pivotX": 426.5,
+        "pivotY": 105.0,
+        "restAngle": 0.0,
+        "closedAngle": 0.72,
+        "order": 2
+      },
+      {
+        "file": "assets/layers/lotus_petal_outer_r.png",
+        "x": 427,
+        "y": 78,
+        "w": 46,
+        "h": 34,
+        "pivotX": 426.5,
+        "pivotY": 105.0,
+        "restAngle": 0.0,
+        "closedAngle": -0.72,
+        "order": 2
+      },
+      {
+        "file": "assets/layers/lotus_petal_mid_l.png",
+        "x": 397,
+        "y": 67,
+        "w": 32,
+        "h": 41,
+        "pivotX": 426.5,
+        "pivotY": 105.0,
+        "restAngle": 0.0,
+        "closedAngle": 0.42,
+        "order": 1
+      },
+      {
+        "file": "assets/layers/lotus_petal_mid_r.png",
+        "x": 425,
+        "y": 67,
+        "w": 33,
+        "h": 41,
+        "pivotX": 426.5,
+        "pivotY": 105.0,
+        "restAngle": 0.0,
+        "closedAngle": -0.42,
+        "order": 1
+      },
+      {
+        "file": "assets/layers/lotus_petal_center.png",
+        "x": 410,
+        "y": 59,
+        "w": 34,
+        "h": 49,
+        "pivotX": 426.5,
+        "pivotY": 105.0,
+        "restAngle": 0.0,
+        "closedAngle": 0.0,
+        "order": 0
+      }
+    ],
+    "centerX": 426.5,
+    "lotusY": 92.0,
+    "kalashBaseY": 218.0
+  },
+  "elephants": {
+    "left": {
+      "body": {
+        "file": "assets/layers/left_body.png",
+        "x": 49,
+        "y": 2,
+        "w": 301,
+        "h": 199
+      },
+      "goldMask": {
+        "file": "assets/layers/left_gold_mask.png",
+        "x": 74,
+        "y": 3,
+        "w": 217,
+        "h": 157
+      },
+      "ear": {
+        "file": "assets/layers/left_ear.png",
+        "x": 189,
+        "y": 28,
+        "w": 58,
+        "h": 68,
+        "pivotX": 236.0,
+        "pivotY": 56.0
+      },
+      "tail": {
+        "file": "assets/layers/left_tail.png",
+        "x": 27,
+        "y": 82,
+        "w": 32,
+        "h": 96,
+        "pivotX": 54.0,
+        "pivotY": 87.0
+      },
+      "tassels": {
+        "ear": {
+          "file": "assets/layers/left_tassel_ear.png",
+          "x": 235,
+          "y": 39,
+          "w": 20,
+          "h": 26,
+          "pivotX": 244.0,
+          "pivotY": 41.0
+        },
+        "neck": {
+          "file": "assets/layers/left_tassel_neck.png",
+          "x": 243,
+          "y": 104,
+          "w": 21,
+          "h": 30,
+          "pivotX": 250.0,
+          "pivotY": 106.0
+        },
+        "cloth": {
+          "file": "assets/layers/left_tassel_cloth.png",
+          "x": 151,
+          "y": 143,
+          "w": 21,
+          "h": 26,
+          "pivotX": 161.0,
+          "pivotY": 145.0
+        }
+      },
+      "legs": {
+        "backOuter": {
+          "file": "assets/layers/left_leg_back_outer.png",
+          "x": 40,
+          "y": 135,
+          "w": 55,
+          "h": 80,
+          "pivotX": 67.0,
+          "pivotY": 140.0,
+          "payalX": 64.0,
+          "payalY": 198.0
+        },
+        "backInner": {
+          "file": "assets/layers/left_leg_back_inner.png",
+          "x": 89,
+          "y": 141,
+          "w": 58,
+          "h": 72,
+          "pivotX": 112.0,
+          "pivotY": 146.0,
+          "payalX": 116.0,
+          "payalY": 198.0
+        },
+        "frontInner": {
+          "file": "assets/layers/left_leg_front_inner.png",
+          "x": 178,
+          "y": 135,
+          "w": 54,
+          "h": 79,
+          "pivotX": 204.0,
+          "pivotY": 140.0,
+          "payalX": 204.0,
+          "payalY": 198.0
+        },
+        "frontOuter": {
+          "file": "assets/layers/left_leg_front_outer.png",
+          "x": 224,
+          "y": 119,
+          "w": 65,
+          "h": 89,
+          "pivotX": 242.0,
+          "pivotY": 128.0,
+          "payalX": 263.0,
+          "payalY": 194.0
+        }
+      },
+      "trunkBaseX": 282.0,
+      "trunkTipX": 345.0,
+      "trunkCenterY": 62.0,
+      "trunkTipY": 16.0,
+      "facing": 1
+    },
+    "right": {
+      "body": {
+        "file": "assets/layers/right_body.png",
+        "x": 503,
+        "y": 2,
+        "w": 303,
+        "h": 201
+      },
+      "goldMask": {
+        "file": "assets/layers/right_gold_mask.png",
+        "x": 562,
+        "y": 4,
+        "w": 217,
+        "h": 156
+      },
+      "ear": {
+        "file": "assets/layers/right_ear.png",
+        "x": 606,
+        "y": 28,
+        "w": 58,
+        "h": 68,
+        "pivotX": 616.0,
+        "pivotY": 56.0
+      },
+      "tail": {
+        "file": "assets/layers/right_tail.png",
+        "x": 794,
+        "y": 82,
+        "w": 32,
+        "h": 97,
+        "pivotX": 798.0,
+        "pivotY": 87.0
+      },
+      "tassels": {
+        "ear": {
+          "file": "assets/layers/right_tassel_ear.png",
+          "x": 598,
+          "y": 39,
+          "w": 20,
+          "h": 26,
+          "pivotX": 608.0,
+          "pivotY": 41.0
+        },
+        "neck": {
+          "file": "assets/layers/right_tassel_neck.png",
+          "x": 589,
+          "y": 104,
+          "w": 21,
+          "h": 30,
+          "pivotX": 602.0,
+          "pivotY": 106.0
+        },
+        "cloth": {
+          "file": "assets/layers/right_tassel_cloth.png",
+          "x": 681,
+          "y": 143,
+          "w": 21,
+          "h": 26,
+          "pivotX": 691.0,
+          "pivotY": 145.0
+        }
+      },
+      "legs": {
+        "backOuter": {
+          "file": "assets/layers/right_leg_back_outer.png",
+          "x": 758,
+          "y": 135,
+          "w": 55,
+          "h": 80,
+          "pivotX": 785.0,
+          "pivotY": 140.0,
+          "payalX": 788.0,
+          "payalY": 198.0
+        },
+        "backInner": {
+          "file": "assets/layers/right_leg_back_inner.png",
+          "x": 706,
+          "y": 141,
+          "w": 58,
+          "h": 72,
+          "pivotX": 740.0,
+          "pivotY": 146.0,
+          "payalX": 736.0,
+          "payalY": 198.0
+        },
+        "frontInner": {
+          "file": "assets/layers/right_leg_front_inner.png",
+          "x": 621,
+          "y": 135,
+          "w": 54,
+          "h": 79,
+          "pivotX": 648.0,
+          "pivotY": 140.0,
+          "payalX": 648.0,
+          "payalY": 198.0
+        },
+        "frontOuter": {
+          "file": "assets/layers/right_leg_front_outer.png",
+          "x": 564,
+          "y": 119,
+          "w": 65,
+          "h": 88,
+          "pivotX": 610.0,
+          "pivotY": 128.0,
+          "payalX": 589.0,
+          "payalY": 194.0
+        }
+      },
+      "trunkBaseX": 570.0,
+      "trunkTipX": 507.0,
+      "trunkCenterY": 62.0,
+      "trunkTipY": 16.0,
+      "facing": -1
+    }
+  }
+}
