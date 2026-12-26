@@ -1,0 +1,25 @@
+{
+  "name": "शुभ विवाह — चर्चिका एवं हर्ष",
+  "short_name": "C & H Wedding",
+  "description": "चर्चिका एवं हर्ष के पावन विवाह समारोह का डिजिटल निमंत्रण — इंदौर एवं बड़नगर।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4E121C",
+  "theme_color": "#6E1E2B",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

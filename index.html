@@ -29,6 +29,10 @@
   <meta name="google" content="notranslate" />
   <meta name="theme-color" content="#6E1E2B" />
   <meta name="color-scheme" content="light only" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="C & H Wedding" />
 
   <!-- Favicon (Gold Ganesha Emblem) -->
   <link rel="preload" as="image" href="save%20the%20date/scroll-mid.webp?v=2" />
@@ -938,16 +942,95 @@
     }
 
     .upNext {
-      display: inline-block;
-      margin-bottom: 4px;
-      padding: 2px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 5px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: #6E1E2B;
+      background: linear-gradient(135deg, #6E1E2B 0%, #8C2532 100%);
+      border: 1.5px solid #F7DA82;
       color: #FFF3DC;
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      box-shadow:
+        0 0 12px rgba(244, 213, 122, 0.7),
+        0 2px 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .upNext::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #FFE89E;
+      box-shadow: 0 0 8px rgba(255, 232, 158, 1), 0 0 14px rgba(244, 213, 122, 0.85);
+      flex-shrink: 0;
+      animation: upNextDot 1.8s ease-in-out infinite;
+    }
+
+    .carriage.isLive .upNext {
+      background: linear-gradient(135deg, #124E66 0%, #1B6B82 100%);
+    }
+
+    .carriage.isUpNext .panel,
+    .carriage.isLive .panel {
+      border: 2.5px solid #F7DA82;
+      box-shadow:
+        0 0 0 2px rgba(255, 240, 190, 0.8),
+        0 0 34px rgba(244, 213, 122, 0.85),
+        0 0 58px rgba(212, 175, 55, 0.6),
+        inset 0 0 28px rgba(244, 213, 122, 0.35);
+      animation: upNextGlow 2.4s ease-in-out infinite;
+    }
+
+    .carriage.isUpNext .baggiMid,
+    .carriage.isLive .baggiMid {
+      border-left-color: #FFE594;
+      border-right-color: #FFE594;
+      box-shadow:
+        inset 0 0 0 2px #8C2532,
+        0 0 22px rgba(255, 224, 128, 0.85),
+        0 0 40px rgba(212, 175, 55, 0.5);
+    }
+
+    .carriage.isUpNext .carriageBody,
+    .carriage.isLive .carriageBody {
+      filter:
+        drop-shadow(0 0 18px rgba(255, 218, 112, 0.78))
+        drop-shadow(0 0 38px rgba(212, 175, 55, 0.52));
+    }
+
+    @keyframes upNextGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1.5px rgba(255, 240, 190, 0.7),
+          0 0 24px rgba(244, 213, 122, 0.65),
+          0 0 44px rgba(212, 175, 55, 0.42),
+          inset 0 0 20px rgba(244, 213, 122, 0.25);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2.5px rgba(255, 248, 214, 0.95),
+          0 0 40px rgba(255, 224, 128, 0.95),
+          0 0 72px rgba(232, 190, 72, 0.7),
+          inset 0 0 34px rgba(255, 224, 128, 0.42);
+      }
+    }
+
+    @keyframes upNextDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.75); opacity: 0.55; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .upNext::before,
+      .carriage.isUpNext .panel,
+      .carriage.isLive .panel {
+        animation: none;
+      }
     }
 
     .fnName {
@@ -2132,7 +2215,8 @@
   <!-- Global Falling Rose Petals Overlay (midnight-waltz-rosePetal.webp) -->
   <div id="global-petals" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true"></div>
 
-  <!-- Intro Shankh + Background Folk Audio (Muted until tap) -->
+  <!-- Intro Gate Folk Audio + Shankh + Background Audio -->
+  <audio id="gate-intro-music" src="rajasthani-folk%201.mp3" loop preload="auto"></audio>
   <audio id="shankh-audio" preload="auto"></audio>
   <audio id="bg-music" loop preload="auto"></audio>
   <audio id="flute-music" loop preload="metadata"></audio>
@@ -3530,7 +3614,8 @@
     document.getElementById('bride-photo').src = CFG.families.bride.photo;
     applyDynamicLang();
 
-    // 1. Audio + Royal Gate Intro (shankh.mp3 -> flute cover cmpress.mp3 -> Love  compress .mp3 from #events onward)
+    // 1. Audio + Royal Gate Intro (rajasthani-folk 1.mp3 on open -> shankh.mp3 -> flute cover cmpress.mp3 -> Love  compress .mp3 from #events onward)
+    const gateIntroMusic = document.getElementById('gate-intro-music');
     const shankhAudio = document.getElementById('shankh-audio');
     shankhAudio.src = CFG.assets.shankhAudio;
     const bgMusic = document.getElementById('bg-music');
@@ -3543,6 +3628,68 @@
     let userMuted = false;
     let switchedToFlute = false;
     let fadeTimer = null;
+    let introFadeTimer = null;
+    let introStopped = false;
+    let gateOpened = false;
+
+    function tryStartGateIntro() {
+      if (!gateIntroMusic || introStopped || userMuted || gateOpened) return;
+      gateIntroMusic.muted = false;
+      gateIntroMusic.volume = 0.45;
+      gateIntroMusic.play().then(() => {
+        syncAudioUI(true);
+        removeIntroGestureListeners();
+      }).catch(() => {});
+    }
+
+    function onFirstIntroGesture(e) {
+      if (gateOpened || introStopped || userMuted) {
+        removeIntroGestureListeners();
+        return;
+      }
+      // If user tapped the gate seal/button or music toggle, let those handlers manage audio
+      if (e.target && e.target.closest && e.target.closest('#gate-seal-btn, #open-gate-btn, #music-toggle')) {
+        removeIntroGestureListeners();
+        return;
+      }
+      tryStartGateIntro();
+    }
+
+    function removeIntroGestureListeners() {
+      document.removeEventListener('pointerdown', onFirstIntroGesture);
+      document.removeEventListener('touchstart', onFirstIntroGesture);
+      document.removeEventListener('keydown', onFirstIntroGesture);
+    }
+
+    function fadeOutGateIntro() {
+      if (!gateIntroMusic || introStopped) return;
+      introStopped = true;
+      removeIntroGestureListeners();
+      if (introFadeTimer) { clearInterval(introFadeTimer); introFadeTimer = null; }
+      if (gateIntroMusic.paused) {
+        gateIntroMusic.currentTime = 0;
+        return;
+      }
+      const fromVol = gateIntroMusic.volume;
+      const steps = 10;
+      let step = 0;
+      introFadeTimer = setInterval(() => {
+        step++;
+        const t = Math.min(1, step / steps);
+        gateIntroMusic.volume = Math.max(0, fromVol * (1 - t));
+        if (t >= 1) {
+          clearInterval(introFadeTimer);
+          introFadeTimer = null;
+          gateIntroMusic.pause();
+          gateIntroMusic.currentTime = 0;
+        }
+      }, 45);
+    }
+
+    document.addEventListener('pointerdown', onFirstIntroGesture, { passive: true });
+    document.addEventListener('touchstart', onFirstIntroGesture, { passive: true });
+    document.addEventListener('keydown', onFirstIntroGesture, { passive: true });
+    tryStartGateIntro();
 
     function syncAudioUI(on) {
       musicBars.classList.toggle('is-playing', on);
@@ -3617,6 +3764,8 @@
       if (!userMuted) {
         userMuted = true;
         if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+        if (introFadeTimer) { clearInterval(introFadeTimer); introFadeTimer = null; }
+        if (gateIntroMusic) gateIntroMusic.pause();
         shankhAudio.pause();
         bgMusic.pause();
         fluteMusic.pause();
@@ -3624,7 +3773,11 @@
       } else {
         userMuted = false;
         syncAudioUI(true);
-        startActiveMusic();
+        if (!gateOpened && !introStopped && gateIntroMusic) {
+          tryStartGateIntro();
+        } else {
+          startActiveMusic();
+        }
       }
     });
 
@@ -3635,7 +3788,6 @@
     const sunlightBurst = document.getElementById('sunlight-burst');
     const doorsVideo = document.getElementById('doors-video');
     const heroSection = document.getElementById('hero');
-    let gateOpened = false;
     let heroWritten = false;
 
     function startHeroHandwriting() {
@@ -3696,6 +3848,8 @@
       openGateBtn.classList.add('is-fading');
       sunlightBurst.classList.add('is-shining');
 
+      // Fade out gate intro folk audio and continue with shankh.mp3 -> bgMusic -> fluteMusic
+      fadeOutGateIntro();
       // Play shankh.mp3 immediately on tap, then hand off cleanly to rajasthani-folk.mp3
       if (!userMuted) {
         let folkStarted = false;
@@ -3977,6 +4131,70 @@
       { threshold: 0.15 }
     );
 
+    // Parse ICS timestamp ("YYYYMMDDTHHMMSS") as IST (+05:30)
+    function parseIcsIST(ics) {
+      if (!ics || typeof ics !== 'string') return NaN;
+      const m = ics.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$/);
+      if (!m) return NaN;
+      return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}+05:30`).getTime();
+    }
+
+    function getHighlightEventInfo(events, nowMs = Date.now()) {
+      let liveEvent = null;
+      let nextEvent = null;
+      let nextStart = Infinity;
+
+      events.forEach((ev) => {
+        const start = parseIcsIST(ev.icsStart);
+        const end = parseIcsIST(ev.icsEnd);
+        if (Number.isNaN(start)) return;
+        const effectiveEnd = Number.isNaN(end) ? start + 2 * 60 * 60 * 1000 : end;
+
+        if (!liveEvent && nowMs >= start && nowMs <= effectiveEnd) {
+          liveEvent = ev;
+        } else if (start > nowMs && start < nextStart) {
+          nextStart = start;
+          nextEvent = ev;
+        }
+      });
+
+      if (liveEvent) return { id: liveEvent.id, status: 'live' };
+      if (nextEvent) return { id: nextEvent.id, status: 'upcoming' };
+      return null;
+    }
+
+    function applyUpcomingHighlight() {
+      const isHi = currentLang === 'hi';
+      const highlight = getHighlightEventInfo(CFG.events);
+      const upcomingLabel = isHi ? 'अगला कार्यक्रम' : 'Up next';
+      const liveLabel = isHi ? 'अभी चल रहा है' : 'Happening now';
+
+      celebrationsList.querySelectorAll('.carriage').forEach((li) => {
+        const isMatch = highlight && li.dataset.evId === highlight.id;
+        const isLive = isMatch && highlight.status === 'live';
+        const isUpNext = isMatch && highlight.status === 'upcoming';
+
+        li.classList.toggle('isLive', isLive);
+        li.classList.toggle('isUpNext', isUpNext);
+
+        const textBox = li.querySelector('.carriageText');
+        if (!textBox) return;
+        let badge = textBox.querySelector('.upNext');
+
+        if (isMatch) {
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'upNext';
+            const titleEl = textBox.querySelector('.fnName');
+            textBox.insertBefore(badge, titleEl || textBox.firstChild);
+          }
+          badge.textContent = isLive ? liveLabel : upcomingLabel;
+        } else if (badge) {
+          badge.remove();
+        }
+      });
+    }
+
     let carriagesRenderedOnce = false;
     function renderCelebrations() {
       const isHi = currentLang === 'hi';
@@ -3996,7 +4214,6 @@
         const when = isHi ? ev.whenHi : ev.when;
         const venue = isHi ? ev.venueHi : ev.venue;
         const address = isHi ? ev.addressHi : ev.address;
-        const upNextText = isHi ? 'आगामी कार्यक्रम' : 'Up next';
         const mapText = isHi ? 'रास्ता देखें ↗' : 'View map ↗';
         const detailsText = isHi ? 'विवरण' : 'Details';
 
@@ -4010,7 +4227,6 @@
             <img class="baggiBottom" src="${CFG.assets.baggiBottom}" alt="" aria-hidden="true" loading="lazy" />
             <div class="carriageText">
               <img class="vignette" src="${ev.image || CFG.assets.fnPuja}" alt="${title}" loading="lazy" />
-              ${ev.upNext ? `<span class="upNext">${upNextText}</span>` : ''}
               <h3 class="fnName">${title}</h3>
               <div class="fnWhen">${when}</div>
               <span class="fnRule" aria-hidden="true"></span>
@@ -4029,11 +4245,13 @@
         celebrationsList.appendChild(li);
         if (!alreadyRolled.has(ev.id)) carriageObserver.observe(li);
       });
+      applyUpcomingHighlight();
       carriagesRenderedOnce = true;
     }
 
     window.__renderCelebrations = renderCelebrations;
     renderCelebrations();
+    setInterval(applyUpcomingHighlight, 60000);
 
     // 7. ICS Calendar Download
     function downloadICS(title, start, end, location) {
@@ -4470,6 +4688,107 @@
         view.hidden = true;
         document.body.style.overflow = '';
       });
+    })();
+  </script>
+
+  <!-- Subtle Add to Home Screen Floating Button -->
+  <button id="pwa-install-btn" type="button" hidden
+    style="position:fixed;left:14px;bottom:14px;z-index:35;display:none;align-items:center;gap:6px;min-height:38px;padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,#6E1E2B 0%,#4E121C 100%);border:1.5px solid #E8C45E;color:#FFF3DC;font-size:12px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.32),0 0 12px rgba(212,175,55,0.28);cursor:pointer;">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+    <span id="pwa-install-label">होम स्क्रीन पर जोड़ें</span>
+  </button>
+
+  <!-- iOS Safari Add to Home Screen Guide -->
+  <div id="ios-install-modal" hidden
+    style="position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.68);padding:16px;backdrop-filter:blur(4px);"
+    role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+    <div style="position:relative;width:100%;max-width:340px;border-radius:18px;border:2px solid #D4AF37;background:#FFF8EE;color:#5C171E;padding:22px 20px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.4);">
+      <button id="ios-install-close" type="button" aria-label="Close"
+        style="position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:999px;border:none;background:transparent;color:#6E1E2B;font-size:18px;font-weight:700;cursor:pointer;">✕</button>
+      <h3 id="ios-install-title" style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin:0 0 8px;">होम स्क्रीन पर जोड़ें</h3>
+      <p id="ios-install-desc" style="font-size:14px;line-height:1.6;margin:0;color:#5C171E;">
+        नीचे <strong>Share (⬆)</strong> बटन दबाएँ और फिर <strong>“Add to Home Screen”</strong> चुनें — बिना इंटरनेट भी निमंत्रण आसानी से खुल जाएगा।
+      </p>
+    </div>
+  </div>
+
+  <!-- Service Worker + PWA Install Prompt -->
+  <script>
+    (function initPWA() {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+        });
+      }
+
+      var installBtn = document.getElementById('pwa-install-btn');
+      var iosModal = document.getElementById('ios-install-modal');
+      var iosClose = document.getElementById('ios-install-close');
+      if (!installBtn) return;
+
+      var isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (isStandalone) return;
+
+      var ua = window.navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
+      var deferredPrompt = null;
+
+      function showInstallBtn() {
+        installBtn.hidden = false;
+        installBtn.style.display = 'inline-flex';
+      }
+
+      function hideInstallBtn() {
+        installBtn.hidden = true;
+        installBtn.style.display = 'none';
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        showInstallBtn();
+      });
+
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        hideInstallBtn();
+      });
+
+      if (isIOS) {
+        showInstallBtn();
+      }
+
+      installBtn.addEventListener('click', function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            hideInstallBtn();
+          });
+        } else if (isIOS && iosModal) {
+          iosModal.hidden = false;
+          iosModal.style.display = 'flex';
+        }
+      });
+
+      if (iosClose && iosModal) {
+        iosClose.addEventListener('click', function () {
+          iosModal.hidden = true;
+          iosModal.style.display = 'none';
+        });
+        iosModal.addEventListener('click', function (e) {
+          if (e.target === iosModal) {
+            iosModal.hidden = true;
+            iosModal.style.display = 'none';
+          }
+        });
+      }
     })();
   </script>
 
