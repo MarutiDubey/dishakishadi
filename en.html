@@ -5273,7 +5273,10 @@
       const isHi = currentLang === 'hi';
       const nowMs = Date.now();
       const highlight = getHighlightEventInfo(CFG.events, nowMs);
-      const upcomingLabel = isHi ? 'अगला कार्यक्रम' : 'Up next';
+      const UP_NEXT_START_MS = new Date('2027-01-28T00:00:00+05:30').getTime();
+      const upcomingLabel = nowMs < UP_NEXT_START_MS
+        ? (isHi ? 'शीघ्र ही' : 'Very soon')
+        : (isHi ? 'अगला कार्यक्रम' : 'Up next');
       const liveLabel = isHi ? 'अभी चल रहा है' : 'Happening now';
       const doneLabel = isHi ? 'संपन्न ✓' : 'Done ✓';
 
