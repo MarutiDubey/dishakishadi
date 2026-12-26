@@ -3011,13 +3011,13 @@
     document.getElementById('bride-photo').src = CFG.families.bride.photo;
     applyDynamicLang();
 
-    // 1. Audio + Royal Gate Intro (shankh.mp3 -> flute cover.mp3 -> Dheema Entry BGM from #events onward)
+    // 1. Audio + Royal Gate Intro (shankh.mp3 -> flute cover.mp3 -> Love .mp3 from #events onward)
     const shankhAudio = document.getElementById('shankh-audio');
     shankhAudio.src = CFG.assets.shankhAudio;
     const bgMusic = document.getElementById('bg-music');
     bgMusic.src = CFG.assets.audio;
     const fluteMusic = document.getElementById('flute-music');
-    fluteMusic.src = CFG.assets.fluteAudio || 'Love%20Insurance%20Kompany%20%28Lik%29%20BGMs%20-%20Dheema%20Entry%20BGM%20%20Dheema%20Dheema%20Humming%20BGM%20%20Anirudh%20Love%20BGMs.mp3';
+    fluteMusic.src = CFG.assets.fluteAudio || 'Love%20.mp3';
     const musicToggle = document.getElementById('music-toggle');
     const musicBars = document.getElementById('music-bars');
     const musicSlash = document.getElementById('music-muted-slash');
