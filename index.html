@@ -2146,7 +2146,7 @@
   <!-- Top-Center Floating Patrika PDF Download Pill -->
   <a id="patrika-download-btn" href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
     aria-label="Download wedding patrika PDF"
-    class="fixed left-1/2 top-3 z-[45] flex min-h-[40px] -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-peacock px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:top-4 sm:min-h-[44px] sm:px-4 sm:text-xs">
+    class="fixed left-[43%] top-3 z-[45] flex min-h-[40px] -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/40 bg-peacock px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-1/2 sm:top-4 sm:min-h-[44px] sm:px-4 sm:text-xs">
     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
       <polyline points="7 10 12 15 17 10" />
@@ -2154,6 +2154,18 @@
     </svg>
     <span>पत्रिका PDF</span>
   </a>
+
+  <!-- Top-Right (Left of Mute): Simple Text Mode Toggle (Spectacles SVG icon, zero emojis) -->
+  <button id="simple-mode-toggle" type="button" aria-label="बड़े अक्षरों में सरल पाठ देखें" title="बड़े अक्षरों में सरल पाठ देखें"
+    class="fixed right-[60px] top-3 z-[55] flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-peacock text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:right-[68px] sm:top-4 sm:h-11 sm:w-11">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="6.5" cy="14" r="3.5" />
+      <circle cx="17.5" cy="14" r="3.5" />
+      <path d="M10 14c1-1.2 3-1.2 4 0" />
+      <path d="M3 13.5 4.8 7.5A1.8 1.8 0 0 1 6.5 6.3H7" />
+      <path d="M21 13.5 19.2 7.5A1.8 1.8 0 0 0 17.5 6.3H17" />
+    </svg>
+  </button>
 
   <!-- Floating Circular Teal Audio Toggle (Music ON by default) -->
   <button id="music-toggle" type="button" aria-label="Toggle background music"
@@ -4289,6 +4301,175 @@
       );
       footerObserver.observe(footerEl);
       window.addEventListener('scroll', checkScrollFallback, { passive: true });
+    })();
+  </script>
+
+  <!-- =========================================================
+       SIMPLE TEXT MODE OVERLAY (Warm Royal Readable Mode for Elders)
+       ========================================================= -->
+  <div id="simple-text-view" hidden role="dialog" aria-modal="true" aria-label="सरल पाठ संस्करण"
+    style="position:fixed;inset:0;z-index:120;background:#FFFDF7;color:#2C0E14;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Noto Serif Devanagari','Eczar',Georgia,serif;line-height:1.68;">
+    <div style="position:sticky;top:0;z-index:2;background:#6E1E2B;border-bottom:3px solid #C59B27;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(74,18,23,0.18);">
+      <button id="simple-mode-close" type="button"
+        style="min-height:44px;padding:8px 18px;border:1.5px solid #E8C988;border-radius:999px;background:#FFF9EF;color:#6E1E2B;font-size:15px;font-weight:700;cursor:pointer;">
+        रॉयल कार्ड वापस देखें
+      </button>
+      <a href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
+        style="min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid rgba(255,255,255,0.5);border-radius:999px;background:#124E66;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>पत्रिका PDF</span>
+      </a>
+    </div>
+
+    <div style="max-width:640px;margin:0 auto;padding:26px 16px 64px;">
+      <div style="text-align:center;margin-bottom:22px;padding-bottom:18px;border-bottom:1.5px solid rgba(197,155,39,0.55);">
+        <p style="font-size:17px;font-weight:700;color:#B98A3E;letter-spacing:0.06em;margin-bottom:6px;">।। श्री गणेशाय नमः ।।</p>
+        <h1 style="font-family:'Yatra One',serif;font-size:clamp(32px,8vw,40px);font-weight:400;color:#6E1E2B;line-height:1.25;margin:4px 0 6px;">चर्चिका एवं हर्ष</h1>
+        <p style="font-size:18px;color:#124E66;font-weight:600;">शुभ विवाह निमंत्रण</p>
+      </div>
+
+      <div style="background:#FFF8EC;border:2px solid #C59B27;border-radius:14px;padding:18px 18px 20px;margin-bottom:26px;text-align:center;box-shadow:0 6px 20px rgba(110,30,43,0.08);">
+        <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;margin-bottom:6px;">स्वरुचिभोज</h2>
+        <p style="font-size:20px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027</p>
+        <p style="font-size:19px;font-weight:600;color:#2C0E14;">दोपहर 12:00 से 2:00 बजे तक</p>
+        <p style="font-size:19px;font-weight:700;color:#6E1E2B;margin-top:8px;">परशुराम मंदिर परिसर, इंदौर</p>
+        <p style="font-size:17px;color:#4A1217;">नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+        <a href="https://www.google.com/maps/place/Parshuram+Mandir+Parisar/@22.7409309,75.8839867,132m/data=!3m1!1e3!4m9!1m2!2m1!1smaa+sharda+kirana+store!3m5!1s0x3962fdb67c75e597:0x69e690adeb33746b!8m2!3d22.7409853!4d75.8842669!16s%2Fg%2F11fnbf8npf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank" rel="noopener noreferrer"
+          style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:10px 20px;border-radius:999px;background:#124E66;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(18,78,102,0.22);">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+          </svg>
+          <span>रास्ता देखें (Google Maps)</span>
+        </a>
+      </div>
+
+      <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">मांगलिक कार्यक्रम</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">1. माता पूजन</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · प्रातः 10:00 बजे</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">2. श्री गणेश पूजन</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · दोपहर 3:00 बजे</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">3. स्वरुचिभोज</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे तक</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">4. संगीत</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">शुक्रवार, 29 जनवरी 2027 · रात्रि 7:30 बजे</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">5. सगाई</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · दोपहर 1:30 से 3:00 बजे तक</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">6. स्वरुचिभोज (आशीर्वाद समारोह)</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · सायं 6:00 बजे से आपके आगमन तक</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">7. शुभलग्न</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · रात्रि 3:55 बजे</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+        </div>
+        <a href="https://www.google.com/maps/place/Rajput+Boarding/@23.0520994,75.3758982,1057m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3963bf5feb14589d:0xedff8118476b4af2!8m2!3d23.0520945!4d75.3784731!16s%2Fg%2F11sgkmty37?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank" rel="noopener noreferrer"
+          style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:10px 20px;border-radius:999px;background:#124E66;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(18,78,102,0.22);">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+          </svg>
+          <span>राजपूत बोर्डिंग रास्ता देखें</span>
+        </a>
+      </div>
+
+      <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">दो परिवार</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px;">
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.55);border-radius:10px;padding:14px 16px;font-size:18px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:4px;">वधू: सौ. कां. चर्चिका (दिशा)</p>
+          <p><strong style="color:#124E66;">सुपौत्री:</strong> स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे</p>
+          <p><strong style="color:#124E66;">सुपुत्री:</strong> श्रीमती माया दुबे – श्री हेमन्त दुबे</p>
+          <p style="color:#6E1E2B;font-style:italic;margin-top:4px;">पता: एल.आई.जी., इन्दौर</p>
+        </div>
+        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.55);border-radius:10px;padding:14px 16px;font-size:18px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:4px;">वर: चि. हर्ष (शानू)</p>
+          <p><strong style="color:#124E66;">सुपौत्र:</strong> श्रीमती देवकीबाई शुक्ला – स्व. वासुदेव शुक्ला</p>
+          <p><strong style="color:#124E66;">सुपुत्र:</strong> श्रीमती रूपा शुक्ला – राजेन्द्र (राजू) शुक्ला</p>
+          <p style="color:#6E1E2B;font-style:italic;margin-top:4px;">पता: रावदिया कला, जिला उज्जैन</p>
+        </div>
+      </div>
+
+      <div style="background:#FFF8EC;border:1.5px solid rgba(197,155,39,0.6);border-radius:12px;padding:18px 16px;margin-bottom:26px;font-size:18px;">
+        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin-bottom:10px;">दर्शनाभिलाषी</h2>
+        <p>सौ. निर्मला – उमेश दुबे</p>
+        <p>सौ. कविता – श्री सुनिल दुबे</p>
+        <p>श्री संजय दुबे</p>
+        <p>सौ. स्वाती - श्री अमित दुबे</p>
+        <p>सौ. प्रज्ञा - श्री सचिन दुबे</p>
+        <p>हार्दिका शर्मा, उत्सव शर्मा</p>
+        <p>सौ. निकिता - श्री सुमित दुबे</p>
+        <p>सौ. नेहा - श्री दर्शन शर्मा</p>
+        <p>नक्षत्र शर्मा, माधव पाठक</p>
+        <p>पंखुड़ी पाठक</p>
+        <p>एवं समस्त दुबे परिवार</p>
+
+        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">स्वागतातुर</h2>
+        <p>सौ. अनिता - श्री सुशील शर्मा</p>
+        <p>सौ. छाया - श्री दीपक शर्मा</p>
+        <p>सौ. दीपिका - श्री गौतम जोशी</p>
+        <p>सौ. खुशबू - श्री संजय पाठक</p>
+
+        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">ननिहाल</h2>
+        <p>श्रीमती कौशल्या - स्व. मूलशंकर दुबे</p>
+        <p>सौ. कलावती - विजय उपाध्याय</p>
+        <p>सौ. संगीता - प्रमोद दुबे</p>
+        <p>सौ. प्रियंका - अनुपम दुबे</p>
+        <p>सौ. रीना - धर्मेन्द्र उपाध्याय</p>
+        <p>सौ. निकिता - सुशील उपाध्याय</p>
+        <p style="font-weight:700;color:#6E1E2B;margin-top:6px;">भूमी, मितेश, प्रकृति, सुरभी, आध्या, पिहू, नित्यान्शी, वेदान्शी, शिवांश</p>
+
+        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">विनीत</h2>
+        <p>सौ. मनोरमा - ओमप्रकाश दुबे</p>
+        <p>सौ. ऊषा - लक्ष्मण दुबे</p>
+        <p>श्रीमती प्रेमलता - स्व. श्री नरेन्द्र दुबे</p>
+      </div>
+
+      <h2 style="font-family:'Yatra One',serif;font-size:25px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">संपर्क (कॉल करने हेतु टैप करें)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="tel:9303229587" style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9303229587</a>
+        <a href="tel:9244994354" style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9244994354</a>
+        <a href="tel:9827277048" style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9827277048</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initSimpleTextMode() {
+      var openBtn = document.getElementById('simple-mode-toggle');
+      var closeBtn = document.getElementById('simple-mode-close');
+      var view = document.getElementById('simple-text-view');
+      if (!openBtn || !closeBtn || !view) return;
+      openBtn.addEventListener('click', function () {
+        view.hidden = false;
+        view.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      });
+      closeBtn.addEventListener('click', function () {
+        view.hidden = true;
+        document.body.style.overflow = '';
+      });
     })();
   </script>
 
