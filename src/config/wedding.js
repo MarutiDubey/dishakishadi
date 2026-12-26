@@ -65,8 +65,8 @@ window.WEDDING_CONFIG = {
 
   assets: {
     shankhAudio: "shankh.mp3",
-    audio: "flute%20cover.mp3",
-    fluteAudio: "Love%20.mp3",
+    audio: "flute%20cover%20cmpress.mp3",
+    fluteAudio: "Love%20%20compress%20.mp3",
     gateBg: "assets/gate.webp",
     doorsVideo: "assets/doors.mp4",
     blushTile: "assets/blush-tile.webp",

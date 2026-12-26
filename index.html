@@ -1927,7 +1927,7 @@
   <!-- Intro Shankh + Background Folk Audio (Muted until tap) -->
   <audio id="shankh-audio" preload="auto"></audio>
   <audio id="bg-music" loop preload="auto"></audio>
-  <audio id="flute-music" loop preload="auto"></audio>
+  <audio id="flute-music" loop preload="metadata"></audio>
 
   <!-- Top-Left Language Toggle (हिन्दी / English) -->
   <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" aria-label="Switch language"
@@ -2031,7 +2031,7 @@
         <span class="seal-halo absolute h-40 w-40 rounded-full border border-gold-light/65 sm:h-44 sm:w-44"
           aria-hidden="true"></span>
         <!-- #2 Gentle Breathing Seal + Diagonal Gold Shimmer -->
-        <img id="ganesha-seal-img" src="assets/ganesha-wax-seal.png" alt="Ganesha Royal Wax Seal"
+        <img id="ganesha-seal-img" src="assets/ganesha-wax-seal.webp" alt="Ganesha Royal Wax Seal"
           class="seal-breath relative z-[2] h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40" />
         <span class="seal-shimmer-wrap" aria-hidden="true"></span>
       </button>
@@ -3114,13 +3114,13 @@
     document.getElementById('bride-photo').src = CFG.families.bride.photo;
     applyDynamicLang();
 
-    // 1. Audio + Royal Gate Intro (shankh.mp3 -> flute cover.mp3 -> Love .mp3 from #events onward)
+    // 1. Audio + Royal Gate Intro (shankh.mp3 -> flute cover cmpress.mp3 -> Love  compress .mp3 from #events onward)
     const shankhAudio = document.getElementById('shankh-audio');
     shankhAudio.src = CFG.assets.shankhAudio;
     const bgMusic = document.getElementById('bg-music');
     bgMusic.src = CFG.assets.audio;
     const fluteMusic = document.getElementById('flute-music');
-    fluteMusic.src = CFG.assets.fluteAudio || 'Love%20.mp3';
+    fluteMusic.src = CFG.assets.fluteAudio || 'Love%20%20compress%20.mp3';
     const musicToggle = document.getElementById('music-toggle');
     const musicBars = document.getElementById('music-bars');
     const musicSlash = document.getElementById('music-muted-slash');
