@@ -3179,6 +3179,7 @@
           alt=""
           aria-hidden="true"
           loading="lazy"
+          decoding="async"
           class="dadaji-bg"
         />
 
@@ -3194,6 +3195,7 @@
                 src="dadaji/dadaji-photo.webp"
                 alt="स्व. श्री कमल किशोर जी दुबे"
                 loading="lazy"
+                decoding="async"
                 class="dadaji-photo"
               />
             </div>
@@ -3202,6 +3204,7 @@
               alt=""
               aria-hidden="true"
               loading="lazy"
+              decoding="async"
               class="dadaji-frame-img"
             />
             <!-- Petals fall from top of frame & settle permanently along bottom ledge -->
@@ -3268,6 +3271,7 @@
         background: #FFF9EF;
         display: flex;
         justify-content: center;
+        contain: layout style;
       }
 
       .dadaji-card {
@@ -3353,18 +3357,17 @@
 
       .dadaji-glow {
         position: absolute;
-        inset: 6% 8%;
+        inset: 0%;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(212, 175, 55, 0.34) 0%, rgba(197, 155, 39, 0.14) 55%, transparent 76%);
-        filter: blur(10px);
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.34) 0%, rgba(212, 175, 55, 0.18) 38%, rgba(197, 155, 39, 0.06) 62%, transparent 78%);
         z-index: 0;
         pointer-events: none;
         animation: dadajiAmbientGlow 4s ease-in-out infinite;
       }
 
       @keyframes dadajiAmbientGlow {
-        0%, 100% { opacity: 0.7; transform: scale(0.98); }
-        50% { opacity: 1; transform: scale(1.04); }
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
       }
 
       .dadaji-photo-clip {
@@ -3421,8 +3424,6 @@
         position: absolute;
         top: 6px;
         transform-origin: center;
-        will-change: transform, opacity;
-        filter: drop-shadow(0 2px 3px rgba(92, 23, 30, 0.25));
       }
 
       .dadaji-name {
@@ -5498,20 +5499,24 @@
             petal.style.transform = 'translate(0px, 0px) rotate(0deg) scale(' + sizeScale + ')';
             petal.style.opacity = '0';
 
-            petal.animate(
+            var anim = petal.animate(
               [
-                { transform: 'translate(0px, -6px) rotate(0deg) scale(' + sizeScale + ')', opacity: 0 },
-                { transform: 'translate(' + sway1 + 'px, ' + (restY * 0.35) + 'px) rotate(' + (endRot * 0.4) + 'deg) scale(' + sizeScale + ')', opacity: 1, offset: 0.25 },
-                { transform: 'translate(' + sway2 + 'px, ' + (restY * 0.72) + 'px) rotate(' + (endRot * 0.78) + 'deg) scale(' + sizeScale + ')', opacity: 1, offset: 0.68 },
-                { transform: 'translate(' + endDrift + 'px, ' + restY + 'px) rotate(' + endRot + 'deg) scale(' + sizeScale + ')', opacity: 1 }
+                { transform: 'translate3d(0px, -6px, 0) rotate(0deg) scale(' + sizeScale + ')', opacity: 0 },
+                { transform: 'translate3d(' + sway1 + 'px, ' + (restY * 0.35) + 'px, 0) rotate(' + (endRot * 0.4) + 'deg) scale(' + sizeScale + ')', opacity: 1, offset: 0.25 },
+                { transform: 'translate3d(' + sway2 + 'px, ' + (restY * 0.72) + 'px, 0) rotate(' + (endRot * 0.78) + 'deg) scale(' + sizeScale + ')', opacity: 1, offset: 0.68 },
+                { transform: 'translate3d(' + endDrift + 'px, ' + restY + 'px, 0) rotate(' + endRot + 'deg) scale(' + sizeScale + ')', opacity: 1 }
               ],
               {
                 duration: duration,
                 delay: delay,
                 easing: 'cubic-bezier(0.25, 0.55, 0.35, 1)',
-                fill: 'forwards'
+                fill: 'none'
               }
             );
+            petal.style.transform = 'translate3d(' + endDrift + 'px, ' + restY + 'px, 0) rotate(' + endRot + 'deg) scale(' + sizeScale + ')';
+            anim.onfinish = function () {
+              petal.style.opacity = '1';
+            };
           }
         }
       }
