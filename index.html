@@ -2297,10 +2297,11 @@
   <div id="global-petals" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true"></div>
 
   <!-- Intro Gate Folk Audio + Shankh + Background Audio -->
-  <audio id="gate-intro-music" src="rajasthani-folk%201.mp3" loop preload="auto"></audio>
+  <audio id="gate-intro-music" src="rajasthani-folk%20compress%20(1).mp3" loop preload="auto"></audio>
   <audio id="shankh-audio" preload="auto"></audio>
   <audio id="bg-music" loop preload="auto"></audio>
   <audio id="flute-music" loop preload="metadata"></audio>
+  <audio id="dadaji-bg-music" src="Pal%20pal%20har.mp3" loop preload="metadata"></audio>
 
   <!-- Top-Left Language Toggle (हिन्दी / English) -->
   <button id="lang-toggle-btn" type="button" onclick="toggleLanguage()" aria-label="Switch language"
@@ -4741,11 +4742,13 @@
     bgMusic.src = CFG.assets.audio;
     const fluteMusic = document.getElementById('flute-music');
     fluteMusic.src = CFG.assets.fluteAudio || 'Love%20%20compress%20.mp3';
+    const dadajiBgMusic = document.getElementById('dadaji-bg-music');
     const musicToggle = document.getElementById('music-toggle');
     const musicBars = document.getElementById('music-bars');
     const musicSlash = document.getElementById('music-muted-slash');
     let userMuted = false;
     let switchedToFlute = false;
+    let switchedToDadaji = false;
     let fadeTimer = null;
     let introFadeTimer = null;
     let introStopped = false;
@@ -4817,11 +4820,13 @@
 
     function startActiveMusic() {
       if (userMuted) return;
-      const target = switchedToFlute ? fluteMusic : bgMusic;
-      const other = switchedToFlute ? bgMusic : fluteMusic;
-      other.pause();
+      const target = switchedToDadaji ? dadajiBgMusic : (switchedToFlute ? fluteMusic : bgMusic);
+      [bgMusic, fluteMusic, dadajiBgMusic].forEach((el) => {
+        if (el && el !== target) el.pause();
+      });
+      if (!target) return;
       target.muted = false;
-      target.volume = switchedToFlute ? 0.42 : 0.4;
+      target.volume = switchedToDadaji ? 0.45 : (switchedToFlute ? 0.42 : 0.4);
       target.play().then(() => syncAudioUI(true)).catch(() => { });
     }
 
@@ -4830,7 +4835,7 @@
     }
 
     function crossfadeToFlute() {
-      if (switchedToFlute) return;
+      if (switchedToFlute || switchedToDadaji) return;
       switchedToFlute = true;
       if (userMuted) return;
 
@@ -4859,6 +4864,41 @@
       }, STEP_MS);
     }
 
+    function crossfadeToDadaji() {
+      if (switchedToDadaji || !dadajiBgMusic) return;
+      switchedToDadaji = true;
+      if (userMuted) return;
+
+      shankhAudio.pause();
+      const outgoing = [bgMusic, fluteMusic].filter((el) => el && !el.paused);
+      const fromVols = outgoing.map((el) => el.volume);
+      dadajiBgMusic.muted = false;
+      dadajiBgMusic.volume = 0;
+      dadajiBgMusic.play().then(() => syncAudioUI(true)).catch(() => { });
+
+      const STEPS = 24;
+      const STEP_MS = 50; // ~1.2s silky crossfade
+      const toVol = 0.45;
+      let step = 0;
+      if (fadeTimer) clearInterval(fadeTimer);
+      fadeTimer = setInterval(() => {
+        step++;
+        const t = Math.min(1, step / STEPS);
+        outgoing.forEach((el, idx) => {
+          el.volume = Math.max(0, fromVols[idx] * (1 - t));
+        });
+        dadajiBgMusic.volume = Math.min(toVol, toVol * t);
+        if (t >= 1) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          outgoing.forEach((el) => {
+            el.pause();
+            el.currentTime = 0;
+          });
+        }
+      }, STEP_MS);
+    }
+
     function initFamiliesAudioObserver() {
       const eventsEl = document.getElementById('events');
       if (!eventsEl) return;
@@ -4876,6 +4916,23 @@
       eventsObserver.observe(eventsEl);
     }
 
+    function initDadajiAudioObserver() {
+      const dadajiEl = document.getElementById('dadaji-tribute');
+      if (!dadajiEl) return;
+      const dadajiObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              crossfadeToDadaji();
+              dadajiObserver.unobserve(dadajiEl);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      dadajiObserver.observe(dadajiEl);
+    }
+
     // Show ON by default
     syncAudioUI(true);
 
@@ -4888,6 +4945,7 @@
         shankhAudio.pause();
         bgMusic.pause();
         fluteMusic.pause();
+        if (dadajiBgMusic) dadajiBgMusic.pause();
         syncAudioUI(false);
       } else {
         userMuted = false;
@@ -4954,6 +5012,7 @@
       initUnrollObserver();
       initDoorwayObserver();
       initFamiliesAudioObserver();
+      initDadajiAudioObserver();
 
       // Start peacock animation ONLY when user scrolls into view, and replay continuously every 12s
       (function initPeacockObserver() {
@@ -5021,7 +5080,7 @@
 
         fluteMusic.muted = true;
         fluteMusic.play().then(() => {
-          if (!switchedToFlute) {
+          if (!switchedToFlute && !switchedToDadaji) {
             fluteMusic.pause();
             fluteMusic.currentTime = 0;
           }
@@ -5029,6 +5088,19 @@
         }).catch(() => {
           fluteMusic.muted = false;
         });
+
+        if (dadajiBgMusic) {
+          dadajiBgMusic.muted = true;
+          dadajiBgMusic.play().then(() => {
+            if (!switchedToDadaji) {
+              dadajiBgMusic.pause();
+              dadajiBgMusic.currentTime = 0;
+            }
+            dadajiBgMusic.muted = false;
+          }).catch(() => {
+            dadajiBgMusic.muted = false;
+          });
+        }
 
         shankhAudio.volume = 0.75;
         shankhAudio.currentTime = 0;
@@ -6370,7 +6442,7 @@
       function pauseMainAudio() {
         pausedMainBg = false;
         bgTargets = [];
-        ['gate-intro-music', 'shankh-audio', 'bg-music', 'flute-music'].forEach(function (id) {
+        ['gate-intro-music', 'shankh-audio', 'bg-music', 'flute-music', 'dadaji-bg-music'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el && !el.paused && !el.ended) {
             el.pause();
