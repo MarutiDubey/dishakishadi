@@ -3755,7 +3755,7 @@
         position: relative;
         z-index: 10;
         background: #FFF9EF;
-        padding: 36px 22px 48px;
+        padding: 36px 22px 12px;
         color: #4A141D;
         font-family: 'Eczar', 'Noto Serif Devanagari', Georgia, serif;
         contain: layout style;
@@ -3763,7 +3763,7 @@
 
       @media (min-width: 640px) {
         .rishtey-section {
-          padding: 48px 44px 60px;
+          padding: 48px 44px 16px;
         }
       }
 
@@ -4230,6 +4230,745 @@
     </style>
 
     <!-- =======================================================
+         STEP 6.8: TIMED UNLOCK MOMENTS (Compact Strip -> Gallery)
+         ======================================================= -->
+    <section id="timed-moments" class="moments-section" aria-label="Timed Unlock Moments" data-state="locked">
+      <!-- Left & Right Repeating Floral Borders (seamless with Dadaji & Rishtey Tree) -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-20 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto;">
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-20 w-5 sm:w-9"
+        style="background-image: url('assets/border.webp'); background-repeat: repeat-y; background-size: 100% auto; transform: scaleX(-1);">
+      </div>
+
+      <div class="moments-shell">
+        <div class="moments-glow" aria-hidden="true"></div>
+        <div class="moments-sparkles" aria-hidden="true">
+          <span class="moments-sp"></span><span class="moments-sp"></span><span class="moments-sp"></span>
+          <span class="moments-sp"></span><span class="moments-sp"></span><span class="moments-sp"></span>
+        </div>
+
+        <!-- State 1: Locked Compact Horizontal Royal Strip -->
+        <div id="moments-locked" class="moments-locked">
+          <div class="moments-strip-grid">
+            <div class="moments-strip-left">
+              <img src="assets/moments-gift.webp" alt="" width="560" height="275" class="moments-gift-banner" loading="lazy" decoding="async" />
+              <h2 class="moments-heading" data-i18n="momentsLockedTitle">।। खुलने में शेष समय ।।</h2>
+              <p class="moments-note" data-i18n="momentsLockedNote">कुछ ख़ास, सही समय पर।</p>
+            </div>
+
+            <div class="moments-jharokha-row" role="timer" aria-live="off">
+              <div class="moments-jharokha">
+                <img src="assets/moments-jharokha.webp" alt="" width="300" height="471" class="moments-jharokha-img" loading="lazy" decoding="async" />
+                <span id="mt-days" class="moments-num">00</span>
+                <span class="moments-unit" data-i18n="momentsDays">दिन</span>
+              </div>
+              <img src="assets/moments-vdivider.webp" alt="" width="80" height="541" class="moments-vdiv" aria-hidden="true" loading="lazy" decoding="async" />
+              <div class="moments-jharokha">
+                <img src="assets/moments-jharokha.webp" alt="" width="300" height="471" class="moments-jharokha-img" loading="lazy" decoding="async" />
+                <span id="mt-hours" class="moments-num">00</span>
+                <span class="moments-unit" data-i18n="momentsHours">घंटे</span>
+              </div>
+              <img src="assets/moments-vdivider.webp" alt="" width="80" height="541" class="moments-vdiv" aria-hidden="true" loading="lazy" decoding="async" />
+              <div class="moments-jharokha">
+                <img src="assets/moments-jharokha.webp" alt="" width="300" height="471" class="moments-jharokha-img" loading="lazy" decoding="async" />
+                <span id="mt-mins" class="moments-num">00</span>
+                <span class="moments-unit" data-i18n="momentsMins">मिनट</span>
+              </div>
+              <img src="assets/moments-vdivider.webp" alt="" width="80" height="541" class="moments-vdiv" aria-hidden="true" loading="lazy" decoding="async" />
+              <div class="moments-jharokha">
+                <img src="assets/moments-jharokha.webp" alt="" width="300" height="471" class="moments-jharokha-img" loading="lazy" decoding="async" />
+                <span id="mt-secs" class="moments-num">00</span>
+                <span class="moments-unit" data-i18n="momentsSecs">सेकंड</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- State 2: Unlocked Dynamic Moments Gallery (expands smoothly on unlock) -->
+        <div id="moments-unlocked" class="moments-unlocked" aria-hidden="true">
+          <div class="moments-unlocked-inner">
+            <h2 class="moments-heading moments-heading--open" data-i18n="momentsUnlockedTitle">कुछ अनमोल पल</h2>
+            <p class="moments-sub" data-i18n="momentsUnlockedSub">जल्द ही यहाँ ख़ास पल जोड़े जाएँगे।</p>
+
+            <!-- Add real moment photos here later inside #moments-track -->
+            <div class="moments-carousel-wrap">
+              <button type="button" id="moments-prev" class="moments-nav moments-nav--prev" aria-label="Previous photo" hidden>‹</button>
+              <div id="moments-track" class="moments-track" tabindex="0"></div>
+              <button type="button" id="moments-next" class="moments-nav moments-nav--next" aria-label="Next photo" hidden>›</button>
+            </div>
+
+            <div id="moments-dots" class="moments-dots" role="tablist" aria-label="Photo pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-screen Moments Lightbox -->
+    <div id="moments-lightbox" class="moments-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" id="mlb-close" class="mlb-btn mlb-close" aria-label="Close">×</button>
+      <button type="button" id="mlb-prev" class="mlb-btn mlb-prev" aria-label="Previous">‹</button>
+      <div class="mlb-stage">
+        <img id="mlb-img" src="" alt="" class="mlb-img" />
+        <p id="mlb-caption" class="mlb-caption"></p>
+      </div>
+      <button type="button" id="mlb-next" class="mlb-btn mlb-next" aria-label="Next">›</button>
+    </div>
+
+    <style>
+      .moments-section {
+        position: relative;
+        padding: 0 20px 10px;
+        background: #FFF9EF;
+        overflow: hidden;
+      }
+
+      @media (min-width: 640px) {
+        .moments-section {
+          padding: 0 36px 14px;
+        }
+      }
+
+      .moments-shell {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 1200 / 514;
+        margin: 0 auto;
+        padding: 3.5% 4.5%;
+        border-radius: 0;
+        background: #FFF9EF url('assets/moments-card-bg.webp') center / 100% 100% no-repeat;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .moments-section[data-state="unlocked"] {
+        padding: 16px 12px 20px;
+      }
+
+      .moments-section[data-state="unlocked"] .moments-shell {
+        aspect-ratio: auto;
+        max-width: 520px;
+        padding: 26px 20px 24px;
+        background: linear-gradient(180deg, #FFFBF3 0%, #FFF6E6 100%);
+        border: 1.5px solid #C59B27;
+        border-radius: 14px;
+        box-shadow:
+          0 0 0 3px #FFF9EF inset,
+          0 0 0 4px rgba(197, 155, 39, 0.42) inset,
+          0 12px 28px rgba(110, 30, 43, 0.14);
+      }
+
+      .moments-glow {
+        position: absolute;
+        inset: -30%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(232, 196, 94, 0.52) 0%, rgba(232, 196, 94, 0) 62%);
+        opacity: 0;
+        transform: scale(0.75);
+        z-index: 3;
+      }
+
+      .moments-section.is-revealing .moments-glow {
+        animation: momentsGlowBurst 1.4s ease-out forwards;
+      }
+
+      .moments-sparkles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .moments-sp {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: radial-gradient(circle, #FFF8DC 0%, #C59B27 70%, transparent 100%);
+        opacity: 0;
+      }
+
+      .moments-sp:nth-child(1) { left: 16%; top: 32%; }
+      .moments-sp:nth-child(2) { left: 34%; top: 20%; }
+      .moments-sp:nth-child(3) { left: 52%; top: 14%; }
+      .moments-sp:nth-child(4) { left: 70%; top: 24%; }
+      .moments-sp:nth-child(5) { left: 84%; top: 36%; }
+      .moments-sp:nth-child(6) { left: 48%; top: 52%; }
+
+      .moments-section.is-revealing .moments-sp {
+        animation: momentsSparkle 1.2s ease-out forwards;
+      }
+
+      @keyframes momentsGlowBurst {
+        0% { opacity: 0; transform: scale(0.7); }
+        35% { opacity: 0.95; transform: scale(1.08); }
+        100% { opacity: 0; transform: scale(1.25); }
+      }
+
+      @keyframes momentsSparkle {
+        0% { opacity: 0; transform: translateY(8px) scale(0.4); }
+        35% { opacity: 1; transform: translateY(-6px) scale(1.25); }
+        100% { opacity: 0; transform: translateY(-24px) scale(0.6); }
+      }
+
+      /* State 1: Compact Horizontal Strip (matches reference image) */
+      .moments-locked {
+        position: relative;
+        z-index: 2;
+        transition: opacity 0.65s ease, transform 0.65s ease, max-height 0.7s ease;
+        max-height: 240px;
+        opacity: 1;
+      }
+
+      .moments-section[data-state="unlocked"] .moments-locked {
+        opacity: 0;
+        transform: scale(0.96);
+        max-height: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .moments-strip-grid {
+        display: grid;
+        grid-template-columns: 37% minmax(0, 1fr);
+        align-items: center;
+        gap: 6px;
+      }
+
+      @media (min-width: 520px) {
+        .moments-strip-grid {
+          grid-template-columns: 38% minmax(0, 1fr);
+          gap: 12px;
+        }
+      }
+
+      .moments-strip-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 2px;
+      }
+
+      .moments-gift-banner {
+        display: block;
+        width: min(86%, 135px);
+        height: auto;
+        margin: 0 auto 2px;
+        pointer-events: none;
+      }
+
+      .moments-heading {
+        margin: 0 0 2px;
+        font-family: 'Yatra One', 'Playfair Display', Georgia, serif;
+        font-size: clamp(10.5px, 3.1vw, 19px);
+        font-weight: 400;
+        color: #6E1E2B;
+        line-height: 1.18;
+        letter-spacing: 0.01em;
+      }
+
+      html[lang="en"] .moments-heading {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        font-size: clamp(9.5px, 2.7vw, 15.5px);
+      }
+
+      .moments-note {
+        margin: 0;
+        font-size: clamp(8.5px, 2.3vw, 12.5px);
+        font-weight: 600;
+        color: #6E1E2B;
+        line-height: 1.2;
+      }
+
+      .moments-jharokha-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1fr) 6px minmax(0, 1fr) 6px minmax(0, 1fr);
+        gap: 1px;
+        align-items: center;
+        width: 100%;
+      }
+
+      @media (min-width: 520px) {
+        .moments-jharokha-row {
+          grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr);
+          gap: 2px;
+        }
+      }
+
+      .moments-vdiv {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 62px;
+        object-fit: contain;
+        opacity: 0.92;
+        pointer-events: none;
+      }
+
+      .moments-jharokha {
+        position: relative;
+        aspect-ratio: 300 / 471;
+        width: 100%;
+      }
+
+      .moments-jharokha-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .moments-num {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        top: 59%;
+        transform: translateY(-50%);
+        text-align: center;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(15px, 4.7vw, 31px);
+        font-weight: 700;
+        color: #6E1E2B;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .moments-unit {
+        position: absolute;
+        z-index: 3;
+        left: 8%;
+        right: 8%;
+        top: 96%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: #4A181F;
+        font-size: clamp(7.5px, 2.15vw, 11.5px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      /* State 2: Dynamic Expandable Unlocked Gallery */
+      .moments-unlocked {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.15s;
+      }
+
+      .moments-section[data-state="unlocked"] .moments-unlocked {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .moments-unlocked-inner {
+        overflow: hidden;
+      }
+
+      .moments-heading--open {
+        font-size: clamp(20px, 5.4vw, 25px);
+        margin-top: 2px;
+      }
+
+      .moments-sub {
+        margin: 4px 0 14px;
+        font-size: 12px;
+        color: #9E6B1E;
+        font-weight: 600;
+      }
+
+      .moments-carousel-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .moments-track {
+        display: flex;
+        width: 100%;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 2px 2px 6px;
+      }
+
+      .moments-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .moments-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+        margin: 0;
+        cursor: pointer;
+      }
+
+      .moments-mat {
+        padding: 9px;
+        border-radius: 10px;
+        border: 1.5px solid #C59B27;
+        background: #FFF9EF;
+        box-shadow: 0 6px 18px rgba(110, 30, 43, 0.12);
+      }
+
+      .moments-photo {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 6px;
+        background: #F4E8D4;
+      }
+
+      .moments-caption {
+        margin: 9px 4px 2px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #6E1E2B;
+        line-height: 1.4;
+      }
+
+      .moments-nav {
+        display: none;
+        position: absolute;
+        top: 42%;
+        z-index: 3;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid #C59B27;
+        background: rgba(255, 249, 239, 0.94);
+        color: #6E1E2B;
+        font-size: 22px;
+        line-height: 1;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      .moments-nav--prev { left: 6px; }
+      .moments-nav--next { right: 6px; }
+
+      @media (min-width: 520px) {
+        .moments-nav { display: inline-flex; }
+      }
+
+      .moments-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin: 10px 0 4px;
+      }
+
+      .moments-dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1px solid #C59B27;
+        background: transparent;
+        cursor: pointer;
+        transition: width 0.25s ease, background-color 0.25s ease;
+      }
+
+      .moments-dot.is-active {
+        width: 20px;
+        background: #6E1E2B;
+        border-color: #6E1E2B;
+      }
+
+      /* Fullscreen Lightbox */
+      .moments-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(28, 10, 14, 0.92);
+        padding: 18px;
+        backdrop-filter: blur(4px);
+      }
+
+      .moments-lightbox[hidden] { display: none; }
+
+      .mlb-stage {
+        max-width: min(92vw, 480px);
+        max-height: 84dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .mlb-img {
+        max-width: 100%;
+        max-height: 74dvh;
+        border-radius: 10px;
+        border: 1.5px solid #C59B27;
+        background: #FFF9EF;
+        padding: 5px;
+        object-fit: contain;
+      }
+
+      .mlb-caption {
+        margin: 10px 0 0;
+        color: #FFF9EF;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .mlb-btn {
+        position: fixed;
+        z-index: 82;
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        border: 1px solid rgba(232, 196, 94, 0.65);
+        background: rgba(110, 30, 43, 0.85);
+        color: #FFF9EF;
+        font-size: 26px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .mlb-close { top: 14px; right: 14px; }
+      .mlb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+      .mlb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .moments-glow, .moments-sp { animation: none !important; opacity: 0 !important; }
+        .moments-locked, .moments-unlocked, .moments-dot { transition: none !important; }
+      }
+    </style>
+
+    <script>
+      (function initTimedMoments() {
+        var TARGET_MS = new Date('2027-01-31T05:30:00+05:30').getTime();
+        var section = document.getElementById('timed-moments');
+        if (!section) return;
+
+        var params = new URLSearchParams(window.location.search);
+        var previewMode = params.get('preview'); // 'unlocked' | 'countdown'
+        if (previewMode === 'countdown') {
+          TARGET_MS = Date.now() + 10500; // 10-second owner test
+        }
+
+        var lockedEl = document.getElementById('moments-locked');
+        var unlockedEl = document.getElementById('moments-unlocked');
+        var dEl = document.getElementById('mt-days');
+        var hEl = document.getElementById('mt-hours');
+        var mEl = document.getElementById('mt-mins');
+        var sEl = document.getElementById('mt-secs');
+        var track = document.getElementById('moments-track');
+        var dotsWrap = document.getElementById('moments-dots');
+        var prevBtn = document.getElementById('moments-prev');
+        var nextBtn = document.getElementById('moments-next');
+        var slides = track ? Array.prototype.slice.call(track.querySelectorAll('.moments-slide')) : [];
+        var photosLoaded = false;
+        var isUnlocked = false;
+        var timerId = null;
+        var currentIdx = 0;
+
+        // Simple View mirrors (if present in index.html)
+        var simpleLocked = document.getElementById('simple-moments-locked');
+        var simpleUnlocked = document.getElementById('simple-moments-unlocked');
+        var simpleTimerText = document.getElementById('simple-moments-timer');
+
+        function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+        function loadMomentPhotos() {
+          if (photosLoaded) return;
+          photosLoaded = true;
+          section.querySelectorAll('img[data-src]').forEach(function (img) {
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+          });
+          if (simpleUnlocked) {
+            simpleUnlocked.querySelectorAll('img[data-src]').forEach(function (img) {
+              img.src = img.getAttribute('data-src');
+              img.removeAttribute('data-src');
+            });
+          }
+        }
+
+        function setSimpleState(open) {
+          if (simpleLocked) simpleLocked.hidden = open;
+          if (simpleUnlocked) simpleUnlocked.hidden = !open;
+        }
+
+        function unlockMoments(animate) {
+          if (isUnlocked) return;
+          isUnlocked = true;
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          loadMomentPhotos();
+          if (animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            section.classList.add('is-revealing');
+          }
+          section.setAttribute('data-state', 'unlocked');
+          if (lockedEl) lockedEl.setAttribute('aria-hidden', 'true');
+          if (unlockedEl) unlockedEl.setAttribute('aria-hidden', 'false');
+          setSimpleState(true);
+        }
+
+        function tick() {
+          var diff = TARGET_MS - Date.now();
+          if (diff <= 0) {
+            if (dEl) dEl.textContent = '00';
+            if (hEl) hEl.textContent = '00';
+            if (mEl) mEl.textContent = '00';
+            if (sEl) sEl.textContent = '00';
+            unlockMoments(true);
+            return;
+          }
+          // Preload photos only when within 2 minutes of unlocking
+          if (diff <= 120000) loadMomentPhotos();
+
+          var days = Math.floor(diff / 86400000);
+          var hrs = Math.floor((diff % 86400000) / 3600000);
+          var mins = Math.floor((diff % 3600000) / 60000);
+          var secs = Math.floor((diff % 60000) / 1000);
+          if (dEl) dEl.textContent = pad2(days);
+          if (hEl) hEl.textContent = pad2(hrs);
+          if (mEl) mEl.textContent = pad2(mins);
+          if (sEl) sEl.textContent = pad2(secs);
+          if (simpleTimerText) {
+            simpleTimerText.textContent = pad2(days) + ' दिन · ' + pad2(hrs) + ' घंटे · ' + pad2(mins) + ' मिनट · ' + pad2(secs) + ' सेकंड';
+          }
+        }
+
+        // Build pagination dots
+        if (dotsWrap && slides.length) {
+          slides.forEach(function (_, i) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'moments-dot' + (i === 0 ? ' is-active' : '');
+            btn.setAttribute('aria-label', 'Photo ' + (i + 1));
+            btn.addEventListener('click', function () {
+              goToSlide(i);
+            });
+            dotsWrap.appendChild(btn);
+          });
+        }
+
+        function setActiveDot(idx) {
+          currentIdx = idx;
+          if (!dotsWrap) return;
+          dotsWrap.querySelectorAll('.moments-dot').forEach(function (d, i) {
+            d.classList.toggle('is-active', i === idx);
+          });
+        }
+
+        function goToSlide(idx) {
+          if (!track || !slides.length) return;
+          var targetIdx = (idx + slides.length) % slides.length;
+          track.scrollTo({ left: slides[targetIdx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+          setActiveDot(targetIdx);
+        }
+
+        if (track && slides.length) {
+          var scrollTimer = null;
+          track.addEventListener('scroll', function () {
+            if (scrollTimer) clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(function () {
+              var width = track.clientWidth || 1;
+              var idx = Math.round(track.scrollLeft / width);
+              setActiveDot(Math.max(0, Math.min(slides.length - 1, idx)));
+            }, 80);
+          }, { passive: true });
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(currentIdx - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(currentIdx + 1); });
+
+        // Lightbox with swipe next/prev
+        var lb = document.getElementById('moments-lightbox');
+        var lbImg = document.getElementById('mlb-img');
+        var lbCap = document.getElementById('mlb-caption');
+        var lbClose = document.getElementById('mlb-close');
+        var lbPrev = document.getElementById('mlb-prev');
+        var lbNext = document.getElementById('mlb-next');
+        var lbIdx = 0;
+
+        function showLightbox(idx) {
+          if (!lb || !lbImg || !slides.length) return;
+          loadMomentPhotos();
+          lbIdx = (idx + slides.length) % slides.length;
+          var img = slides[lbIdx].querySelector('img');
+          var cap = slides[lbIdx].querySelector('figcaption');
+          lbImg.src = img ? (img.currentSrc || img.src || img.getAttribute('data-src')) : '';
+          lbImg.alt = img ? img.alt : '';
+          if (lbCap) lbCap.textContent = cap ? cap.textContent : '';
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          if (!lb) return;
+          lb.hidden = true;
+          document.body.style.overflow = '';
+        }
+
+        slides.forEach(function (fig, i) {
+          fig.addEventListener('click', function () { showLightbox(i); });
+        });
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lbPrev) lbPrev.addEventListener('click', function () { showLightbox(lbIdx - 1); });
+        if (lbNext) lbNext.addEventListener('click', function () { showLightbox(lbIdx + 1); });
+        if (lb) {
+          lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+          var touchX = 0;
+          lb.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+          lb.addEventListener('touchend', function (e) {
+            var dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 45) showLightbox(lbIdx + (dx < 0 ? 1 : -1));
+          }, { passive: true });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (!lb || lb.hidden) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') showLightbox(lbIdx - 1);
+          if (e.key === 'ArrowRight') showLightbox(lbIdx + 1);
+        });
+
+        // Boot state
+        if (previewMode === 'unlocked' || Date.now() >= TARGET_MS) {
+          unlockMoments(false);
+        } else {
+          setSimpleState(false);
+          tick();
+          timerId = setInterval(tick, 1000);
+        }
+      })();
+    </script>
+
+    <!-- =======================================================
          STEP 7: THANK YOU FOOTER (Night Palace Arch + Lotus Pond)
          ======================================================= -->
     <footer id="site-footer"
@@ -4327,6 +5066,19 @@
         portalHint: '↓ द्वार खोलने के लिए स्क्रॉल या टैप करें ↓',
         portalPreviewBtn: 'द्वार खोलें / देखें',
         easyReadBtn: 'साफ़ पढ़ें',
+        momentsLockedTitle: '।। खुलने में शेष समय ।।',
+        momentsLockedNote: 'कुछ ख़ास, सही समय पर।',
+        momentsDays: 'दिन',
+        momentsHours: 'घंटे',
+        momentsMins: 'मिनट',
+        momentsSecs: 'सेकंड',
+        momentsUnlockedTitle: 'कुछ अनमोल पल',
+        momentsUnlockedSub: 'जल्द ही यहाँ ख़ास पल जोड़े जाएँगे।',
+        momentsCap1: 'एक सुनहरी मुस्कान, दिल से।',
+        momentsCap2: 'हर पल की अपनी मिठास।',
+        momentsCap3: 'यादों की खूबसूरत झलक।',
+        momentsCap4: 'खुशियों के रंग, अपनों के संग।',
+        momentsCap5: 'सदा साथ रहने वाली यादें।',
         cdDays: 'दिन',
         cdHours: 'घंटे',
         cdMins: 'मिनट',
@@ -4381,6 +5133,19 @@
         portalHint: '↓ Scroll to open the doors ↓',
         portalPreviewBtn: 'Tap to open / preview',
         easyReadBtn: 'Easy Read',
+        momentsLockedTitle: 'TIME UNTIL REVEAL',
+        momentsLockedNote: 'Something special, at the right moment.',
+        momentsDays: 'DAYS',
+        momentsHours: 'HOURS',
+        momentsMins: 'MINUTES',
+        momentsSecs: 'SECONDS',
+        momentsUnlockedTitle: 'Cherished Moments',
+        momentsUnlockedSub: 'Special moments will be added here soon.',
+        momentsCap1: 'A golden smile, straight from the heart.',
+        momentsCap2: 'Every moment carries its own sweetness.',
+        momentsCap3: 'A timeless glimpse of warm memories.',
+        momentsCap4: 'Colors of joy, shared with loved ones.',
+        momentsCap5: 'Memories that stay forever close.',
         cdDays: 'Days',
         cdHours: 'Hours',
         cdMins: 'Minutes',
@@ -5977,6 +6742,18 @@
       <h2
         style="font-family:'Yatra One',serif;font-size:25px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">
         संपर्क (कॉल करने हेतु टैप करें)</h2>
+      <div id="simple-moments-box" style="margin:22px 0;padding:16px;border:1.5px solid #C59B27;border-radius:12px;background:#FFF9EF;">
+        <div id="simple-moments-locked">
+          <h2 style="font-family:'Yatra One',serif;font-size:23px;font-weight:400;color:#6E1E2B;margin:0 0 6px;">।। खुलने में शेष समय ।।</h2>
+          <p id="simple-moments-timer" style="font-size:20px;font-weight:700;color:#6E1E2B;margin:0 0 6px;">-- दिन · -- घंटे · -- मिनट · -- सेकंड</p>
+          <p style="font-size:17px;color:#5C171E;margin:0;">कुछ ख़ास, सही समय पर।</p>
+        </div>
+        <div id="simple-moments-unlocked" hidden>
+          <h2 style="font-family:'Yatra One',serif;font-size:23px;font-weight:400;color:#6E1E2B;margin:0 0 6px;">कुछ अनमोल पल</h2>
+          <p style="font-size:17px;color:#5C171E;margin:0;">जल्द ही यहाँ ख़ास पल जोड़े जाएँगे।</p>
+        </div>
+      </div>
+
       <div style="display:flex;flex-wrap:wrap;gap:12px;">
         <a href="tel:9303229587"
           style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9303229587</a>
