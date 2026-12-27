@@ -1022,18 +1022,20 @@
     .carriage.isUpNext .carriageBody,
     .carriage.isLive .carriageBody {
       filter:
-        drop-shadow(0 0 18px rgba(255, 218, 112, 0.78))
-        drop-shadow(0 0 38px rgba(212, 175, 55, 0.52));
+        drop-shadow(0 0 18px rgba(255, 218, 112, 0.78)) drop-shadow(0 0 38px rgba(212, 175, 55, 0.52));
     }
 
     @keyframes upNextGlow {
-      0%, 100% {
+
+      0%,
+      100% {
         box-shadow:
           0 0 0 1.5px rgba(255, 240, 190, 0.7),
           0 0 24px rgba(244, 213, 122, 0.65),
           0 0 44px rgba(212, 175, 55, 0.42),
           inset 0 0 20px rgba(244, 213, 122, 0.25);
       }
+
       50% {
         box-shadow:
           0 0 0 2.5px rgba(255, 248, 214, 0.95),
@@ -1044,11 +1046,21 @@
     }
 
     @keyframes upNextDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.75); opacity: 0.55; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(0.75);
+        opacity: 0.55;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .upNext::before,
       .carriage.isUpNext .panel,
       .carriage.isLive .panel {
@@ -1235,31 +1247,38 @@
         transform: translate3d(-10px, -18vh, 0) rotate(-7deg) scale(0.92);
         opacity: 0;
       }
+
       7% {
         transform: translate3d(4px, 4vh, 0) rotate(-2deg) scale(0.98);
         opacity: 1;
       }
+
       28% {
         transform: translate3d(16px, 26vh, 0) rotate(4deg) scale(1);
         opacity: 1;
       }
+
       42% {
         transform: translate3d(-8px, 34vh, 0) rotate(-2.5deg) scale(1.03);
         opacity: 1;
       }
+
       62% {
         transform: translate3d(8px, 36vh, 0) rotate(2deg) scale(1.03);
         opacity: 1;
       }
+
       86% {
         transform: translate3d(-16px, 84vh, 0) rotate(-6deg) scale(0.98);
         opacity: 0.92;
       }
+
       100% {
         transform: translate3d(10px, 118vh, 0) rotate(5deg) scale(0.92);
         opacity: 0;
       }
     }
+
     .manthan-petal {
       position: fixed;
       top: 0;
@@ -1276,14 +1295,17 @@
       filter: drop-shadow(0 12px 24px rgba(110, 30, 43, 0.28));
       will-change: transform, opacity;
     }
+
     .manthan-petal.is-drifting {
       animation: manthanPetalDrift 12s cubic-bezier(0.37, 0, 0.63, 1) forwards;
     }
+
     @media (min-width: 640px) {
       .manthan-petal {
         width: 245px;
       }
     }
+
     @media (prefers-reduced-motion: reduce) {
       .manthan-petal.is-drifting {
         animation: none;
@@ -1753,25 +1775,23 @@
       --shine: 0;
       --art: 0.25;
       --info: 0;
-      --arch-clip: polygon(
-        9.63% 100.00%, 9.63% 41.32%, 9.82% 41.04%, 10.01% 39.96%, 10.65% 39.54%,
-        11.35% 38.75%, 11.80% 37.58%, 11.67% 35.81%, 10.01% 32.17%, 9.38% 30.11%,
-        9.31% 28.66%, 9.69% 27.22%, 10.46% 25.96%, 11.03% 25.35%, 12.18% 24.46%,
-        12.88% 24.09%, 14.16% 23.58%, 15.11% 23.34%, 16.45% 23.16%, 17.92% 23.16%,
-        18.05% 23.06%, 17.98% 21.71%, 18.49% 20.03%, 19.71% 18.49%, 21.17% 17.51%,
-        22.70% 16.85%, 24.62% 16.48%, 26.34% 16.43%, 28.89% 16.81%, 29.27% 15.55%,
-        29.85% 14.52%, 30.93% 13.40%, 32.53% 12.37%, 34.31% 11.76%, 35.91% 11.53%,
-        37.37% 11.53%, 38.58% 11.67%, 40.94% 12.37%, 41.65% 11.06%, 43.18% 9.76%,
-        45.09% 8.96%, 47.83% 8.26%, 49.94% 7.42%, 51.34% 8.03%, 54.97% 9.01%,
-        56.57% 9.66%, 57.53% 10.27%, 58.10% 10.83%, 58.99% 12.37%, 60.71% 11.81%,
-        62.50% 11.53%, 64.09% 11.53%, 65.18% 11.67%, 67.35% 12.37%, 68.94% 13.35%,
-        69.83% 14.24%, 70.34% 14.94%, 71.05% 16.81%, 73.60% 16.43%, 75.26% 16.48%,
-        77.30% 16.90%, 78.83% 17.55%, 80.36% 18.63%, 81.31% 19.84%, 81.89% 21.48%,
-        81.89% 23.11%, 82.97% 23.11%, 84.82% 23.34%, 85.78% 23.58%, 87.05% 24.09%,
-        87.88% 24.56%, 88.97% 25.44%, 89.60% 26.14%, 90.24% 27.31%, 90.56% 28.43%,
-        90.50% 30.30%, 90.05% 31.79%, 88.33% 35.48%, 88.07% 37.25%, 88.46% 38.52%,
-        89.03% 39.31%, 89.92% 40.06%, 89.99% 40.76%, 90.37% 41.60%, 90.31% 100.00%
-      );
+      --arch-clip: polygon(9.63% 100.00%, 9.63% 41.32%, 9.82% 41.04%, 10.01% 39.96%, 10.65% 39.54%,
+          11.35% 38.75%, 11.80% 37.58%, 11.67% 35.81%, 10.01% 32.17%, 9.38% 30.11%,
+          9.31% 28.66%, 9.69% 27.22%, 10.46% 25.96%, 11.03% 25.35%, 12.18% 24.46%,
+          12.88% 24.09%, 14.16% 23.58%, 15.11% 23.34%, 16.45% 23.16%, 17.92% 23.16%,
+          18.05% 23.06%, 17.98% 21.71%, 18.49% 20.03%, 19.71% 18.49%, 21.17% 17.51%,
+          22.70% 16.85%, 24.62% 16.48%, 26.34% 16.43%, 28.89% 16.81%, 29.27% 15.55%,
+          29.85% 14.52%, 30.93% 13.40%, 32.53% 12.37%, 34.31% 11.76%, 35.91% 11.53%,
+          37.37% 11.53%, 38.58% 11.67%, 40.94% 12.37%, 41.65% 11.06%, 43.18% 9.76%,
+          45.09% 8.96%, 47.83% 8.26%, 49.94% 7.42%, 51.34% 8.03%, 54.97% 9.01%,
+          56.57% 9.66%, 57.53% 10.27%, 58.10% 10.83%, 58.99% 12.37%, 60.71% 11.81%,
+          62.50% 11.53%, 64.09% 11.53%, 65.18% 11.67%, 67.35% 12.37%, 68.94% 13.35%,
+          69.83% 14.24%, 70.34% 14.94%, 71.05% 16.81%, 73.60% 16.43%, 75.26% 16.48%,
+          77.30% 16.90%, 78.83% 17.55%, 80.36% 18.63%, 81.31% 19.84%, 81.89% 21.48%,
+          81.89% 23.11%, 82.97% 23.11%, 84.82% 23.34%, 85.78% 23.58%, 87.05% 24.09%,
+          87.88% 24.56%, 88.97% 25.44%, 89.60% 26.14%, 90.24% 27.31%, 90.56% 28.43%,
+          90.50% 30.30%, 90.05% 31.79%, 88.33% 35.48%, 88.07% 37.25%, 88.46% 38.52%,
+          89.03% 39.31%, 89.92% 40.06%, 89.99% 40.76%, 90.37% 41.60%, 90.31% 100.00%);
     }
 
     .portal {
@@ -2196,8 +2216,8 @@
       white-space: nowrap;
     }
 
-    .hosts-grid-left > div,
-    .hosts-grid-right > div {
+    .hosts-grid-left>div,
+    .hosts-grid-right>div {
       white-space: nowrap;
     }
 
@@ -2252,14 +2272,17 @@
       .hosts-card {
         padding: 38px 26px 72px;
       }
+
       .hosts-grid-2col,
       .hosts-grid-row {
         grid-template-columns: 1fr 10px 1fr;
         gap: 2px 0;
       }
+
       .hosts-wing {
         width: 28px;
       }
+
       .hosts-names {
         font-size: clamp(9.5px, 2.75vw, 11.2px);
         line-height: 1.68;
@@ -2289,7 +2312,8 @@
   <a id="patrika-download-btn" href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
     aria-label="Download wedding patrika PDF"
     class="fixed left-[43%] top-3 z-[45] flex min-h-[38px] -translate-x-1/2 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-white/40 bg-peacock px-2.5 py-1.5 text-[10.5px] font-semibold tracking-wide text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-1/2 sm:top-4 sm:min-h-[44px] sm:gap-1.5 sm:px-4 sm:text-xs">
-    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
       <polyline points="7 10 12 15 17 10" />
       <line x1="12" y1="15" x2="12" y2="3" />
@@ -2300,7 +2324,8 @@
   <!-- Top-Right: Add to Home Screen Install Button (Hindi) -->
   <button id="pwa-install-btn" type="button"
     style="position:fixed;right:12px;top:12px;z-index:45;display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 9px;border-radius:999px;background:linear-gradient(135deg,#6E1E2B 0%,#4E121C 100%);border:1.5px solid #E8C45E;color:#FFF3DC;font-size:10px;font-weight:600;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,0.3),0 0 10px rgba(212,175,55,0.28);cursor:pointer;">
-    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3v12" />
       <path d="m7 10 5 5 5-5" />
       <path d="M5 21h14" />
@@ -2309,16 +2334,19 @@
   </button>
 
   <!-- Bottom-Left: Simple Text Mode Toggle (Spectacles SVG icon + label) -->
-  <button id="simple-mode-toggle" type="button" aria-label="बड़े अक्षरों में सरल पाठ देखें" title="बड़े अक्षरों में सरल पाठ देखें"
+  <button id="simple-mode-toggle" type="button" aria-label="बड़े अक्षरों में सरल पाठ देखें"
+    title="बड़े अक्षरों में सरल पाठ देखें"
     class="fixed left-3 bottom-3 z-[55] flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/40 bg-peacock px-3 text-white shadow-lg transition hover:bg-peacock-dark focus:outline-none focus:ring-2 focus:ring-gold sm:left-4 sm:bottom-4 sm:h-11 sm:px-3.5">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
       <circle cx="6.5" cy="14" r="3.5" />
       <circle cx="17.5" cy="14" r="3.5" />
       <path d="M10 14c1-1.2 3-1.2 4 0" />
       <path d="M3 13.5 4.8 7.5A1.8 1.8 0 0 1 6.5 6.3H7" />
       <path d="M21 13.5 19.2 7.5A1.8 1.8 0 0 0 17.5 6.3H17" />
     </svg>
-    <span data-i18n="easyReadBtn" class="whitespace-nowrap text-[11px] font-semibold tracking-wide sm:text-xs">साफ़ पढ़ें</span>
+    <span data-i18n="easyReadBtn" class="whitespace-nowrap text-[11px] font-semibold tracking-wide sm:text-xs">साफ़
+      पढ़ें</span>
   </button>
 
   <!-- Bottom-Right: Floating Circular Teal Audio Toggle (Music ON by default) -->
@@ -2408,7 +2436,8 @@
     <button id="skip-gate-btn" type="button" hidden aria-label="Skip opening animation"
       style="position:fixed;top:14px;right:14px;z-index:90;display:none;align-items:center;gap:4px;min-height:38px;padding:6px 14px;border-radius:999px;background:rgba(78,18,28,0.82);border:1.5px solid #F2D27A;color:#FFF5DF;font-size:12px;font-weight:600;letter-spacing:0.03em;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,0.35);cursor:pointer;">
       <span id="skip-gate-label">स्किप</span>
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m9 18 6-6-6-6" />
       </svg>
     </button>
@@ -2543,7 +2572,8 @@
                   <span class="reveal-time" data-i18n="doorTime">दोपहर 12:00 से 2:00 बजे तक</span>
                   <span class="reveal-venue">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                      <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                     </svg>
                     <span data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
                   </span>
@@ -2552,12 +2582,15 @@
 
               <!-- Inner Clipped Scalloped Arch Area with 3D Swinging Peacock Doors -->
               <div class="portal-inner-mask">
-                <img class="door door--l" src="assets/door-panel-left.webp" alt="" width="880" height="1202" aria-hidden="true" draggable="false" decoding="async" />
-                <img class="door door--r" src="assets/door-panel-right.webp" alt="" width="880" height="1202" aria-hidden="true" draggable="false" decoding="async" />
+                <img class="door door--l" src="assets/door-panel-left.webp" alt="" width="880" height="1202"
+                  aria-hidden="true" draggable="false" decoding="async" />
+                <img class="door door--r" src="assets/door-panel-right.webp" alt="" width="880" height="1202"
+                  aria-hidden="true" draggable="false" decoding="async" />
               </div>
 
               <!-- Static Carved Wooden Scalloped Chaukhat Frame + Brass Hinges (bottom open) -->
-              <img class="portal-frame-overlay" src="assets/door-frame-wood.webp" alt="" width="880" height="1202" aria-hidden="true" draggable="false" decoding="async" />
+              <img class="portal-frame-overlay" src="assets/door-frame-wood.webp" alt="" width="880" height="1202"
+                aria-hidden="true" draggable="false" decoding="async" />
             </div>
 
             <!-- Event Info Revealed Smoothly Underneath as Doors Open -->
@@ -2570,7 +2603,8 @@
               </p>
               <p class="room-venue">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                 </svg>
                 <span data-ws-field="venue" data-i18n="doorVenue">परशुराम मंदिर परिसर</span>
               </p>
@@ -2741,16 +2775,12 @@
       </div>
 
       <!-- Top Peacocks (Animated on scroll, continuous loop) + Palace Medallion Crown -->
-      <div id="peacock-stage" class="relative z-10 mx-auto flex h-[165px] w-full max-w-2xl items-center justify-center px-2 sm:h-[215px]">
-        <iframe
-          id="peacock-iframe"
-          data-src="royal-peacock%20zip/index.html"
-          title="Royal Rajasthani Peacocks Animation"
-          scrolling="no"
-          allowtransparency="true"
+      <div id="peacock-stage"
+        class="relative z-10 mx-auto flex h-[165px] w-full max-w-2xl items-center justify-center px-2 sm:h-[215px]">
+        <iframe id="peacock-iframe" data-src="royal-peacock%20zip/index.html"
+          title="Royal Rajasthani Peacocks Animation" scrolling="no" allowtransparency="true"
           class="pointer-events-none absolute inset-0 h-full w-full overflow-hidden border-0 bg-transparent"
-          style="border: 0; background: transparent;"
-        ></iframe>
+          style="border: 0; background: transparent;"></iframe>
         <img src="assets/medallion.webp" alt="" aria-hidden="true" loading="lazy"
           class="relative z-10 w-28 drop-shadow-sm sm:w-36 md:w-40" />
       </div>
@@ -2831,15 +2861,9 @@
 
       <!-- Bottom Elephants Ornament (Gilded Looping Animation) -->
       <div class="reveal relative z-10 mx-auto mt-10 flex w-full max-w-xl justify-center px-4">
-        <iframe
-          src="gilded-/index.html"
-          title="Royal Rajasthani Elephants Animation"
-          loading="lazy"
-          scrolling="no"
+        <iframe src="gilded-/index.html" title="Royal Rajasthani Elephants Animation" loading="lazy" scrolling="no"
           class="pointer-events-none block h-[210px] w-full overflow-hidden border-0 bg-transparent sm:h-[260px]"
-          style="border: 0; background: transparent;"
-          allowtransparency="true"
-        ></iframe>
+          style="border: 0; background: transparent;" allowtransparency="true"></iframe>
       </div>
     </section>
 
@@ -2983,7 +3007,8 @@
               </button>
               <button id="share-invite-btn" type="button" aria-label="Share invitation link on WhatsApp"
                 class="flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-gold bg-[#FFF8EE] px-3 py-3 text-[11px] font-semibold text-maroon shadow-md transition hover:bg-gold/20 focus:outline-none focus:ring-2 focus:ring-gold sm:px-3.5 sm:text-xs">
-                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="18" cy="5" r="3" />
                   <circle cx="6" cy="12" r="3" />
                   <circle cx="18" cy="19" r="3" />
@@ -3089,14 +3114,8 @@
 
           <!-- Animated Ceremonial Elephants + Kalash & Lotus Crest -->
           <div class="hosts-elephants-wrap">
-            <iframe
-              src="gilded-/index.html"
-              title="Animated Ceremonial Elephants Crest"
-              loading="lazy"
-              scrolling="no"
-              allowtransparency="true"
-              class="hosts-elephants-frame"
-            ></iframe>
+            <iframe src="gilded-/index.html" title="Animated Ceremonial Elephants Crest" loading="lazy" scrolling="no"
+              allowtransparency="true" class="hosts-elephants-frame"></iframe>
           </div>
 
           <!-- 1. दर्शनाभिलाषी -->
@@ -3135,14 +3154,18 @@
           <div class="hosts-block">
             <div class="hosts-heading-winged">
               <svg class="hosts-wing" viewBox="0 0 48 16" fill="none" aria-hidden="true">
-                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" />
+                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"
+                  opacity="0.7" />
                 <circle cx="44" cy="8" r="1.5" fill="currentColor" />
               </svg>
               <h3 class="hosts-heading">स्वागतातुर</h3>
               <svg class="hosts-wing" viewBox="0 0 48 16" fill="none" aria-hidden="true" style="transform: scaleX(-1);">
-                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.7" />
+                <path d="M46 8 H22 C16 8 14 2 8 3 C4 4 4 9 9 9 C13 9 13 5 10 5" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" />
+                <path d="M22 8 C18 11 14 14 9 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"
+                  opacity="0.7" />
                 <circle cx="44" cy="8" r="1.5" fill="currentColor" />
               </svg>
             </div>
@@ -3203,7 +3226,8 @@
       <div class="reveal relative z-10 mt-6 flex justify-center">
         <a href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-maroon px-6 py-2.5 text-sm font-semibold text-ivory shadow-md transition hover:bg-maroon-dark">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
@@ -3226,14 +3250,7 @@
       </div>
 
       <div class="dadaji-card reveal">
-        <img
-          src="dadaji/tribute-bg.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          class="dadaji-bg"
-        />
+        <img src="dadaji/tribute-bg.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="dadaji-bg" />
 
         <div class="dadaji-content">
           <p class="dadaji-top-line">।। सादर स्मरण एवं पावन आशीर्वाद ।।</p>
@@ -3243,22 +3260,11 @@
           <div id="dadaji-frame-stage" class="dadaji-frame-stage">
             <div class="dadaji-glow" aria-hidden="true"></div>
             <div class="dadaji-photo-clip">
-              <img
-                src="dadaji/dadaji-photo.webp"
-                alt="स्व. श्री कमल किशोर जी दुबे"
-                loading="lazy"
-                decoding="async"
-                class="dadaji-photo"
-              />
+              <img src="dadaji/dadaji-photo.webp" alt="स्व. श्री कमल किशोर जी दुबे" loading="lazy" decoding="async"
+                class="dadaji-photo" />
             </div>
-            <img
-              src="dadaji/gold-oval-frame.webp"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              class="dadaji-frame-img"
-            />
+            <img src="dadaji/gold-oval-frame.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"
+              class="dadaji-frame-img" />
             <!-- Petals fall from top of frame & settle permanently along bottom ledge -->
             <div id="dadaji-petals-layer" class="dadaji-petals-layer" aria-hidden="true"></div>
             <div class="dadaji-ledge" aria-hidden="true"></div>
@@ -3269,7 +3275,8 @@
           <div class="dadaji-divider" aria-hidden="true">
             <span class="dadaji-divider-line"></span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="#C59B27">
-              <path d="M12 2.5c1.5 2.4 2.3 4.7 2.3 6.5 1.8-.9 4-.8 6.2.2-1.8 1.9-3.7 3.2-5.4 3.7 1.3 1.5 2.1 3.5 2.1 5.8-2.2-.7-4-1.9-5.2-3.5-1.2 1.6-3 2.8-5.2 3.5 0-2.3.8-4.3 2.1-5.8-1.7-.5-3.6-1.8-5.4-3.7 2.2-1 4.4-1.1 6.2-.2 0-1.8.8-4.1 2.3-6.5Z" />
+              <path
+                d="M12 2.5c1.5 2.4 2.3 4.7 2.3 6.5 1.8-.9 4-.8 6.2.2-1.8 1.9-3.7 3.2-5.4 3.7 1.3 1.5 2.1 3.5 2.1 5.8-2.2-.7-4-1.9-5.2-3.5-1.2 1.6-3 2.8-5.2 3.5 0-2.3.8-4.3 2.1-5.8-1.7-.5-3.6-1.8-5.4-3.7 2.2-1 4.4-1.1 6.2-.2 0-1.8.8-4.1 2.3-6.5Z" />
             </svg>
             <span class="dadaji-divider-line"></span>
           </div>
@@ -3278,14 +3285,10 @@
 
           <!-- Two Side-by-Side Interactive Action Buttons -->
           <div class="dadaji-actions">
-            <button
-              id="dadaji-audio-btn"
-              type="button"
-              data-haptic="25"
-              class="dadaji-btn dadaji-btn--primary"
-              aria-pressed="false"
-            >
-              <svg id="dadaji-speaker-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button id="dadaji-audio-btn" type="button" data-haptic="25" class="dadaji-btn dadaji-btn--primary"
+              aria-pressed="false">
+              <svg id="dadaji-speaker-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
@@ -3293,14 +3296,11 @@
               <span id="dadaji-audio-label">उनका आशीर्वाद सुनें</span>
             </button>
 
-            <button
-              id="dadaji-flower-btn"
-              type="button"
-              data-haptic="25"
-              class="dadaji-btn dadaji-btn--secondary"
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3c1.6 2.1 2.4 4.2 2.4 6.2 0 1.8-.9 3.4-2.4 4.3-1.5-.9-2.4-2.5-2.4-4.3C9.6 7.2 10.4 5.1 12 3Z" />
+            <button id="dadaji-flower-btn" type="button" data-haptic="25" class="dadaji-btn dadaji-btn--secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M12 3c1.6 2.1 2.4 4.2 2.4 6.2 0 1.8-.9 3.4-2.4 4.3-1.5-.9-2.4-2.5-2.4-4.3C9.6 7.2 10.4 5.1 12 3Z" />
                 <path d="M12 13.5c-1.8-.6-4-1.5-5.6-3.2C4.5 11.4 3.5 13 3.5 14.8c2.6.9 5.8.6 8.5-1.3Z" />
                 <path d="M12 13.5c1.8-.6 4-1.5 5.6-3.2 1.9 1.1 2.9 2.7 2.9 4.5-2.6.9-5.8.6-8.5-1.3Z" />
                 <path d="M6.5 18.5c1.7.8 3.6 1.2 5.5 1.2s3.8-.4 5.5-1.2" />
@@ -3340,6 +3340,7 @@
         .dadaji-section {
           padding: 52px 44px 60px;
         }
+
         .dadaji-card {
           max-width: 520px;
         }
@@ -3419,8 +3420,15 @@
       }
 
       @keyframes dadajiAmbientGlow {
-        0%, 100% { opacity: 0.72; }
-        50% { opacity: 1; }
+
+        0%,
+        100% {
+          opacity: 0.72;
+        }
+
+        50% {
+          opacity: 1;
+        }
       }
 
       .dadaji-photo-clip {
@@ -3601,11 +3609,11 @@
           <div class="rishtey-divider" aria-hidden="true">
             <span class="rishtey-divider-line"></span>
             <svg width="24" height="14" viewBox="0 0 64 40" fill="none">
-              <path d="M32 6C30 14 25 22 32 32C39 22 34 14 32 6Z" fill="#C59B27" fill-opacity="0.95"/>
-              <path d="M32 32C24 28 18 20 14 14C20 15 26 20 32 32Z" fill="#C59B27" fill-opacity="0.72"/>
-              <path d="M32 32C40 28 46 20 50 14C44 15 38 20 32 32Z" fill="#C59B27" fill-opacity="0.72"/>
-              <path d="M32 32C20 32 10 28 4 22C12 22 22 25 32 32Z" fill="#C59B27" fill-opacity="0.45"/>
-              <path d="M32 32C44 32 54 28 60 22C52 22 42 25 32 32Z" fill="#C59B27" fill-opacity="0.45"/>
+              <path d="M32 6C30 14 25 22 32 32C39 22 34 14 32 6Z" fill="#C59B27" fill-opacity="0.95" />
+              <path d="M32 32C24 28 18 20 14 14C20 15 26 20 32 32Z" fill="#C59B27" fill-opacity="0.72" />
+              <path d="M32 32C40 28 46 20 50 14C44 15 38 20 32 32Z" fill="#C59B27" fill-opacity="0.72" />
+              <path d="M32 32C20 32 10 28 4 22C12 22 22 25 32 32Z" fill="#C59B27" fill-opacity="0.45" />
+              <path d="M32 32C44 32 54 28 60 22C52 22 42 25 32 32Z" fill="#C59B27" fill-opacity="0.45" />
             </svg>
             <span class="rishtey-divider-line"></span>
           </div>
@@ -3616,10 +3624,13 @@
         <div class="rishtey-viewport-wrap">
           <!-- Compact Royal Zoom Control Bar -->
           <div class="rishtey-zoom-bar" role="group" aria-label="ट्री ज़ूम कंट्रोल">
-            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-out" data-haptic="15" aria-label="ज़ूम आउट">−</button>
+            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-out" data-haptic="15"
+              aria-label="ज़ूम आउट">−</button>
             <span class="rishtey-zoom-label" id="rishtey-zoom-label">100%</span>
-            <button type="button" class="rishtey-zoom-btn rishtey-zoom-fit" id="rishtey-zoom-fit" data-haptic="15" aria-label="पूरा परिवार स्क्रीन में फिट करें">Fit</button>
-            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-in" data-haptic="15" aria-label="ज़ूम इन">+</button>
+            <button type="button" class="rishtey-zoom-btn rishtey-zoom-fit" id="rishtey-zoom-fit" data-haptic="15"
+              aria-label="पूरा परिवार स्क्रीन में फिट करें">Fit</button>
+            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-in" data-haptic="15"
+              aria-label="ज़ूम इन">+</button>
           </div>
 
           <div class="rishtey-viewport" id="rishtey-viewport">
@@ -3644,11 +3655,11 @@
                       <div class="rishtey-branch">
                         <div class="rishtey-l2-card">
                           <span class="rishtey-l2-badge">बड़े पापा / बड़ी मम्मी</span>
-                          <div class="rishtey-l2-name">श्री उमेश दुबे –<br/>सौ. निर्मला दुबे</div>
+                          <div class="rishtey-l2-name">श्री उमेश दुबे –<br />सौ. निर्मला दुबे</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. दीपिका जोशी –<br/>श्री गौतम जोशी</div>
+                            <div class="rishtey-l3-card">सौ. दीपिका जोशी –<br />श्री गौतम जोशी</div>
                             <div class="rishtey-l4-stack">
                               <div class="rishtey-l4-item">
                                 <span class="rishtey-l4-chip">लिपाक्षी जोशी</span>
@@ -3656,7 +3667,7 @@
                             </div>
                           </div>
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. मुक्ति पाण्डेय –<br/>श्री पंशुल पाण्डेय</div>
+                            <div class="rishtey-l3-card">सौ. मुक्ति पाण्डेय –<br />श्री पंशुल पाण्डेय</div>
                           </div>
                           <div class="rishtey-l3-item">
                             <div class="rishtey-l3-card">पुनीत दुबे</div>
@@ -3668,7 +3679,7 @@
                       <div class="rishtey-branch" id="rishtey-col-parents">
                         <div class="rishtey-l2-card rishtey-parents-highlight">
                           <span class="rishtey-l2-badge">माता-पिता</span>
-                          <div class="rishtey-l2-name">श्री हेमंत दुबे –<br/>श्रीमती माया दुबे</div>
+                          <div class="rishtey-l2-name">श्री हेमंत दुबे –<br />श्रीमती माया दुबे</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
@@ -3687,11 +3698,11 @@
                       <div class="rishtey-branch">
                         <div class="rishtey-l2-card">
                           <span class="rishtey-l2-badge">बुआ-फूफाजी</span>
-                          <div class="rishtey-l2-name">सौ. अनिता शर्मा –<br/>श्री सुशील शर्मा</div>
+                          <div class="rishtey-l2-name">सौ. अनिता शर्मा –<br />श्री सुशील शर्मा</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. नेहा शर्मा –<br/>श्री दर्शन शर्मा</div>
+                            <div class="rishtey-l3-card">श्री दर्शन शर्मा –<br />सौ. नेहा शर्मा</div>
                             <div class="rishtey-l4-stack">
                               <div class="rishtey-l4-item">
                                 <span class="rishtey-l4-chip">नक्षत्र शर्मा</span>
@@ -3699,7 +3710,7 @@
                             </div>
                           </div>
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. खुशबू पाठक –<br/>श्री संजय पाठक</div>
+                            <div class="rishtey-l3-card">सौ. खुशबू पाठक –<br />श्री संजय पाठक</div>
                             <div class="rishtey-l4-stack">
                               <div class="rishtey-l4-item">
                                 <span class="rishtey-l4-chip">पंखुड़ी पाठक</span>
@@ -3716,7 +3727,7 @@
                       <div class="rishtey-branch">
                         <div class="rishtey-l2-card">
                           <span class="rishtey-l2-badge">बुआ-फूफाजी</span>
-                          <div class="rishtey-l2-name">सौ. छाया शर्मा –<br/>श्री दीपक शर्मा</div>
+                          <div class="rishtey-l2-name">सौ. छाया शर्मा –<br />श्री दीपक शर्मा</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
@@ -4267,14 +4278,8 @@
   </main>
 
   <!-- Full-Screen Personal Floating Petal (triggers once after 450ms when guest reaches footer) -->
-  <img
-    id="manthan-petal"
-    src="assets/manthan-petal.webp"
-    alt="Crafted with love by Manthan for my didi"
-    loading="eager"
-    aria-hidden="true"
-    class="manthan-petal"
-  />
+  <img id="manthan-petal" src="assets/manthan-petal.webp" alt="Crafted with love by Manthan for my didi" loading="eager"
+    aria-hidden="true" class="manthan-petal" />
 
   <!-- Toast Notification Pill -->
   <div id="toast-message" class="dk-toast" role="status" aria-live="polite"></div>
@@ -4753,7 +4758,7 @@
       gateIntroMusic.play().then(() => {
         syncAudioUI(true);
         removeIntroGestureListeners();
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
     function onFirstIntroGesture(e) {
@@ -4950,34 +4955,34 @@
       initDoorwayObserver();
       initFamiliesAudioObserver();
 
-    // Start peacock animation ONLY when user scrolls into view, and replay continuously every 12s
-    (function initPeacockObserver() {
-      const stage = document.getElementById('peacock-stage');
-      const frame = document.getElementById('peacock-iframe');
-      if (!stage || !frame || !frame.dataset.src) return;
-      let started = false;
-      let inView = false;
-      let loopTimer = null;
-      const playOnce = () => {
-        frame.src = frame.dataset.src;
-      };
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            inView = entry.isIntersecting;
-            if (inView && !started) {
-              started = true;
-              playOnce();
-              loopTimer = setInterval(() => {
-                if (inView && !document.hidden) playOnce();
-              }, 12000);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      obs.observe(stage);
-    })();
+      // Start peacock animation ONLY when user scrolls into view, and replay continuously every 12s
+      (function initPeacockObserver() {
+        const stage = document.getElementById('peacock-stage');
+        const frame = document.getElementById('peacock-iframe');
+        if (!stage || !frame || !frame.dataset.src) return;
+        let started = false;
+        let inView = false;
+        let loopTimer = null;
+        const playOnce = () => {
+          frame.src = frame.dataset.src;
+        };
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              inView = entry.isIntersecting;
+              if (inView && !started) {
+                started = true;
+                playOnce();
+                loopTimer = setInterval(() => {
+                  if (inView && !document.hidden) playOnce();
+                }, 12000);
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        obs.observe(stage);
+      })();
     }
 
     function openRoyalGate() {
@@ -5695,14 +5700,16 @@
        ========================================================= -->
   <div id="simple-text-view" hidden role="dialog" aria-modal="true" aria-label="सरल पाठ संस्करण"
     style="position:fixed;inset:0;z-index:120;background:#FFFDF7;color:#2C0E14;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Noto Serif Devanagari','Eczar',Georgia,serif;line-height:1.68;">
-    <div style="position:sticky;top:0;z-index:2;background:#6E1E2B;border-bottom:3px solid #C59B27;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(74,18,23,0.18);">
+    <div
+      style="position:sticky;top:0;z-index:2;background:#6E1E2B;border-bottom:3px solid #C59B27;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(74,18,23,0.18);">
       <button id="simple-mode-close" type="button"
         style="min-height:44px;padding:8px 18px;border:1.5px solid #E8C988;border-radius:999px;background:#FFF9EF;color:#6E1E2B;font-size:15px;font-weight:700;cursor:pointer;">
         रॉयल कार्ड वापस देखें
       </button>
       <a href="assets/patrika.pdf" download="Charchika-Harsh-Wedding-Patrika.pdf"
         style="min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid rgba(255,255,255,0.5);border-radius:999px;background:#124E66;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" y1="15" x2="12" y2="3" />
@@ -5712,14 +5719,20 @@
     </div>
 
     <div style="max-width:640px;margin:0 auto;padding:26px 16px 64px;">
-      <div style="text-align:center;margin-bottom:22px;padding-bottom:18px;border-bottom:1.5px solid rgba(197,155,39,0.55);">
-        <p style="font-size:17px;font-weight:700;color:#B98A3E;letter-spacing:0.06em;margin-bottom:6px;">।। श्री गणेशाय नमः ।।</p>
-        <h1 style="font-family:'Yatra One',serif;font-size:clamp(32px,8vw,40px);font-weight:400;color:#6E1E2B;line-height:1.25;margin:4px 0 6px;">चर्चिका एवं हर्ष</h1>
+      <div
+        style="text-align:center;margin-bottom:22px;padding-bottom:18px;border-bottom:1.5px solid rgba(197,155,39,0.55);">
+        <p style="font-size:17px;font-weight:700;color:#B98A3E;letter-spacing:0.06em;margin-bottom:6px;">।। श्री गणेशाय
+          नमः ।।</p>
+        <h1
+          style="font-family:'Yatra One',serif;font-size:clamp(32px,8vw,40px);font-weight:400;color:#6E1E2B;line-height:1.25;margin:4px 0 6px;">
+          चर्चिका एवं हर्ष</h1>
         <p style="font-size:18px;color:#124E66;font-weight:600;">शुभ विवाह निमंत्रण</p>
       </div>
 
-      <div style="background:#FFF8EC;border:2px solid #C59B27;border-radius:14px;padding:18px 18px 20px;margin-bottom:26px;text-align:center;box-shadow:0 6px 20px rgba(110,30,43,0.08);">
-        <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;margin-bottom:6px;">स्वरुचिभोज</h2>
+      <div
+        style="background:#FFF8EC;border:2px solid #C59B27;border-radius:14px;padding:18px 18px 20px;margin-bottom:26px;text-align:center;box-shadow:0 6px 20px rgba(110,30,43,0.08);">
+        <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;margin-bottom:6px;">
+          स्वरुचिभोज</h2>
         <p style="font-size:20px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027</p>
         <p style="font-size:19px;font-weight:600;color:#2C0E14;">दोपहर 12:00 से 2:00 बजे तक</p>
         <p style="font-size:19px;font-weight:700;color:#6E1E2B;margin-top:8px;">परशुराम मंदिर परिसर, इंदौर</p>
@@ -5728,77 +5741,107 @@
           target="_blank" rel="noopener noreferrer"
           style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:10px 20px;border-radius:999px;background:#124E66;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(18,78,102,0.22);">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
           </svg>
           <span>रास्ता देखें (Google Maps)</span>
         </a>
       </div>
 
-      <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">मांगलिक कार्यक्रम</h2>
+      <h2
+        style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">
+        मांगलिक कार्यक्रम</h2>
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
           <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">1. माता पूजन</p>
           <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · प्रातः 10:00 बजे</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास,
+            जगजीवन राम नगर, इंदौर</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
           <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">2. श्री गणेश पूजन</p>
           <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · दोपहर 3:00 बजे</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास,
+            जगजीवन राम नगर, इंदौर</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #6E1E2B;border-radius:10px;padding:14px 16px;">
           <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">3. स्वरुचिभोज</p>
-          <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे तक</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास, जगजीवन राम नगर, इंदौर</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">गुरुवार, 28 जनवरी 2027 · दोपहर 12:00 से 2:00 बजे तक
+          </p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>परशुराम मंदिर परिसर</strong>, नेहरू बाल मंदिर के पास,
+            जगजीवन राम नगर, इंदौर</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
           <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">4. संगीत</p>
           <p style="font-size:18px;font-weight:700;color:#124E66;">शुक्रवार, 29 जनवरी 2027 · रात्रि 7:30 बजे</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास,
+            बड़नगर, जिला उज्जैन (म.प्र.)</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
           <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">5. सगाई</p>
           <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · दोपहर 1:30 से 3:00 बजे तक</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास,
+            बड़नगर, जिला उज्जैन (म.प्र.)</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
-          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">6. स्वरुचिभोज (आशीर्वाद समारोह)</p>
-          <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · सायं 6:00 बजे से आपके आगमन तक</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">6. स्वरुचिभोज
+            (आशीर्वाद समारोह)</p>
+          <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · सायं 6:00 बजे से आपके आगमन तक
+          </p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास,
+            बड़नगर, जिला उज्जैन (म.प्र.)</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.5);border-left:5px solid #124E66;border-radius:10px;padding:14px 16px;">
           <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:2px;">7. शुभलग्न</p>
           <p style="font-size:18px;font-weight:700;color:#124E66;">शनिवार, 30 जनवरी 2027 · रात्रि 3:55 बजे</p>
-          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास, बड़नगर, जिला उज्जैन (म.प्र.)</p>
+          <p style="font-size:17.5px;color:#2C0E14;"><strong>राजपूत बोर्डिंग</strong>, पाला रोड, पानी की टंकी के पास,
+            बड़नगर, जिला उज्जैन (म.प्र.)</p>
         </div>
         <a href="https://www.google.com/maps/place/Rajput+Boarding/@23.0520994,75.3758982,1057m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3963bf5feb14589d:0xedff8118476b4af2!8m2!3d23.0520945!4d75.3784731!16s%2Fg%2F11sgkmty37?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
           target="_blank" rel="noopener noreferrer"
           style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;padding:10px 20px;border-radius:999px;background:#124E66;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(18,78,102,0.22);">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
           </svg>
           <span>राजपूत बोर्डिंग रास्ता देखें</span>
         </a>
       </div>
 
-      <h2 style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">दो परिवार</h2>
+      <h2
+        style="font-family:'Yatra One',serif;font-size:26px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">
+        दो परिवार</h2>
       <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px;">
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.55);border-radius:10px;padding:14px 16px;font-size:18px;">
-          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:4px;">वधू: सौ. कां. चर्चिका (दिशा)</p>
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.55);border-radius:10px;padding:14px 16px;font-size:18px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:4px;">वधू: सौ. कां. चर्चिका
+            (दिशा)</p>
           <p><strong style="color:#124E66;">सुपौत्री:</strong> स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे</p>
           <p><strong style="color:#124E66;">सुपुत्री:</strong> श्रीमती माया दुबे – श्री हेमन्त दुबे</p>
           <p style="color:#6E1E2B;font-style:italic;margin-top:4px;">पता: एल.आई.जी., इन्दौर</p>
         </div>
-        <div style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.55);border-radius:10px;padding:14px 16px;font-size:18px;">
-          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:4px;">वर: चि. हर्ष (शानू)</p>
+        <div
+          style="background:#FFF8EC;border:1px solid rgba(197,155,39,0.55);border-radius:10px;padding:14px 16px;font-size:18px;">
+          <p style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin-bottom:4px;">वर: चि. हर्ष (शानू)
+          </p>
           <p><strong style="color:#124E66;">सुपौत्र:</strong> श्रीमती देवकीबाई शुक्ला – स्व. वासुदेव शुक्ला</p>
           <p><strong style="color:#124E66;">सुपुत्र:</strong> श्रीमती रूपा शुक्ला – राजेन्द्र (राजू) शुक्ला</p>
           <p style="color:#6E1E2B;font-style:italic;margin-top:4px;">पता: रावदिया कला, जिला उज्जैन</p>
         </div>
       </div>
 
-      <div style="background:#FFF8EC;border:1.5px solid rgba(197,155,39,0.6);border-radius:12px;padding:18px 16px;margin-bottom:26px;font-size:18px;">
-        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin-bottom:10px;">दर्शनाभिलाषी</h2>
+      <div
+        style="background:#FFF8EC;border:1.5px solid rgba(197,155,39,0.6);border-radius:12px;padding:18px 16px;margin-bottom:26px;font-size:18px;">
+        <h2
+          style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin-bottom:10px;">
+          दर्शनाभिलाषी</h2>
         <p>सौ. निर्मला – उमेश दुबे</p>
         <p>सौ. कविता – श्री सुनिल दुबे</p>
         <p>श्री संजय दुबे</p>
@@ -5811,28 +5854,38 @@
         <p>पंखुड़ी पाठक</p>
         <p>एवं समस्त दुबे परिवार</p>
 
-        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">स्वागतातुर</h2>
+        <h2
+          style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">
+          स्वागतातुर</h2>
         <p>सौ. अनिता - श्री सुशील शर्मा</p>
         <p>सौ. छाया - श्री दीपक शर्मा</p>
         <p>सौ. दीपिका - श्री गौतम जोशी</p>
         <p>सौ. खुशबू - श्री संजय पाठक</p>
 
-        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">ननिहाल</h2>
+        <h2
+          style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">
+          ननिहाल</h2>
         <p>श्रीमती कौशल्या - स्व. मूलशंकर दुबे</p>
         <p>सौ. कलावती - विजय उपाध्याय</p>
         <p>सौ. संगीता - प्रमोद दुबे</p>
         <p>सौ. प्रियंका - अनुपम दुबे</p>
         <p>सौ. रीना - धर्मेन्द्र उपाध्याय</p>
         <p>सौ. निकिता - सुशील उपाध्याय</p>
-        <p style="font-weight:700;color:#6E1E2B;margin-top:6px;">भूमी, मितेश, प्रकृति, आशी, आध्या, पिहू, निलांशी, वेदान्शी, शिवांश</p>
+        <p style="font-weight:700;color:#6E1E2B;margin-top:6px;">भूमी, मितेश, प्रकृति, आशी, आध्या, पिहू, निलांशी,
+          वेदान्शी, शिवांश</p>
 
-        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">विनीत</h2>
+        <h2
+          style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">
+          विनीत</h2>
         <p>सौ. मनोरमा - ओमप्रकाश दुबे</p>
         <p>सौ. ऊषा - लक्ष्मण दुबे</p>
         <p>श्रीमती प्रेमलता - स्व. श्री नरेन्द्र दुबे</p>
 
-        <h2 style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">परिवार परिचय — वधू पक्ष (दुबे परिवार)</h2>
-        <p style="font-weight:700;color:#6E1E2B;">स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे (पूज्य दादीजी व दादाजी — आशीर्वाद)</p>
+        <h2
+          style="font-family:'Yatra One',serif;font-size:24px;font-weight:400;color:#6E1E2B;border-bottom:1.5px solid rgba(197,155,39,0.5);padding-bottom:4px;margin:18px 0 10px;">
+          परिवार परिचय — वधू पक्ष (दुबे परिवार)</h2>
+        <p style="font-weight:700;color:#6E1E2B;">स्व. शारदा दुबे – स्व. श्री कमलकिशोर दुबे (पूज्य दादीजी व दादाजी —
+          आशीर्वाद)</p>
         <ul style="list-style:none;padding-left:14px;margin:8px 0 0;border-left:2px solid #C59B27;">
           <li style="margin-bottom:8px;">
             <strong>बड़े पापा / बड़ी मम्मी:</strong> श्री उमेश दुबे – सौ. निर्मला दुबे
@@ -5866,11 +5919,16 @@
         </ul>
       </div>
 
-      <h2 style="font-family:'Yatra One',serif;font-size:25px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">संपर्क (कॉल करने हेतु टैप करें)</h2>
+      <h2
+        style="font-family:'Yatra One',serif;font-size:25px;font-weight:400;color:#6E1E2B;border-bottom:2px solid #C59B27;padding-bottom:6px;margin-bottom:14px;">
+        संपर्क (कॉल करने हेतु टैप करें)</h2>
       <div style="display:flex;flex-wrap:wrap;gap:12px;">
-        <a href="tel:9303229587" style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9303229587</a>
-        <a href="tel:9244994354" style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9244994354</a>
-        <a href="tel:9827277048" style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9827277048</a>
+        <a href="tel:9303229587"
+          style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9303229587</a>
+        <a href="tel:9244994354"
+          style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9244994354</a>
+        <a href="tel:9827277048"
+          style="min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#6E1E2B;color:#FFF9EF;font-size:19px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(110,30,43,0.2);">9827277048</a>
       </div>
     </div>
   </div>
@@ -5897,12 +5955,15 @@
   <div id="ios-install-modal" hidden
     style="position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.68);padding:16px;backdrop-filter:blur(4px);"
     role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
-    <div style="position:relative;width:100%;max-width:340px;border-radius:18px;border:2px solid #D4AF37;background:#FFF8EE;color:#5C171E;padding:22px 20px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.4);">
+    <div
+      style="position:relative;width:100%;max-width:340px;border-radius:18px;border:2px solid #D4AF37;background:#FFF8EE;color:#5C171E;padding:22px 20px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.4);">
       <button id="ios-install-close" type="button" aria-label="Close"
         style="position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:999px;border:none;background:transparent;color:#6E1E2B;font-size:18px;font-weight:700;cursor:pointer;">✕</button>
-      <h3 id="ios-install-title" style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin:0 0 8px;">होम स्क्रीन पर जोड़ें</h3>
+      <h3 id="ios-install-title" style="font-family:'Yatra One',serif;font-size:21px;color:#6E1E2B;margin:0 0 8px;">होम
+        स्क्रीन पर जोड़ें</h3>
       <p id="ios-install-desc" style="font-size:14px;line-height:1.6;margin:0;color:#5C171E;">
-        नीचे <strong>Share (⬆)</strong> बटन दबाएँ और फिर <strong>“Add to Home Screen”</strong> चुनें — बिना इंटरनेट भी निमंत्रण आसानी से खुल जाएगा।
+        नीचे <strong>Share (⬆)</strong> बटन दबाएँ और फिर <strong>“Add to Home Screen”</strong> चुनें — बिना इंटरनेट भी
+        निमंत्रण आसानी से खुल जाएगा।
       </p>
     </div>
   </div>
@@ -5912,7 +5973,7 @@
     (function initPWA() {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { });
         });
       }
 
@@ -6011,14 +6072,17 @@
   <div id="scroll-swipe-hint" aria-hidden="true">
     <span class="swipe-track"></span>
     <span class="swipe-chevrons">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round">
         <path d="m6 15 6-6 6 6" />
       </svg>
     </span>
     <span class="swipe-hand">
       <svg viewBox="0 0 36 42" width="34" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle class="swipe-tap-ring" cx="17" cy="7" r="6" stroke="#FFE594" stroke-width="1.6" />
-        <path d="M17 6.5V22.5M17 6.5C17 4.84 15.66 3.5 14 3.5C12.34 3.5 11 4.84 11 6.5V23.5L8.2 20.6C7.05 19.45 5.15 19.45 4 20.6C2.85 21.75 2.85 23.65 4 24.8L11.6 33.4C13.3 35.3 15.7 36.4 18.2 36.4H22.2C27.1 36.4 31 32.5 31 27.6V18.5C31 16.84 29.66 15.5 28 15.5C26.34 15.5 25 16.84 25 18.5V16.5C25 14.84 23.66 13.5 22 13.5C20.34 13.5 19 14.84 19 16.5V15.5C19 13.84 17.66 12.5 16 12.5" stroke="#5C171E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#FFF8EE" />
+        <path
+          d="M17 6.5V22.5M17 6.5C17 4.84 15.66 3.5 14 3.5C12.34 3.5 11 4.84 11 6.5V23.5L8.2 20.6C7.05 19.45 5.15 19.45 4 20.6C2.85 21.75 2.85 23.65 4 24.8L11.6 33.4C13.3 35.3 15.7 36.4 18.2 36.4H22.2C27.1 36.4 31 32.5 31 27.6V18.5C31 16.84 29.66 15.5 28 15.5C26.34 15.5 25 16.84 25 18.5V16.5C25 14.84 23.66 13.5 22 13.5C20.34 13.5 19 14.84 19 16.5V15.5C19 13.84 17.66 12.5 16 12.5"
+          stroke="#5C171E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#FFF8EE" />
         <circle cx="14" cy="6.5" r="2.1" fill="#F4D57A" />
       </svg>
     </span>
@@ -6094,37 +6158,66 @@
         transform: translateX(-50%) translateY(10px);
         opacity: 0;
       }
+
       18% {
         transform: translateX(-50%) translateY(8px);
         opacity: 1;
       }
+
       72% {
         transform: translateX(-50%) translateY(-22px);
         opacity: 1;
       }
-      92%, 100% {
+
+      92%,
+      100% {
         transform: translateX(-50%) translateY(-26px);
         opacity: 0;
       }
     }
 
     @keyframes swipeTapRing {
-      0%, 10% { opacity: 0; transform: scale(0.5); }
-      24% { opacity: 0.9; transform: scale(1); }
-      52%, 100% { opacity: 0; transform: scale(1.6); }
+
+      0%,
+      10% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      24% {
+        opacity: 0.9;
+        transform: scale(1);
+      }
+
+      52%,
+      100% {
+        opacity: 0;
+        transform: scale(1.6);
+      }
     }
 
     @keyframes swipeChevronPulse {
-      0%, 100% { opacity: 0.35; transform: translateX(-50%) translateY(3px); }
-      55% { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+
+      0%,
+      100% {
+        opacity: 0.35;
+        transform: translateX(-50%) translateY(3px);
+      }
+
+      55% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-2px);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       #scroll-swipe-hint .swipe-chevrons,
       #scroll-swipe-hint .swipe-hand,
       #scroll-swipe-hint .swipe-tap-ring {
         animation: none;
       }
+
       #scroll-swipe-hint .swipe-hand {
         transform: translateX(-50%) translateY(-6px);
         opacity: 1;
@@ -6192,8 +6285,10 @@
   <div id="post-wedding-ty-banner" hidden
     style="position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:44;display:none;align-items:center;justify-content:center;gap:10px;width:min(92vw,540px);padding:11px 16px;border-radius:18px;background:linear-gradient(135deg,#5C171E 0%,#7E2230 50%,#5C171E 100%);border:1.5px solid #F2D27A;color:#FFF5DF;box-shadow:0 8px 26px rgba(0,0,0,0.36),0 0 18px rgba(242,210,122,0.38);text-align:center;"
     role="status" aria-live="polite">
-    <span id="post-wedding-ty-text" style="font-family:'Noto Serif Devanagari','Playfair Display',serif;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0.01em;">
-      आपकी उपस्थिति ने इस शुभ अवसर को अविस्मरणीय बना दिया। आपके स्नेह और आशीर्वाद के लिए कोटि-कोटि धन्यवाद! — दुबे एवं शुक्ला परिवार
+    <span id="post-wedding-ty-text"
+      style="font-family:'Noto Serif Devanagari','Playfair Display',serif;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0.01em;">
+      आपकी उपस्थिति ने इस शुभ अवसर को अविस्मरणीय बना दिया। आपके स्नेह और आशीर्वाद के लिए कोटि-कोटि धन्यवाद! — दुबे एवं
+      शुक्ला परिवार
     </span>
     <button id="post-wedding-ty-close" type="button" aria-label="Close thank you banner"
       style="flex-shrink:0;width:24px;height:24px;border-radius:999px;border:1px solid rgba(255,245,223,0.45);background:rgba(0,0,0,0.18);color:#FFF5DF;font-size:12px;line-height:1;cursor:pointer;">✕</button>
@@ -6290,7 +6385,7 @@
         var muted = (typeof userMuted !== 'undefined') ? userMuted : false;
         if (!muted) {
           bgTargets.forEach(function (el) {
-            el.play().catch(function () {});
+            el.play().catch(function () { });
           });
         }
         pausedMainBg = false;
@@ -6432,7 +6527,7 @@
         try {
           var ms = el.dataset && el.dataset.haptic ? parseInt(el.dataset.haptic, 10) : 30;
           navigator.vibrate(ms || 30);
-        } catch (err) {}
+        } catch (err) { }
       }, { passive: true, capture: true });
     })();
   </script>
@@ -6441,13 +6536,19 @@
   <div id="scroll-progress-wrap" aria-hidden="true"
     style="position:fixed;top:0;left:0;width:100%;height:2px;z-index:48;pointer-events:none;background:rgba(110,30,43,0.14);">
     <div id="scroll-progress-fill"
-      style="position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#4E121C 0%,#6E1E2B 65%,#9B2B3C 100%);"></div>
+      style="position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#4E121C 0%,#6E1E2B 65%,#9B2B3C 100%);">
+    </div>
     <span id="scroll-progress-diya"
       style="position:absolute;top:-3px;left:0;width:18px;height:18px;display:block;transform:translate3d(0,0,0);pointer-events:none;">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M12 2.2C14.1 5.1 15.2 7.2 15.2 8.9C15.2 10.7 13.8 12.1 12 12.1C10.2 12.1 8.8 10.7 8.8 8.9C8.8 7.2 9.9 5.1 12 2.2Z" fill="#FFA928" />
-        <path d="M12 5C13.2 6.8 13.8 8.1 13.8 9.1C13.8 10.1 13 10.9 12 10.9C11 10.9 10.2 10.1 10.2 9.1C10.2 8.1 10.8 6.8 12 5Z" fill="#FFF2B2" />
-        <path d="M4.2 13.2H19.8C19.2 17.2 16 19.8 12 19.8C8 19.8 4.8 17.2 4.2 13.2Z" fill="#8C2532" stroke="#E5C158" stroke-width="1.2" />
+        <path
+          d="M12 2.2C14.1 5.1 15.2 7.2 15.2 8.9C15.2 10.7 13.8 12.1 12 12.1C10.2 12.1 8.8 10.7 8.8 8.9C8.8 7.2 9.9 5.1 12 2.2Z"
+          fill="#FFA928" />
+        <path
+          d="M12 5C13.2 6.8 13.8 8.1 13.8 9.1C13.8 10.1 13 10.9 12 10.9C11 10.9 10.2 10.1 10.2 9.1C10.2 8.1 10.8 6.8 12 5Z"
+          fill="#FFF2B2" />
+        <path d="M4.2 13.2H19.8C19.2 17.2 16 19.8 12 19.8C8 19.8 4.8 17.2 4.2 13.2Z" fill="#8C2532" stroke="#E5C158"
+          stroke-width="1.2" />
         <path d="M7.5 14.8H16.5" stroke="#F4D57A" stroke-width="1" stroke-linecap="round" opacity="0.85" />
       </svg>
     </span>
@@ -6577,4 +6678,5 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
+
 </html>

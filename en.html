@@ -1780,25 +1780,23 @@
       --shine: 0;
       --art: 0.25;
       --info: 0;
-      --arch-clip: polygon(
-        9.63% 100.00%, 9.63% 41.32%, 9.82% 41.04%, 10.01% 39.96%, 10.65% 39.54%,
-        11.35% 38.75%, 11.80% 37.58%, 11.67% 35.81%, 10.01% 32.17%, 9.38% 30.11%,
-        9.31% 28.66%, 9.69% 27.22%, 10.46% 25.96%, 11.03% 25.35%, 12.18% 24.46%,
-        12.88% 24.09%, 14.16% 23.58%, 15.11% 23.34%, 16.45% 23.16%, 17.92% 23.16%,
-        18.05% 23.06%, 17.98% 21.71%, 18.49% 20.03%, 19.71% 18.49%, 21.17% 17.51%,
-        22.70% 16.85%, 24.62% 16.48%, 26.34% 16.43%, 28.89% 16.81%, 29.27% 15.55%,
-        29.85% 14.52%, 30.93% 13.40%, 32.53% 12.37%, 34.31% 11.76%, 35.91% 11.53%,
-        37.37% 11.53%, 38.58% 11.67%, 40.94% 12.37%, 41.65% 11.06%, 43.18% 9.76%,
-        45.09% 8.96%, 47.83% 8.26%, 49.94% 7.42%, 51.34% 8.03%, 54.97% 9.01%,
-        56.57% 9.66%, 57.53% 10.27%, 58.10% 10.83%, 58.99% 12.37%, 60.71% 11.81%,
-        62.50% 11.53%, 64.09% 11.53%, 65.18% 11.67%, 67.35% 12.37%, 68.94% 13.35%,
-        69.83% 14.24%, 70.34% 14.94%, 71.05% 16.81%, 73.60% 16.43%, 75.26% 16.48%,
-        77.30% 16.90%, 78.83% 17.55%, 80.36% 18.63%, 81.31% 19.84%, 81.89% 21.48%,
-        81.89% 23.11%, 82.97% 23.11%, 84.82% 23.34%, 85.78% 23.58%, 87.05% 24.09%,
-        87.88% 24.56%, 88.97% 25.44%, 89.60% 26.14%, 90.24% 27.31%, 90.56% 28.43%,
-        90.50% 30.30%, 90.05% 31.79%, 88.33% 35.48%, 88.07% 37.25%, 88.46% 38.52%,
-        89.03% 39.31%, 89.92% 40.06%, 89.99% 40.76%, 90.37% 41.60%, 90.31% 100.00%
-      );
+      --arch-clip: polygon(9.63% 100.00%, 9.63% 41.32%, 9.82% 41.04%, 10.01% 39.96%, 10.65% 39.54%,
+          11.35% 38.75%, 11.80% 37.58%, 11.67% 35.81%, 10.01% 32.17%, 9.38% 30.11%,
+          9.31% 28.66%, 9.69% 27.22%, 10.46% 25.96%, 11.03% 25.35%, 12.18% 24.46%,
+          12.88% 24.09%, 14.16% 23.58%, 15.11% 23.34%, 16.45% 23.16%, 17.92% 23.16%,
+          18.05% 23.06%, 17.98% 21.71%, 18.49% 20.03%, 19.71% 18.49%, 21.17% 17.51%,
+          22.70% 16.85%, 24.62% 16.48%, 26.34% 16.43%, 28.89% 16.81%, 29.27% 15.55%,
+          29.85% 14.52%, 30.93% 13.40%, 32.53% 12.37%, 34.31% 11.76%, 35.91% 11.53%,
+          37.37% 11.53%, 38.58% 11.67%, 40.94% 12.37%, 41.65% 11.06%, 43.18% 9.76%,
+          45.09% 8.96%, 47.83% 8.26%, 49.94% 7.42%, 51.34% 8.03%, 54.97% 9.01%,
+          56.57% 9.66%, 57.53% 10.27%, 58.10% 10.83%, 58.99% 12.37%, 60.71% 11.81%,
+          62.50% 11.53%, 64.09% 11.53%, 65.18% 11.67%, 67.35% 12.37%, 68.94% 13.35%,
+          69.83% 14.24%, 70.34% 14.94%, 71.05% 16.81%, 73.60% 16.43%, 75.26% 16.48%,
+          77.30% 16.90%, 78.83% 17.55%, 80.36% 18.63%, 81.31% 19.84%, 81.89% 21.48%,
+          81.89% 23.11%, 82.97% 23.11%, 84.82% 23.34%, 85.78% 23.58%, 87.05% 24.09%,
+          87.88% 24.56%, 88.97% 25.44%, 89.60% 26.14%, 90.24% 27.31%, 90.56% 28.43%,
+          90.50% 30.30%, 90.05% 31.79%, 88.33% 35.48%, 88.07% 37.25%, 88.46% 38.52%,
+          89.03% 39.31%, 89.92% 40.06%, 89.99% 40.76%, 90.37% 41.60%, 90.31% 100.00%);
     }
 
     .portal {
@@ -2427,7 +2425,8 @@
     <button id="skip-gate-btn" type="button" hidden aria-label="Skip opening animation"
       style="position:fixed;top:14px;right:14px;z-index:90;display:none;align-items:center;gap:4px;min-height:38px;padding:6px 14px;border-radius:999px;background:rgba(78,18,28,0.82);border:1.5px solid #F2D27A;color:#FFF5DF;font-size:12px;font-weight:600;letter-spacing:0.03em;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,0.35);cursor:pointer;">
       <span id="skip-gate-label">Skip</span>
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m9 18 6-6-6-6" />
       </svg>
     </button>
@@ -2446,7 +2445,8 @@
           aria-hidden="true"></span>
         <!-- #2 Gentle Breathing Seal + Diagonal Gold Shimmer -->
         <img id="ganesha-seal-img" src="assets/ganesha-wax-seal.webp" alt="Ganesha Royal Wax Seal"
-          class="seal-breath relative z-[2] h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40" loading="eager" fetchpriority="high" />
+          class="seal-breath relative z-[2] h-36 w-36 object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-40 sm:w-40"
+          loading="eager" fetchpriority="high" />
         <span class="seal-shimmer-wrap" aria-hidden="true"></span>
       </button>
 
@@ -2488,7 +2488,8 @@
           class="hero-fade-target mx-auto -mt-3 mb-2 flex h-28 w-28 items-center justify-center rounded-full sm:-mt-5 sm:mb-3 sm:h-32 sm:w-32 md:h-36 md:w-36"
           style="background: radial-gradient(circle, rgba(255, 249, 240, 0.72) 0%, rgba(255, 249, 240, 0.25) 48%, rgba(255, 249, 240, 0) 74%);">
           <img src="assets/hero-ganesha.webp" alt="श्री गणेशाय नमः"
-            class="h-24 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,246,232,0.9)] sm:h-28 md:h-32" loading="eager" />
+            class="h-24 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,246,232,0.9)] sm:h-28 md:h-32"
+            loading="eager" />
         </div>
 
         <h1 class="mt-2 flex flex-col items-center font-script text-maroon drop-shadow-sm">
@@ -2554,7 +2555,8 @@
               <div class="room-art">
                 <img class="art-bg" src="save the date/Warm-Ivory.webp" alt="" aria-hidden="true" loading="lazy" />
                 <div class="room-date-reveal">
-                  <img class="reveal-ganesha" src="save the date/Ganesha-Emblem.webp" alt="" width="48" loading="lazy" />
+                  <img class="reveal-ganesha" src="save the date/Ganesha-Emblem.webp" alt="" width="48"
+                    loading="lazy" />
                   <span class="reveal-day" data-i18n="doorDay">गुरुवार</span>
                   <span class="reveal-number">28</span>
                   <span class="reveal-month" data-i18n="doorMonthYear">जनवरी 2027</span>
@@ -2572,12 +2574,15 @@
 
               <!-- Inner Clipped Scalloped Arch Area with 3D Swinging Peacock Doors -->
               <div class="portal-inner-mask">
-                <img class="door door--l" src="assets/door-panel-left.webp" alt="" width="880" height="1202" aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
-                <img class="door door--r" src="assets/door-panel-right.webp" alt="" width="880" height="1202" aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
+                <img class="door door--l" src="assets/door-panel-left.webp" alt="" width="880" height="1202"
+                  aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
+                <img class="door door--r" src="assets/door-panel-right.webp" alt="" width="880" height="1202"
+                  aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
               </div>
 
               <!-- Static Carved Wooden Scalloped Chaukhat Frame + Brass Hinges (bottom open) -->
-              <img class="portal-frame-overlay" src="assets/door-frame-wood.webp" alt="" width="880" height="1202" aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
+              <img class="portal-frame-overlay" src="assets/door-frame-wood.webp" alt="" width="880" height="1202"
+                aria-hidden="true" loading="lazy" draggable="false" decoding="async" />
             </div>
 
             <!-- Event Info Revealed Smoothly Underneath as Doors Open -->
@@ -2722,9 +2727,11 @@
                   </p>
 
                   <div class="im-hashtag">
-                    <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80" loading="lazy" />
+                    <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80"
+                      loading="lazy" />
                     <p class="im-hashtag__tag">#DishaWedsHarsh</p>
-                    <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80" loading="lazy" />
+                    <img src="save the date/icon1-8c3664.svg" alt="" aria-hidden="true" class="h-4 w-4 opacity-80"
+                      loading="lazy" />
                   </div>
                 </div>
               </div>
@@ -2994,7 +3001,8 @@
               </button>
               <button id="share-invite-btn" type="button" aria-label="Share invitation link on WhatsApp"
                 class="flex min-h-[48px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-gold bg-[#FFF8EE] px-3 py-3 text-[11px] font-semibold text-maroon shadow-md transition hover:bg-gold/20 focus:outline-none focus:ring-2 focus:ring-gold sm:px-3.5 sm:text-xs">
-                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="18" cy="5" r="3" />
                   <circle cx="6" cy="12" r="3" />
                   <circle cx="18" cy="19" r="3" />
@@ -3224,14 +3232,7 @@
       </div>
 
       <div class="dadaji-card reveal">
-        <img
-          src="dadaji/tribute-bg.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          class="dadaji-bg"
-        />
+        <img src="dadaji/tribute-bg.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="dadaji-bg" />
 
         <div class="dadaji-content">
           <p class="dadaji-top-line">।। सादर स्मरण एवं पावन आशीर्वाद ।।</p>
@@ -3241,22 +3242,11 @@
           <div id="dadaji-frame-stage" class="dadaji-frame-stage">
             <div class="dadaji-glow" aria-hidden="true"></div>
             <div class="dadaji-photo-clip">
-              <img
-                src="dadaji/dadaji-photo.webp"
-                alt="स्व. श्री कमल किशोर जी दुबे"
-                loading="lazy"
-                decoding="async"
-                class="dadaji-photo"
-              />
+              <img src="dadaji/dadaji-photo.webp" alt="स्व. श्री कमल किशोर जी दुबे" loading="lazy" decoding="async"
+                class="dadaji-photo" />
             </div>
-            <img
-              src="dadaji/gold-oval-frame.webp"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              class="dadaji-frame-img"
-            />
+            <img src="dadaji/gold-oval-frame.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"
+              class="dadaji-frame-img" />
             <!-- Petals fall from top of frame & settle permanently along bottom ledge -->
             <div id="dadaji-petals-layer" class="dadaji-petals-layer" aria-hidden="true"></div>
             <div class="dadaji-ledge" aria-hidden="true"></div>
@@ -3267,7 +3257,8 @@
           <div class="dadaji-divider" aria-hidden="true">
             <span class="dadaji-divider-line"></span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="#C59B27">
-              <path d="M12 2.5c1.5 2.4 2.3 4.7 2.3 6.5 1.8-.9 4-.8 6.2.2-1.8 1.9-3.7 3.2-5.4 3.7 1.3 1.5 2.1 3.5 2.1 5.8-2.2-.7-4-1.9-5.2-3.5-1.2 1.6-3 2.8-5.2 3.5 0-2.3.8-4.3 2.1-5.8-1.7-.5-3.6-1.8-5.4-3.7 2.2-1 4.4-1.1 6.2-.2 0-1.8.8-4.1 2.3-6.5Z" />
+              <path
+                d="M12 2.5c1.5 2.4 2.3 4.7 2.3 6.5 1.8-.9 4-.8 6.2.2-1.8 1.9-3.7 3.2-5.4 3.7 1.3 1.5 2.1 3.5 2.1 5.8-2.2-.7-4-1.9-5.2-3.5-1.2 1.6-3 2.8-5.2 3.5 0-2.3.8-4.3 2.1-5.8-1.7-.5-3.6-1.8-5.4-3.7 2.2-1 4.4-1.1 6.2-.2 0-1.8.8-4.1 2.3-6.5Z" />
             </svg>
             <span class="dadaji-divider-line"></span>
           </div>
@@ -3276,14 +3267,10 @@
 
           <!-- Two Side-by-Side Interactive Action Buttons -->
           <div class="dadaji-actions">
-            <button
-              id="dadaji-audio-btn"
-              type="button"
-              data-haptic="25"
-              class="dadaji-btn dadaji-btn--primary"
-              aria-pressed="false"
-            >
-              <svg id="dadaji-speaker-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button id="dadaji-audio-btn" type="button" data-haptic="25" class="dadaji-btn dadaji-btn--primary"
+              aria-pressed="false">
+              <svg id="dadaji-speaker-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
@@ -3291,14 +3278,11 @@
               <span id="dadaji-audio-label">उनका आशीर्वाद सुनें</span>
             </button>
 
-            <button
-              id="dadaji-flower-btn"
-              type="button"
-              data-haptic="25"
-              class="dadaji-btn dadaji-btn--secondary"
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3c1.6 2.1 2.4 4.2 2.4 6.2 0 1.8-.9 3.4-2.4 4.3-1.5-.9-2.4-2.5-2.4-4.3C9.6 7.2 10.4 5.1 12 3Z" />
+            <button id="dadaji-flower-btn" type="button" data-haptic="25" class="dadaji-btn dadaji-btn--secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M12 3c1.6 2.1 2.4 4.2 2.4 6.2 0 1.8-.9 3.4-2.4 4.3-1.5-.9-2.4-2.5-2.4-4.3C9.6 7.2 10.4 5.1 12 3Z" />
                 <path d="M12 13.5c-1.8-.6-4-1.5-5.6-3.2C4.5 11.4 3.5 13 3.5 14.8c2.6.9 5.8.6 8.5-1.3Z" />
                 <path d="M12 13.5c1.8-.6 4-1.5 5.6-3.2 1.9 1.1 2.9 2.7 2.9 4.5-2.6.9-5.8.6-8.5-1.3Z" />
                 <path d="M6.5 18.5c1.7.8 3.6 1.2 5.5 1.2s3.8-.4 5.5-1.2" />
@@ -3338,6 +3322,7 @@
         .dadaji-section {
           padding: 52px 44px 60px;
         }
+
         .dadaji-card {
           max-width: 520px;
         }
@@ -3417,8 +3402,15 @@
       }
 
       @keyframes dadajiAmbientGlow {
-        0%, 100% { opacity: 0.72; }
-        50% { opacity: 1; }
+
+        0%,
+        100% {
+          opacity: 0.72;
+        }
+
+        50% {
+          opacity: 1;
+        }
       }
 
       .dadaji-photo-clip {
@@ -3599,11 +3591,11 @@
           <div class="rishtey-divider" aria-hidden="true">
             <span class="rishtey-divider-line"></span>
             <svg width="24" height="14" viewBox="0 0 64 40" fill="none">
-              <path d="M32 6C30 14 25 22 32 32C39 22 34 14 32 6Z" fill="#C59B27" fill-opacity="0.95"/>
-              <path d="M32 32C24 28 18 20 14 14C20 15 26 20 32 32Z" fill="#C59B27" fill-opacity="0.72"/>
-              <path d="M32 32C40 28 46 20 50 14C44 15 38 20 32 32Z" fill="#C59B27" fill-opacity="0.72"/>
-              <path d="M32 32C20 32 10 28 4 22C12 22 22 25 32 32Z" fill="#C59B27" fill-opacity="0.45"/>
-              <path d="M32 32C44 32 54 28 60 22C52 22 42 25 32 32Z" fill="#C59B27" fill-opacity="0.45"/>
+              <path d="M32 6C30 14 25 22 32 32C39 22 34 14 32 6Z" fill="#C59B27" fill-opacity="0.95" />
+              <path d="M32 32C24 28 18 20 14 14C20 15 26 20 32 32Z" fill="#C59B27" fill-opacity="0.72" />
+              <path d="M32 32C40 28 46 20 50 14C44 15 38 20 32 32Z" fill="#C59B27" fill-opacity="0.72" />
+              <path d="M32 32C20 32 10 28 4 22C12 22 22 25 32 32Z" fill="#C59B27" fill-opacity="0.45" />
+              <path d="M32 32C44 32 54 28 60 22C52 22 42 25 32 32Z" fill="#C59B27" fill-opacity="0.45" />
             </svg>
             <span class="rishtey-divider-line"></span>
           </div>
@@ -3614,10 +3606,13 @@
         <div class="rishtey-viewport-wrap">
           <!-- Compact Royal Zoom Control Bar -->
           <div class="rishtey-zoom-bar" role="group" aria-label="ट्री ज़ूम कंट्रोल">
-            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-out" data-haptic="15" aria-label="ज़ूम आउट">−</button>
+            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-out" data-haptic="15"
+              aria-label="ज़ूम आउट">−</button>
             <span class="rishtey-zoom-label" id="rishtey-zoom-label">100%</span>
-            <button type="button" class="rishtey-zoom-btn rishtey-zoom-fit" id="rishtey-zoom-fit" data-haptic="15" aria-label="पूरा परिवार स्क्रीन में फिट करें">Fit</button>
-            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-in" data-haptic="15" aria-label="ज़ूम इन">+</button>
+            <button type="button" class="rishtey-zoom-btn rishtey-zoom-fit" id="rishtey-zoom-fit" data-haptic="15"
+              aria-label="पूरा परिवार स्क्रीन में फिट करें">Fit</button>
+            <button type="button" class="rishtey-zoom-btn" id="rishtey-zoom-in" data-haptic="15"
+              aria-label="ज़ूम इन">+</button>
           </div>
 
           <div class="rishtey-viewport" id="rishtey-viewport">
@@ -3642,11 +3637,11 @@
                       <div class="rishtey-branch">
                         <div class="rishtey-l2-card">
                           <span class="rishtey-l2-badge">बड़े पापा / बड़ी मम्मी</span>
-                          <div class="rishtey-l2-name">श्री उमेश दुबे –<br/>सौ. निर्मला दुबे</div>
+                          <div class="rishtey-l2-name">श्री उमेश दुबे –<br />सौ. निर्मला दुबे</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. दीपिका जोशी –<br/>श्री गौतम जोशी</div>
+                            <div class="rishtey-l3-card">सौ. दीपिका जोशी –<br />श्री गौतम जोशी</div>
                             <div class="rishtey-l4-stack">
                               <div class="rishtey-l4-item">
                                 <span class="rishtey-l4-chip">लिपाक्षी जोशी</span>
@@ -3654,7 +3649,7 @@
                             </div>
                           </div>
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. मुक्ति पाण्डेय –<br/>श्री पंशुल पाण्डेय</div>
+                            <div class="rishtey-l3-card">सौ. मुक्ति पाण्डेय –<br />श्री पंशुल पाण्डेय</div>
                           </div>
                           <div class="rishtey-l3-item">
                             <div class="rishtey-l3-card">पुनीत दुबे</div>
@@ -3666,7 +3661,7 @@
                       <div class="rishtey-branch" id="rishtey-col-parents">
                         <div class="rishtey-l2-card rishtey-parents-highlight">
                           <span class="rishtey-l2-badge">माता-पिता</span>
-                          <div class="rishtey-l2-name">श्री हेमंत दुबे –<br/>श्रीमती माया दुबे</div>
+                          <div class="rishtey-l2-name">श्री हेमंत दुबे –<br />श्रीमती माया दुबे</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
@@ -3685,11 +3680,11 @@
                       <div class="rishtey-branch">
                         <div class="rishtey-l2-card">
                           <span class="rishtey-l2-badge">बुआ-फूफाजी</span>
-                          <div class="rishtey-l2-name">सौ. अनिता शर्मा –<br/>श्री सुशील शर्मा</div>
+                          <div class="rishtey-l2-name">सौ. अनिता शर्मा –<br />श्री सुशील शर्मा</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. नेहा शर्मा –<br/>श्री दर्शन शर्मा</div>
+                            <div class="rishtey-l3-card">श्री दर्शन शर्मा –<br />सौ. नेहा शर्मा</div>
                             <div class="rishtey-l4-stack">
                               <div class="rishtey-l4-item">
                                 <span class="rishtey-l4-chip">नक्षत्र शर्मा</span>
@@ -3697,7 +3692,7 @@
                             </div>
                           </div>
                           <div class="rishtey-l3-item">
-                            <div class="rishtey-l3-card">सौ. खुशबू पाठक –<br/>श्री संजय पाठक</div>
+                            <div class="rishtey-l3-card">सौ. खुशबू पाठक –<br />श्री संजय पाठक</div>
                             <div class="rishtey-l4-stack">
                               <div class="rishtey-l4-item">
                                 <span class="rishtey-l4-chip">पंखुड़ी पाठक</span>
@@ -3714,7 +3709,7 @@
                       <div class="rishtey-branch">
                         <div class="rishtey-l2-card">
                           <span class="rishtey-l2-badge">बुआ-फूफाजी</span>
-                          <div class="rishtey-l2-name">सौ. छाया शर्मा –<br/>श्री दीपक शर्मा</div>
+                          <div class="rishtey-l2-name">सौ. छाया शर्मा –<br />श्री दीपक शर्मा</div>
                         </div>
                         <div class="rishtey-l3-stack">
                           <div class="rishtey-l3-item">
@@ -6023,8 +6018,10 @@
   <div id="post-wedding-ty-banner" hidden
     style="position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:44;display:none;align-items:center;justify-content:center;gap:10px;width:min(92vw,540px);padding:11px 16px;border-radius:18px;background:linear-gradient(135deg,#5C171E 0%,#7E2230 50%,#5C171E 100%);border:1.5px solid #F2D27A;color:#FFF5DF;box-shadow:0 8px 26px rgba(0,0,0,0.36),0 0 18px rgba(242,210,122,0.38);text-align:center;"
     role="status" aria-live="polite">
-    <span id="post-wedding-ty-text" style="font-family:'Noto Serif Devanagari','Playfair Display',serif;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0.01em;">
-      Your presence made our celebration truly unforgettable. Endless gratitude for your love and blessings! — Dubey &amp; Shukla Family
+    <span id="post-wedding-ty-text"
+      style="font-family:'Noto Serif Devanagari','Playfair Display',serif;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:0.01em;">
+      Your presence made our celebration truly unforgettable. Endless gratitude for your love and blessings! — Dubey
+      &amp; Shukla Family
     </span>
     <button id="post-wedding-ty-close" type="button" aria-label="Close thank you banner"
       style="flex-shrink:0;width:24px;height:24px;border-radius:999px;border:1px solid rgba(255,245,223,0.45);background:rgba(0,0,0,0.18);color:#FFF5DF;font-size:12px;line-height:1;cursor:pointer;">✕</button>
@@ -6121,7 +6118,7 @@
         var muted = (typeof userMuted !== 'undefined') ? userMuted : false;
         if (!muted) {
           bgTargets.forEach(function (el) {
-            el.play().catch(function () {});
+            el.play().catch(function () { });
           });
         }
         pausedMainBg = false;
@@ -6263,7 +6260,7 @@
         try {
           var ms = el.dataset && el.dataset.haptic ? parseInt(el.dataset.haptic, 10) : 30;
           navigator.vibrate(ms || 30);
-        } catch (err) {}
+        } catch (err) { }
       }, { passive: true, capture: true });
     })();
   </script>
@@ -6272,13 +6269,19 @@
   <div id="scroll-progress-wrap" aria-hidden="true"
     style="position:fixed;top:0;left:0;width:100%;height:2px;z-index:48;pointer-events:none;background:rgba(110,30,43,0.14);">
     <div id="scroll-progress-fill"
-      style="position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#4E121C 0%,#6E1E2B 65%,#9B2B3C 100%);"></div>
+      style="position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#4E121C 0%,#6E1E2B 65%,#9B2B3C 100%);">
+    </div>
     <span id="scroll-progress-diya"
       style="position:absolute;top:-3px;left:0;width:18px;height:18px;display:block;transform:translate3d(0,0,0);pointer-events:none;">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M12 2.2C14.1 5.1 15.2 7.2 15.2 8.9C15.2 10.7 13.8 12.1 12 12.1C10.2 12.1 8.8 10.7 8.8 8.9C8.8 7.2 9.9 5.1 12 2.2Z" fill="#FFA928" />
-        <path d="M12 5C13.2 6.8 13.8 8.1 13.8 9.1C13.8 10.1 13 10.9 12 10.9C11 10.9 10.2 10.1 10.2 9.1C10.2 8.1 10.8 6.8 12 5Z" fill="#FFF2B2" />
-        <path d="M4.2 13.2H19.8C19.2 17.2 16 19.8 12 19.8C8 19.8 4.8 17.2 4.2 13.2Z" fill="#8C2532" stroke="#E5C158" stroke-width="1.2" />
+        <path
+          d="M12 2.2C14.1 5.1 15.2 7.2 15.2 8.9C15.2 10.7 13.8 12.1 12 12.1C10.2 12.1 8.8 10.7 8.8 8.9C8.8 7.2 9.9 5.1 12 2.2Z"
+          fill="#FFA928" />
+        <path
+          d="M12 5C13.2 6.8 13.8 8.1 13.8 9.1C13.8 10.1 13 10.9 12 10.9C11 10.9 10.2 10.1 10.2 9.1C10.2 8.1 10.8 6.8 12 5Z"
+          fill="#FFF2B2" />
+        <path d="M4.2 13.2H19.8C19.2 17.2 16 19.8 12 19.8C8 19.8 4.8 17.2 4.2 13.2Z" fill="#8C2532" stroke="#E5C158"
+          stroke-width="1.2" />
         <path d="M7.5 14.8H16.5" stroke="#F4D57A" stroke-width="1" stroke-linecap="round" opacity="0.85" />
       </svg>
     </span>
