@@ -3233,7 +3233,7 @@
       </div>
 
       <div class="dadaji-card reveal">
-        <img src="dadaji/tribute-bg.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="dadaji-bg" />
+        <img src="dadaji/tribute-bg.webp" alt="" aria-hidden="true" loading="eager" decoding="sync" class="dadaji-bg" />
 
         <div class="dadaji-content">
           <p class="dadaji-top-line">।। सादर स्मरण एवं पावन आशीर्वाद ।।</p>
@@ -3243,10 +3243,10 @@
           <div id="dadaji-frame-stage" class="dadaji-frame-stage">
             <div class="dadaji-glow" aria-hidden="true"></div>
             <div class="dadaji-photo-clip">
-              <img src="dadaji/dadaji-photo.webp" alt="स्व. श्री कमल किशोर जी दुबे" loading="lazy" decoding="async"
+              <img src="dadaji/dadaji-photo.webp" alt="स्व. श्री कमल किशोर जी दुबे" loading="eager" decoding="sync" fetchpriority="high"
                 class="dadaji-photo" />
             </div>
-            <img src="dadaji/gold-oval-frame.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"
+            <img src="dadaji/gold-oval-frame.webp" alt="" aria-hidden="true" loading="eager" decoding="sync" fetchpriority="high"
               class="dadaji-frame-img" />
             <!-- Petals fall from top of frame & settle permanently along bottom ledge -->
             <div id="dadaji-petals-layer" class="dadaji-petals-layer" aria-hidden="true"></div>
@@ -3294,7 +3294,7 @@
         </div>
 
         <!-- One-shot Audio (NO loop, plays only on tap) -->
-        <audio id="dadaji-audio" src="dadaji/dadaji%20.mp3" preload="none"></audio>
+        <audio id="dadaji-audio" src="dadaji/dadaji%20.mp3" preload="auto"></audio>
       </div>
     </section>
 

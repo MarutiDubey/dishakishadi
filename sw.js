@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'wedding-v1-static-v1';
+const STATIC_CACHE = 'wedding-v1-static-v2';
 const RUNTIME_CACHE = 'wedding-v1-runtime-v1';
 
 // Core shell + essential offline info (dates, timings, venues, phone numbers, family card)
@@ -22,6 +22,9 @@ const PRECACHE_URLS = [
   '/celebration/wheel.webp',
   '/celebration/divider.webp',
   '/celebration/block-print.webp',
+  '/dadaji/dadaji-photo.webp',
+  '/dadaji/gold-oval-frame.webp',
+  '/dadaji/tribute-bg.webp',
 ];
 
 self.addEventListener('install', (event) => {
