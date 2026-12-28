@@ -2895,6 +2895,16 @@
         </h2>
         <img src="celebration/divider.webp" alt="" aria-hidden="true" loading="lazy"
           class="mx-auto mt-4 max-w-[260px]" />
+        <button id="add-all-events-ics" type="button"
+          class="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#E8C988]/80 bg-[#5C171E]/80 px-5 py-2 text-xs font-semibold tracking-wide text-[#FFF3DC] shadow-md transition hover:bg-[#E8C988] hover:text-[#3A0D12] focus:outline-none focus:ring-2 focus:ring-gold">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span data-i18n="addAllToCalendar">सभी कार्यक्रम कैलेंडर में जोड़ें</span>
+        </button>
       </div>
 
       <!-- Royal Carriages List -->
@@ -5098,6 +5108,7 @@
         eventsHeading: 'मांगलिक कार्यक्रम',
         viewMapArrow: 'रास्ता देखें ↗',
         addToCalendar: 'कैलेंडर में जोड़ें (.ics)',
+        addAllToCalendar: 'सभी कार्यक्रम कैलेंडर में जोड़ें',
         rsvpHeading: 'आशीर्वाद',
         rsvpSub: 'स्नेह एवं मंगलकामनाएँ भेजें',
         rsvpNameLabel: 'आपका शुभ नाम (वैकल्पिक)',
@@ -5165,6 +5176,7 @@
         eventsHeading: 'The Celebrations',
         viewMapArrow: 'View map ↗',
         addToCalendar: 'Add to Calendar (.ics)',
+        addAllToCalendar: 'Add All Events to Calendar',
         rsvpHeading: 'Blessings',
         rsvpSub: 'Send your love and warm wishes',
         rsvpNameLabel: 'Your name (optional)',
@@ -6246,26 +6258,105 @@
     renderCelebrations();
     setInterval(applyUpcomingHighlight, 60000);
 
-    // 7. ICS Calendar Download
-    function downloadICS(title, start, end, location) {
+    // 7. ICS Calendar Download (RFC 5545 compliant, UTC timestamps for universal compatibility)
+    function escapeIcsText(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function formatIcsUtc(ms) {
+      return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    }
+
+    function buildIcsEventLines({ title, start, end, location, description, uidSlug }) {
+      const startMs = parseIcsIST(start);
+      const endMs = parseIcsIST(end);
+      if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return null;
+      const slug = (uidSlug || title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding-event';
+      const nowUtc = formatIcsUtc(Date.now());
+      const startUtc = formatIcsUtc(startMs);
+      const endUtc = formatIcsUtc(endMs);
+      const lines = [
+        'BEGIN:VEVENT',
+        `UID:${slug}-${startUtc}@charchikaharsh.wedding`,
+        `DTSTAMP:${nowUtc}`,
+        `DTSTART:${startUtc}`,
+        `DTEND:${endUtc}`,
+        `SUMMARY:${escapeIcsText(title)}`,
+        `LOCATION:${escapeIcsText(location)}`,
+      ];
+      if (description) {
+        lines.push(`DESCRIPTION:${escapeIcsText(description)}`);
+      }
+      lines.push(
+        'STATUS:CONFIRMED',
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeIcsText(title)}`,
+        'TRIGGER:-PT1H',
+        'END:VALARM',
+        'END:VEVENT'
+      );
+      return lines;
+    }
+
+    function triggerIcsDownload(eventLines, filename) {
+      if (!eventLines || !eventLines.length) return;
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'BEGIN:VEVENT',
-        `SUMMARY:${title}`,
-        `DTSTART;TZID=Asia/Kolkata:${start}`,
-        `DTEND;TZID=Asia/Kolkata:${end}`,
-        `LOCATION:${location}`,
-        'END:VEVENT',
+        'PRODID:-//Charchika & Harsh Wedding//Invite//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        ...eventLines,
         'END:VCALENDAR',
-      ].join('\r\n');
+      ].join('\r\n') + '\r\n';
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    function downloadICS(title, start, end, location) {
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding-event';
+      const lines = buildIcsEventLines({ title, start, end, location, uidSlug: slug });
+      triggerIcsDownload(lines, `${slug}.ics`);
+    }
+
+    function downloadAllEventsICS() {
+      const isHi = document.documentElement.lang === 'hi';
+      const allLines = [];
+      (CFG.events || []).forEach((ev) => {
+        const evTitle = `${isHi ? (ev.titleHi || ev.title) : ev.title} - ${CFG.couple.displayTitle}`;
+        const evLoc = isHi
+          ? `${ev.venueHi || ev.venue}, ${ev.addressHi || ev.address}, ${ev.cityHi || ev.city}`
+          : `${ev.venue}, ${ev.address}, ${ev.city}`;
+        const evDesc = (isHi ? (ev.notesHi || ev.notes) : ev.notes) || '';
+        const lines = buildIcsEventLines({
+          title: evTitle,
+          start: ev.icsStart,
+          end: ev.icsEnd,
+          location: evLoc,
+          description: evDesc,
+          uidSlug: ev.id || ev.title,
+        });
+        if (lines) allLines.push(...lines);
+      });
+      triggerIcsDownload(allLines, 'charchika-harsh-all-events.ics');
+    }
+
+    const addAllIcsBtn = document.getElementById('add-all-events-ics');
+    if (addAllIcsBtn) {
+      addAllIcsBtn.addEventListener('click', downloadAllEventsICS);
     }
 
     // 8. WhatsApp Auto-Blessings (+91 9244994354) — matches mukti-wedding blessing flow
