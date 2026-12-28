@@ -2932,11 +2932,15 @@
             class="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-maroon/70 px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory">
             रास्ता देखें ↗
           </a>
-          <button id="modal-event-ics" type="button" data-i18n="addToCalendar"
-            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-maroon px-4 text-xs font-semibold text-ivory transition hover:bg-maroon-dark">
-            कैलेंडर में जोड़ें (.ics)
-          </button>
+          <a id="modal-event-gcal" href="#" target="_blank" rel="noopener noreferrer" data-i18n="addToGoogleCalendar"
+            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-peacock px-4 text-xs font-semibold text-ivory transition hover:bg-peacock-dark">
+            Google Calendar ↗
+          </a>
         </div>
+        <button id="modal-event-ics" type="button" data-i18n="addToCalendar"
+          class="mt-2.5 flex min-h-[40px] w-full items-center justify-center rounded-full border border-maroon/40 bg-transparent px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory">
+          कैलेंडर में जोड़ें (.ics)
+        </button>
       </div>
     </div>
 
@@ -5108,6 +5112,7 @@
         eventsHeading: 'मांगलिक कार्यक्रम',
         viewMapArrow: 'रास्ता देखें ↗',
         addToCalendar: 'कैलेंडर में जोड़ें (.ics)',
+        addToGoogleCalendar: 'Google Calendar ↗',
         addAllToCalendar: 'सभी कार्यक्रम कैलेंडर में जोड़ें',
         rsvpHeading: 'आशीर्वाद',
         rsvpSub: 'स्नेह एवं मंगलकामनाएँ भेजें',
@@ -5176,6 +5181,7 @@
         eventsHeading: 'The Celebrations',
         viewMapArrow: 'View map ↗',
         addToCalendar: 'Add to Calendar (.ics)',
+        addToGoogleCalendar: 'Google Calendar ↗',
         addAllToCalendar: 'Add All Events to Calendar',
         rsvpHeading: 'Blessings',
         rsvpSub: 'Send your love and warm wishes',
@@ -6082,6 +6088,26 @@
         : `${ev.address} · ${ev.city}`;
       document.getElementById('modal-event-notes').textContent = (isHi ? ev.notesHi : ev.notes) || '';
       document.getElementById('modal-event-map').href = ev.mapsUrl;
+      const gcalBtn = document.getElementById('modal-event-gcal');
+      if (gcalBtn) {
+        const sMs = parseIcsIST(ev.icsStart);
+        const eMs = parseIcsIST(ev.icsEnd);
+        const gTitle = `${isHi ? (ev.titleHi || ev.title) : ev.title} - ${CFG.couple.displayTitle}`;
+        const gLoc = isHi
+          ? `${ev.venueHi || ev.venue}, ${ev.addressHi || ev.address}, ${ev.cityHi || ev.city}`
+          : `${ev.venue}, ${ev.address}, ${ev.city}`;
+        const gDesc = (isHi ? (ev.notesHi || ev.notes) : ev.notes) || '';
+        if (Number.isFinite(sMs) && Number.isFinite(eMs)) {
+          const gParams = new URLSearchParams({
+            action: 'TEMPLATE',
+            text: gTitle,
+            dates: `${formatIcsUtc(sMs)}/${formatIcsUtc(eMs)}`,
+            location: gLoc,
+            details: gDesc,
+          });
+          gcalBtn.href = `https://calendar.google.com/calendar/render?${gParams.toString()}`;
+        }
+      }
       eventModal.classList.remove('hidden');
       eventModal.classList.add('flex');
     }
@@ -6303,17 +6329,39 @@
       return lines;
     }
 
+    function foldIcsLine(line) {
+      const encoder = new TextEncoder();
+      if (encoder.encode(line).length <= 75) return line;
+      const parts = [];
+      let current = '';
+      let currentBytes = 0;
+      for (const ch of line) {
+        const chBytes = encoder.encode(ch).length;
+        const limit = parts.length === 0 ? 75 : 74;
+        if (currentBytes + chBytes > limit) {
+          parts.push(current);
+          current = ch;
+          currentBytes = chBytes;
+        } else {
+          current += ch;
+          currentBytes += chBytes;
+        }
+      }
+      if (current) parts.push(current);
+      return parts.join('\r\n ');
+    }
+
     function triggerIcsDownload(eventLines, filename) {
       if (!eventLines || !eventLines.length) return;
-      const ics = [
+      const rawLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//Charchika & Harsh Wedding//Invite//EN',
         'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
         ...eventLines,
         'END:VCALENDAR',
-      ].join('\r\n') + '\r\n';
+      ];
+      const ics = rawLines.map(foldIcsLine).join('\r\n') + '\r\n';
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -6333,7 +6381,7 @@
     }
 
     function downloadAllEventsICS() {
-      const isHi = document.documentElement.lang === 'hi';
+      const isHi = currentLang === 'hi';
       const allLines = [];
       (CFG.events || []).forEach((ev) => {
         const evTitle = `${isHi ? (ev.titleHi || ev.title) : ev.title} - ${CFG.couple.displayTitle}`;
