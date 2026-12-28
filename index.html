@@ -2619,10 +2619,22 @@
         </ul>
 
         <p class="portal-hint" data-i18n="portalHint">↓ द्वार खोलने के लिए स्क्रॉल या टैप करें ↓</p>
-        <button id="portal-preview-btn" type="button" data-i18n="portalPreviewBtn"
-          class="mt-3 inline-flex min-h-[38px] items-center justify-center rounded-full border border-maroon/40 bg-ivory/90 px-5 py-1.5 text-xs font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">
-          द्वार खोलें / देखें
-        </button>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="portal-preview-btn" type="button" data-i18n="portalPreviewBtn"
+            class="inline-flex min-h-[38px] items-center justify-center rounded-full border border-maroon/40 bg-ivory/90 px-5 py-1.5 text-xs font-semibold text-maroon shadow-sm transition hover:bg-maroon hover:text-ivory">
+            द्वार खोलें / देखें
+          </button>
+          <a id="door-gcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%81%E0%A4%9A%E0%A4%BF%E0%A4%AD%E0%A5%8B%E0%A4%9C%20-%20Charchika%20%26%20Harsh&dates=20270128T063000Z/20270128T083000Z&location=Parshuram%20Mandir%20Parisar%2C%20Near%20Nehru%20Bal%20Mandir%2C%20Jagjivan%20Ram%20Nagar%2C%20Indore%2C%20Madhya%20Pradesh&details=%E0%A4%86%E0%A4%AA%20%E0%A4%B8%E0%A4%AD%E0%A5%80%20%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A5%87%E0%A4%B9%E0%A5%80%E0%A4%9C%E0%A4%A8%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A5%87%E0%A4%B9%E0%A4%AD%E0%A5%8B%E0%A4%9C%20%E0%A4%95%E0%A4%BE%20%E0%A4%B8%E0%A4%BE%E0%A4%A6%E0%A4%B0%20%E0%A4%86%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%A3%E0%A5%A4" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-peacock/40 bg-peacock px-4 py-1.5 text-xs font-semibold text-ivory shadow-sm transition hover:bg-peacock-dark">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span data-i18n="doorGcalBtn">Google Calendar ↗</span>
+          </a>
+        </div>
 
         <!-- Maroon Pill Countdown Timer with Gold Lotus Crown -->
         <div class="reveal relative mx-auto mt-6 max-w-xs sm:max-w-sm">
@@ -2895,16 +2907,6 @@
         </h2>
         <img src="celebration/divider.webp" alt="" aria-hidden="true" loading="lazy"
           class="mx-auto mt-4 max-w-[260px]" />
-        <button id="add-all-events-ics" type="button"
-          class="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#E8C988]/80 bg-[#5C171E]/80 px-5 py-2 text-xs font-semibold tracking-wide text-[#FFF3DC] shadow-md transition hover:bg-[#E8C988] hover:text-[#3A0D12] focus:outline-none focus:ring-2 focus:ring-gold">
-          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span data-i18n="addAllToCalendar">सभी कार्यक्रम कैलेंडर में जोड़ें</span>
-        </button>
       </div>
 
       <!-- Royal Carriages List -->
@@ -2927,20 +2929,12 @@
         <p id="modal-event-address" class="text-xs text-maroon/75"></p>
         <p id="modal-event-notes"
           class="mt-3 rounded-xl border border-gold/40 bg-white/80 p-3 text-xs leading-relaxed text-maroon/85"></p>
-        <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
+        <div class="mt-5 flex">
           <a id="modal-event-map" href="#" target="_blank" rel="noopener noreferrer" data-i18n="viewMapArrow"
-            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-maroon/70 px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory">
+            class="flex min-h-[44px] w-full items-center justify-center rounded-full border border-maroon/70 px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory">
             रास्ता देखें ↗
           </a>
-          <a id="modal-event-gcal" href="#" target="_blank" rel="noopener noreferrer" data-i18n="addToGoogleCalendar"
-            class="flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-peacock px-4 text-xs font-semibold text-ivory transition hover:bg-peacock-dark">
-            Google Calendar ↗
-          </a>
         </div>
-        <button id="modal-event-ics" type="button" data-i18n="addToCalendar"
-          class="mt-2.5 flex min-h-[40px] w-full items-center justify-center rounded-full border border-maroon/40 bg-transparent px-4 text-xs font-semibold text-maroon transition hover:bg-maroon hover:text-ivory">
-          कैलेंडर में जोड़ें (.ics)
-        </button>
       </div>
     </div>
 
@@ -5111,9 +5105,7 @@
         eventsTagline: 'थोड़े रंग, थोड़ा संगीत और जीवनभर का साथ।',
         eventsHeading: 'मांगलिक कार्यक्रम',
         viewMapArrow: 'रास्ता देखें ↗',
-        addToCalendar: 'कैलेंडर में जोड़ें (.ics)',
-        addToGoogleCalendar: 'Google Calendar ↗',
-        addAllToCalendar: 'सभी कार्यक्रम कैलेंडर में जोड़ें',
+        doorGcalBtn: 'Google Calendar ↗',
         rsvpHeading: 'आशीर्वाद',
         rsvpSub: 'स्नेह एवं मंगलकामनाएँ भेजें',
         rsvpNameLabel: 'आपका शुभ नाम (वैकल्पिक)',
@@ -5180,9 +5172,7 @@
         eventsTagline: 'A little colour. A little music. A lifetime of love.',
         eventsHeading: 'The Celebrations',
         viewMapArrow: 'View map ↗',
-        addToCalendar: 'Add to Calendar (.ics)',
-        addToGoogleCalendar: 'Google Calendar ↗',
-        addAllToCalendar: 'Add All Events to Calendar',
+        doorGcalBtn: 'Google Calendar ↗',
         rsvpHeading: 'Blessings',
         rsvpSub: 'Send your love and warm wishes',
         rsvpNameLabel: 'Your name (optional)',
@@ -6088,26 +6078,6 @@
         : `${ev.address} · ${ev.city}`;
       document.getElementById('modal-event-notes').textContent = (isHi ? ev.notesHi : ev.notes) || '';
       document.getElementById('modal-event-map').href = ev.mapsUrl;
-      const gcalBtn = document.getElementById('modal-event-gcal');
-      if (gcalBtn) {
-        const sMs = parseIcsIST(ev.icsStart);
-        const eMs = parseIcsIST(ev.icsEnd);
-        const gTitle = `${isHi ? (ev.titleHi || ev.title) : ev.title} - ${CFG.couple.displayTitle}`;
-        const gLoc = isHi
-          ? `${ev.venueHi || ev.venue}, ${ev.addressHi || ev.address}, ${ev.cityHi || ev.city}`
-          : `${ev.venue}, ${ev.address}, ${ev.city}`;
-        const gDesc = (isHi ? (ev.notesHi || ev.notes) : ev.notes) || '';
-        if (Number.isFinite(sMs) && Number.isFinite(eMs)) {
-          const gParams = new URLSearchParams({
-            action: 'TEMPLATE',
-            text: gTitle,
-            dates: `${formatIcsUtc(sMs)}/${formatIcsUtc(eMs)}`,
-            location: gLoc,
-            details: gDesc,
-          });
-          gcalBtn.href = `https://calendar.google.com/calendar/render?${gParams.toString()}`;
-        }
-      }
       eventModal.classList.remove('hidden');
       eventModal.classList.add('flex');
     }
@@ -6119,15 +6089,6 @@
 
     document.getElementById('modal-close-btn').addEventListener('click', closeEventModal);
     eventModal.addEventListener('click', (e) => { if (e.target === eventModal) closeEventModal(); });
-    document.getElementById('modal-event-ics').addEventListener('click', () => {
-      if (!activeModalEvent) return;
-      downloadICS(
-        `${activeModalEvent.title} - ${CFG.couple.displayTitle}`,
-        activeModalEvent.icsStart,
-        activeModalEvent.icsEnd,
-        `${activeModalEvent.venue}, ${activeModalEvent.address}, ${activeModalEvent.city}`
-      );
-    });
 
     const mapPinIcon = `<svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 text-peacock" fill="currentColor" aria-hidden="true"><path d="M12 22s7.5-6.6 7.5-12.2a7.5 7.5 0 1 0-15 0C4.5 15.4 12 22 12 22Zm0-9.5a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z"/></svg>`;
 
@@ -6284,127 +6245,28 @@
     renderCelebrations();
     setInterval(applyUpcomingHighlight, 60000);
 
-    // 7. ICS Calendar Download (RFC 5545 compliant, UTC timestamps for universal compatibility)
-    function escapeIcsText(str) {
-      return String(str || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/;/g, '\\;')
-        .replace(/,/g, '\\,')
-        .replace(/\r?\n/g, '\\n');
-    }
-
-    function formatIcsUtc(ms) {
-      return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-    }
-
-    function buildIcsEventLines({ title, start, end, location, description, uidSlug }) {
-      const startMs = parseIcsIST(start);
-      const endMs = parseIcsIST(end);
-      if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return null;
-      const slug = (uidSlug || title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding-event';
-      const nowUtc = formatIcsUtc(Date.now());
-      const startUtc = formatIcsUtc(startMs);
-      const endUtc = formatIcsUtc(endMs);
-      const lines = [
-        'BEGIN:VEVENT',
-        `UID:${slug}-${startUtc}@charchikaharsh.wedding`,
-        `DTSTAMP:${nowUtc}`,
-        `DTSTART:${startUtc}`,
-        `DTEND:${endUtc}`,
-        `SUMMARY:${escapeIcsText(title)}`,
-        `LOCATION:${escapeIcsText(location)}`,
-      ];
-      if (description) {
-        lines.push(`DESCRIPTION:${escapeIcsText(description)}`);
-      }
-      lines.push(
-        'STATUS:CONFIRMED',
-        'BEGIN:VALARM',
-        'ACTION:DISPLAY',
-        `DESCRIPTION:${escapeIcsText(title)}`,
-        'TRIGGER:-PT1H',
-        'END:VALARM',
-        'END:VEVENT'
-      );
-      return lines;
-    }
-
-    function foldIcsLine(line) {
-      const encoder = new TextEncoder();
-      if (encoder.encode(line).length <= 75) return line;
-      const parts = [];
-      let current = '';
-      let currentBytes = 0;
-      for (const ch of line) {
-        const chBytes = encoder.encode(ch).length;
-        const limit = parts.length === 0 ? 75 : 74;
-        if (currentBytes + chBytes > limit) {
-          parts.push(current);
-          current = ch;
-          currentBytes = chBytes;
-        } else {
-          current += ch;
-          currentBytes += chBytes;
-        }
-      }
-      if (current) parts.push(current);
-      return parts.join('\r\n ');
-    }
-
-    function triggerIcsDownload(eventLines, filename) {
-      if (!eventLines || !eventLines.length) return;
-      const rawLines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Charchika & Harsh Wedding//Invite//EN',
-        'CALSCALE:GREGORIAN',
-        ...eventLines,
-        'END:VCALENDAR',
-      ];
-      const ics = rawLines.map(foldIcsLine).join('\r\n') + '\r\n';
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-
-    function downloadICS(title, start, end, location) {
-      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'wedding-event';
-      const lines = buildIcsEventLines({ title, start, end, location, uidSlug: slug });
-      triggerIcsDownload(lines, `${slug}.ics`);
-    }
-
-    function downloadAllEventsICS() {
-      const isHi = currentLang === 'hi';
-      const allLines = [];
-      (CFG.events || []).forEach((ev) => {
-        const evTitle = `${isHi ? (ev.titleHi || ev.title) : ev.title} - ${CFG.couple.displayTitle}`;
-        const evLoc = isHi
-          ? `${ev.venueHi || ev.venue}, ${ev.addressHi || ev.address}, ${ev.cityHi || ev.city}`
-          : `${ev.venue}, ${ev.address}, ${ev.city}`;
-        const evDesc = (isHi ? (ev.notesHi || ev.notes) : ev.notes) || '';
-        const lines = buildIcsEventLines({
-          title: evTitle,
-          start: ev.icsStart,
-          end: ev.icsEnd,
-          location: evLoc,
-          description: evDesc,
-          uidSlug: ev.id || ev.title,
+    // 7. Google Calendar link for Swaruchi Bhoj (door section)
+    const doorGcalBtn = document.getElementById('door-gcal-btn');
+    if (doorGcalBtn) {
+      doorGcalBtn.addEventListener('click', () => {
+        const swaruchi = (CFG.events || []).find((ev) => ev.id === 'swaruchi-bhoj-indore');
+        if (!swaruchi) return;
+        const isHi = currentLang === 'hi';
+        const sMs = parseIcsIST(swaruchi.icsStart);
+        const eMs = parseIcsIST(swaruchi.icsEnd);
+        if (!Number.isFinite(sMs) || !Number.isFinite(eMs)) return;
+        const fmt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        const gParams = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: `${isHi ? (swaruchi.titleHi || swaruchi.title) : swaruchi.title} - ${CFG.couple.displayTitle}`,
+          dates: `${fmt(sMs)}/${fmt(eMs)}`,
+          location: isHi
+            ? `${swaruchi.venueHi || swaruchi.venue}, ${swaruchi.addressHi || swaruchi.address}, ${swaruchi.cityHi || swaruchi.city}`
+            : `${swaruchi.venue}, ${swaruchi.address}, ${swaruchi.city}`,
+          details: (isHi ? (swaruchi.notesHi || swaruchi.notes) : swaruchi.notes) || '',
         });
-        if (lines) allLines.push(...lines);
+        doorGcalBtn.href = `https://calendar.google.com/calendar/render?${gParams.toString()}`;
       });
-      triggerIcsDownload(allLines, 'charchika-harsh-all-events.ics');
-    }
-
-    const addAllIcsBtn = document.getElementById('add-all-events-ics');
-    if (addAllIcsBtn) {
-      addAllIcsBtn.addEventListener('click', downloadAllEventsICS);
     }
 
     // 8. WhatsApp Auto-Blessings (+91 9244994354) — matches mukti-wedding blessing flow
