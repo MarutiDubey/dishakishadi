@@ -44,7 +44,7 @@ window.WEDDING_CONFIG = {
       parentsEn: "Smt. Rupa Shukla – Rajendra (Raju) Shukla",
       addressHi: "रावदिया कला, जिला उज्जैन",
       addressEn: "Rawdiya Kala, Dist. Ujjain",
-      photo: "assets/groom.webp",
+      photo: "assets/groom-v2.webp",
     },
     bride: {
       nameHi: "सौ. कां. चर्चिका (दिशा)",
@@ -59,7 +59,7 @@ window.WEDDING_CONFIG = {
       parentsEn: "Smt. Maya Dubey – Shri Hemant Dubey",
       addressHi: "एल.आई.जी., इन्दौर",
       addressEn: "L.I.G., Indore",
-      photo: "assets/bride-v2.webp",
+      photo: "assets/bride-v3.webp",
     },
   },
 
