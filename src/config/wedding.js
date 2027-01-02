@@ -59,7 +59,7 @@ window.WEDDING_CONFIG = {
       parentsEn: "Smt. Maya Dubey – Shri Hemant Dubey",
       addressHi: "एल.आई.जी., इन्दौर",
       addressEn: "L.I.G., Indore",
-      photo: "assets/bride.webp",
+      photo: "assets/bride-v2.webp",
     },
   },
 

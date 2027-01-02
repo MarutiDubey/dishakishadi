@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'wedding-v1-static-v2';
+const STATIC_CACHE = 'wedding-v1-static-v3';
 const RUNTIME_CACHE = 'wedding-v1-runtime-v1';
 
 // Core shell + essential offline info (dates, timings, venues, phone numbers, family card)
@@ -14,7 +14,7 @@ const PRECACHE_URLS = [
   '/assets/gate%20(1).webp',
   '/assets/ganesha-wax-seal.webp',
   '/assets/groom.webp',
-  '/assets/bride.webp',
+  '/assets/bride-v2.webp',
   '/celebration/fn-puja.webp',
   '/celebration/baggi-top.webp',
   '/celebration/baggi-bottom.webp',
